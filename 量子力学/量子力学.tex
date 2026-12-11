@@ -1,0 +1,47 @@
+\documentclass[12pt, a4paper]{ctexart}
+
+% ==================== 页面与字体设置 ====================
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing % 1.5倍行距，看着舒服
+
+% ==================== 数学与物理核心宏包 ====================
+\usepackage{amsmath, amssymb, amsthm, mathrsfs} % 核心数学符号与公式环境
+\usepackage{siunitx} % 物理单位（如 \SI{9.8}{m/s^2}），极其好用
+\usepackage{physics} % 物理快捷命令（如 \dv, \pdv, \bra, \ket 等）
+\usepackage{bm} % 粗体数学符号（如 \bm{\alpha} 表示向量）
+
+% ==================== 插图与表格 ====================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs} % 三线表
+\usepackage{caption}  % 图表标题格式
+
+% ==================== 代码块与超链接 ====================
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=blue!80!black, urlcolor=cyan]{hyperref}
+
+% ==================== 自定义定理环境 ====================
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\renewcommand{\proofname}{\textbf{证明}}
+
+% ==================== 快捷命令 ====================
+\newcommand{\ee}{\mathrm{e}} % 自然对数底数
+\newcommand{\ii}{\mathrm{i}} % 虚数单位
+\newcommand{\R}{\mathbb{R}}  % 实数集
+\newcommand{\C}{\mathbb{C}}  % 复数集
+
+% ==================== 文档开始 ====================
+\begin{document}
+\tableofcontents
+\newpage
+
+% ==================== 引入各章节 ====================
+% 注意：在 main.tex 里只用 \input 引入，不要在章节文件里再写 \begin{document}
+\input{chap1}
+
+\end{document}•
