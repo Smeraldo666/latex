@@ -1,0 +1,77 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 月\quad 日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+\section{实验分析}
+% 数据分析、误差来源、结果讨论等
+
+\section{讨论和心得}
+% 实验中的问题、改进建议、个人体会等
+
+\end{document}

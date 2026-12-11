@@ -1,0 +1,185 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{介电常数测量}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{袁辉球}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 9月\quad 23日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{介电常数测量1.pdf}
+    \caption{原始数据}
+    \label{fig:标签}
+\end{figure}
+
+\section{实验分析}
+% 数据分析、误差来源、结果讨论等
+\subsection{相对介电常数与介电损耗的计算及误差分析}
+根据平行板电容器模型，极片空气介质结构电容 \(C_p\) 的严谨表达式为：
+\[
+C_p = \frac{\varepsilon_0 \pi r^2}{d}
+\]
+其中，真空介电常数 \(\varepsilon_0 \approx 8.854 \times 10^{-12}\ \mathrm{F/m}\)，极片半径 \(r = 1.9\ \mathrm{cm} = 0.019\ \mathrm{m}\)。将 \(d\) 的单位换算为 \(\mathrm{mm}\) 后，化简可得 \(C_p\ (\mathrm{pF}) \approx \frac{10.04}{d\ (\mathrm{mm})}\)。
+试样的介电常数与损耗角正切计算公式为：
+\[
+\varepsilon = \frac{\Delta C + C_p}{C_p}, \quad \tan\delta = \frac{C_t}{\Delta C + C_p}\left(\frac{1}{Q_t} - \frac{1}{Q_0}\right)
+\]
+其中 \(\Delta C = C_0 - C_t\)。
+
+\textbf{1. 环氧板（1 MHz）}
+样品厚度 \(d = 1.591\ \mathrm{mm}\)，计算得 \(C_p \approx 6.31\ \mathrm{pF}\)。
+\(\Delta C = 64.4 - 40.9 = 23.5\ \mathrm{pF}\)。
+\[
+\varepsilon = \frac{23.5 + 6.31}{6.31} \approx 4.72
+\]
+\[
+\tan\delta = \frac{40.9}{23.5 + 6.31}\left(\frac{1}{85.7} - \frac{1}{180.8}\right) \approx 1.37 \times 0.00614 \approx 0.0084
+\]
+测得环氧板相对介电常数 \(\varepsilon \approx 4.72\)，完全符合 FR-4 类环氧树脂基板的典型值（\(4.5 \sim 5.5\)）。介质损耗 \(\tan\delta \approx 0.0084\)，说明其绝缘性能良好。
+
+\textbf{2. 陶瓷（1 MHz）}
+\(d = 1.989\ \mathrm{mm}\)，\(C_p \approx 5.05\ \mathrm{pF}\)，\(\Delta C = 65.1 - 33.0 = 32.1\ \mathrm{pF}\)。
+\[
+\varepsilon = \frac{32.1 + 5.05}{5.05} \approx 7.36
+\]
+\[
+\tan\delta = \frac{33.0}{32.1 + 5.05}\left(\frac{1}{143.7} - \frac{1}{183.1}\right) \approx 0.888 \times 0.00150 \approx 0.0013
+\]
+陶瓷样品的介电常数为 7.36，处于普通高频陶瓷（如氧化铝瓷）的合理区间。其损耗极低（\(\sim 0.001\)），体现了陶瓷材料作为优良绝缘介质的特点。
+
+\textbf{3. 石英（1 MHz）}
+\(d = 1.476\ \mathrm{mm}\)，\(C_p \approx 6.80\ \mathrm{pF}\)，\(\Delta C = 63.2 - 45.9 = 17.3\ \mathrm{pF}\)。
+\[
+\varepsilon = \frac{17.3 + 6.80}{6.80} \approx 3.54
+\]
+\[
+\tan\delta = \frac{45.9}{17.3 + 6.80}\left(\frac{1}{181.5} - \frac{1}{183.2}\right) \approx 1.90 \times 0.00005 \approx 0.0001
+\]
+石英的介电常数测得为 3.54，十分接近单晶石英的标准值（约 3.8，多晶或含微小包裹体时偏低属于正常现象）。损耗 \(\tan\delta \approx 0.0001\)，达到了极低的水平，验证了石英作为超低损耗高频介电材料的优越性。
+
+\textbf{误差分析}：修正 \(C_p\) 计算系数后，所有材料的介电常数均回归到了合理的物理范围。主要剩余误差来源为：(1) 测微头对样品厚度 \(d\) 的读数误差，由于 \(C_p \propto 1/d\)，厚度微小偏差会直接放大； (2) 极片与样品间无法避免存在微小的空气隙，这会引入串联低介电常数组分，导致实测电容略偏低；(3) 谐振点调谐时，Q表电容刻度的读数存在人工视觉误差。
+
+\subsection{介电常数的频率响应分析}
+环氧板在 1 MHz、1.5 MHz、15 MHz、50 MHz 下的修正计算结果如下：
+
+\begin{table}[htbp]
+    \centering
+    \caption{环氧板介电常数与损耗随频率的变化}
+    \begin{tabular}{cccccc}
+        \toprule
+        \(f\ (\mathrm{MHz})\) & \(d\ (\mathrm{mm})\) & \(C_p\ (\mathrm{pF})\) & \(\Delta C\ (\mathrm{pF})\) & \(\varepsilon\) & \(\tan\delta\) \\
+        \midrule
+        1.0  & 1.591 & 6.31 & 23.5  & 4.72 & 0.0084 \\
+        1.5  & 1.577 & 6.37 & 26.8  & 5.21 & 0.0004 \\
+        15.0 & 1.576 & 6.37 & 23.7  & 4.72 & 0.0209 \\
+        50.0 & 1.580 & 6.35 & 30.2  & 5.76 & 0.0197 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+从数据看，环氧板的介电常数在低频段（1~15 MHz）保持相对稳定（4.7~5.2），在 50 MHz 时略微上升至 5.76。介电损耗则表现出明显的频率依赖性，从低频的 \(0.0084\) 在高频增加至约 \(0.02\)。这反映了在较高频率下，电介质内部的偶极子转向极化逐渐跟不上电场的变化，产生明显的松弛滞后，从而增加了能量损耗。此外，高频下杂散电容和引线电感的影响加剧，也会引入一定测量误差。
+
+\subsection{电感测量与误差分析}
+使用 Q 表对两个标称电感进行测量，结果如下：
+
+\begin{table}[htbp]
+    \centering
+    \caption{电感测量值与标称值对比}
+    \begin{tabular}{cccc}
+        \toprule
+        标称值 & 测量频率 & 测量值 & 相对误差 \\
+        \midrule
+        \(100\ \mu\mathrm{H}\) & 2.516 MHz & \(139\ \mu\mathrm{H}\) & \(+39\%\) \\
+        \(100\ \mu\mathrm{H}\) & 1.592 MHz & \(107\ \mu\mathrm{H}\) & \(+7\%\) \\
+        \(0.91\ \mu\mathrm{H}\) & 15.92 MHz & \(0.91\ \mu\mathrm{H}\) & \(\approx 0\%\) \\
+        \(0.91\ \mu\mathrm{H}\) & 25.16 MHz & \(0.91\ \mu\mathrm{H}\) & \(\approx 0\%\) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+小电感（\(0.91\ \mu\mathrm{H}\)）的测量结果与标称值高度吻合。而大电感（\(100\ \mu\mathrm{H}\)）在 2.516 MHz 下偏差较大（\(39\%\)），在 1.592 MHz 下偏差降至 \(7\%\)。这一差异的根本原因在于：Q 表测量得到的其实是“有效电感” \(L_e\)，它包含了线圈自身分布电容 \(C_0\) 的并联效应。大电感线圈的匝数多，分布电容较大，高频下容性分流严重，导致有效电感显著偏离真实值。1.592 MHz 的测量频率较低，分布电容的影响相对较小，因此误差更小。此外，仪器内部的剩余电感（约 \(8\ \mathrm{nH}\)）对于 \(0.91\ \mu\mathrm{H}\) 的小电感测量影响约为 \(0.9\%\)，这也是小电感在高频下测量更准确的原因之一。
+
+\section{讨论和心得}
+% 实验中的问题、改进建议、个人体会等
+\subsection{介电材料的研究现状}
+
+\subsubsection{介电材料的种类与性能}
+介电材料按介电常数大小大致可分为三类：高介电常数材料（\(\varepsilon_r > 1000\)）、中等介电常数材料（\(\varepsilon_r \approx 3 \sim 100\)）和低介电常数材料（\(\varepsilon_r < 3\)）。
+
+高介电常数材料以 \(\mathrm{BaTiO_3}\)（BT）基陶瓷为代表，广泛应用于多层陶瓷电容器（MLCC）。BT 的介电常数可达约 3000，但存在居里温度附近的介电常数剧烈波动问题，以及高介电常数与低损耗、高绝缘电阻之间的权衡矛盾。近年来，\(\mathrm{CaCu_3Ti_4O_{12}}\)（CCTO）、\(\mathrm{TiO_2}\) 基巨介电材料也被广泛研究，但普遍面临高介电损耗和低击穿强度的瓶颈。
+
+中等介电常数材料包括氧化铝瓷、石英、环氧树脂（FR-4）等，主要用于绝缘基板、封装材料和普通电容器。环氧板（FR-4）的介电常数约 \(4.7 \sim 5.5\)，损耗低，成本适中，是印刷电路板的主流基材。石英的介电常数约 \(3.8\)，损耗极低，适用于高频和精密场合。
+
+低介电常数材料（low-k）是集成电路互连绝缘层的核心材料，目标是降低信号延迟和功耗。传统 \(\mathrm{SiO_2}\) 的 \(k \approx 3.9\)，下一代要求 \(k < 2.5\) 甚至低于 2.0。多孔二氧化硅、多孔聚酰亚胺和有机-无机杂化材料是主要研究方向，但多孔化在降低介电常数的同时会牺牲机械强度和热稳定性。
+
+\subsubsection{主要应用领域}
+介电材料的应用覆盖了从能源到信息的广泛领域。在电能存储方面，高介电常数陶瓷和聚合物-陶瓷复合材料用于电容器，追求高能量密度和低损耗。在微电子领域，low-k 材料用于先进制程的互连隔离，高-k 材料用于 DRAM 电容和栅极介质。在通信方面，低损耗介电材料是 5G/6G 高频基板和滤波器的关键。此外，介电弹性体用于软体驱动器和传感器，压电陶瓷用于超声换能器和精密定位。
+
+\subsubsection{存在的问题与发展趋势}
+当前介电材料研究面临的核心矛盾是性能指标的协同优化困难。高介电常数往往伴随高损耗，多孔低介电常数材料牺牲力学性能，高温高频下的稳定性难以兼顾。以 MLCC 为例，BT 基材料的介电常数上限约 3000，难以同时满足额定电压和电容密度的进一步提升需求。
+
+未来趋势包括：通过多元素共掺杂和核壳结构设计调控缺陷与界面极化，实现高介电常数与低损耗的协同；发展有机-无机杂化与多孔结构精确调控技术，在 low-k 材料中平衡介电性能与机械完整性；以及面向柔性电子和可穿戴设备的柔性介电复合材料。
+
+\end{document}

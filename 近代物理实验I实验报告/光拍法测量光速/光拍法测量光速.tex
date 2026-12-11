@@ -1,0 +1,106 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{光拍法测量光速}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{付海龙}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 9月\quad 29日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{光拍法测量光速1.pdf}
+    \caption{原始数据}
+    \label{fig:标签}
+\end{figure}
+
+\section{实验分析}
+% 数据分析、误差来源、结果讨论等
+\subsection{光速计算}
+本实验采用光拍法测量光速。光拍频率由仪器参数给出，为 \(f = 100\ \mathrm{MHz}\)。
+通过移动棱镜改变光程，我们分别记录了光拍信号同相和反相时的滑轨读数。根据光路结构，光在棱镜与接收器之间往返传播，滑轨移动距离 \(\Delta x\) 对应的实际光程差为 \(2\Delta x\)。
+
+实验测得同相和反相时滑轨的读数差值，将其相加得到总滑轨移动距离，对应的实际光程差 \(\Delta L\)（半个波长对应的光程差）为 \(1.4334\ \mathrm{m}\)。
+
+利用公式：
+\[
+c = 2 f \Delta L
+\]
+代入数据计算：
+\[
+c = 2 \times (100 \times 10^6\ \mathrm{Hz}) \times 1.4334\ \mathrm{m} = 2.8668 \times 10^8\ \mathrm{m/s} \approx 2.87 \times 10^8\ \mathrm{m/s}
+\]
+计算得到的光速为 \(2.87 \times 10^8\ \mathrm{m/s}\)，与公认值 \(2.9979 \times 10^8\ \mathrm{m/s}\) 相比，相对误差约为 \(4.4\%\)。
+
+\section{讨论和心得}
+% 实验中的问题、改进建议、个人体会等
+\subsection{实验结果讨论与误差分析}
+本次实验测得的光速为 \(c \approx 2.87 \times 10^8\ \mathrm{m/s}\)，与公认值 \(2.9979 \times 10^8\ \mathrm{m/s}\) 相比，相对误差约为 \(4.4\%\)。在实验允许的误差范围内，这一结果验证了光拍法测量光速的可行性。分析误差来源，主要有以下几点：
+
+\begin{enumerate}
+    \item \textbf{光程差测量的局限性}：本实验中，同相和反相读数是通过人眼观察示波器上两波形完全重合来判断的。由于示波器波形存在一定宽度，且光斑具有一定大小，人眼判断“完全重合”的精度有限，这直接引入了滑轨读数的系统误差。此外，滑轨本身的机械刻度和回程差也会对位移测量造成影响。
+    \item \textbf{频率参数的选取}：实验中使用的光拍频率 \(f=100\ \mathrm{MHz}\) 为仪器的理论标称值。但实际上，由于声光移频器驱动源的频率可能存在微小漂移，或者电路混频过程中的本振频率并非绝对精确，真实的拍频可能与标称值有细微差异，这会成比例地放大或缩小最终的光速计算结果。
+    \item \textbf{光路准直与调节误差}：实验要求近程光和远程光必须同轴且垂直入射到光电接收器的光敏面上。如果在调节全反镜和半反镜时存在微小的角度偏差，会导致两束光的光程产生额外的非平行分量，或者在光敏面上产生空间干涉，从而影响拍频信号相位的准确判断。
+\end{enumerate}
+
+\end{document}

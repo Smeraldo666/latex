@@ -1,0 +1,230 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{float}
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{等离子体仿真}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 10月\quad 20日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真1.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真2.png}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真3.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真4.png}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真5.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真6.png}
+    \end{minipage}
+\end{figure}
+
+原始数据表格以及统计绘图脚本见"等离子体仿真.zip"压缩包
+
+\section{实验分析}
+% 数据分析、误差来源、结果讨论等
+本实验基于磁流体力学（MHD）平衡仿真模块，分别设置了\textbf{圆形}、\textbf{椭圆形}和\textbf{三角形}三种不同的最外闭合磁面（LCFS）位形，并导出了中平面（\(Z \approx 0\)）附近的温度与密度径向分布数据。通过对数据的整理与折线图绘制，得出以下物理现象与分析：
+
+\subsection{温度与密度的整体径向轮廓特征（共性分析）}
+观察三组数据可以明显看出，无论采用何种磁面位形，等离子体的温度和密度均呈现典型的\textbf{“中心高、边缘低”}的钟形或抛物状分布特征：
+\begin{itemize}
+    \item \textbf{温度分布（\(T\)）：}从最外侧边缘（\(R \approx 1.48 \sim 1.50\) m）的十几万开尔文（约 \(10^5\) K量级），急剧上升至芯部（\(R \approx 1.90\) m）的近一千万开尔文（约 \(10^7\) K量级）。
+    \item \textbf{密度分布（\(n_e\)）：}边缘密度约为 \(10^{16} \text{ cm}^{-3}\) 量级，而在芯部（\(R \approx 1.90\) m）达到峰值，约为 \(1.0 \times 10^{18} \text{ cm}^{-3}\)。
+\end{itemize}
+\textbf{物理意义：}这种分布符合托卡马克等离子体输运规律。芯部强烈的聚变反应和外部辅助加热（如射频波加热）提供了高能量，而向边缘区域，由于粒子和能量的湍流输运、以及辐射损失，导致温度和密度梯度骤降。同时，根据等离子体压强公式 \(P = nkT\)，芯部聚集了最高的温度和密度，意味着\textbf{芯部压强最高}，这正是维持等离子体宏观平衡的必要条件。
+
+\subsection{不同磁面位形对分布轮廓的影响（对比分析）}
+通过对比三种位形的数据，可以发现磁场位形的改变会轻微影响等离子体的径向偏移和峰值位置：
+\begin{itemize}
+    \item \textbf{圆形位形：}数据分布相对紧凑，温度峰值（\(\sim 9.94 \times 10^6\) K）和密度峰值（\(\sim 9.94 \times 10^{17} \text{ cm}^{-3}\)）出现在 \(R = 1.91\) m 附近。其剖面相对平滑，反映了最基础的对称约束状态。
+    \item \textbf{椭圆形位形：}椭圆位形（拉长比 \(>1\)）是托卡马克常见的运行模式。在相同极向场电流设置下，其温度峰值为（\(\sim 9.96 \times 10^6\) K），密度峰值为（\(\sim 9.92 \times 10^{17} \text{ cm}^{-3}\)），峰值位置前移至 \(R = 1.90\) m。椭圆位形有助于提高等离子体的比压极限，改善约束性能。
+    \item \textbf{三角形位形：}引入三角形变（D形截面）可以改善磁流体力学（MHD）稳定性。数据显示，其温度峰值（\(\sim 9.97 \times 10^6\) K）出现在 \(R=1.90\) m 处，且边缘数据点相对较少。在实际物理实验中，带有一定三角形变的 D 型位形能有效抑制边缘局域模（ELM）和宏观不稳定性，是现代托卡马克（如 EAST、ITER）的标准位形。
+\end{itemize}
+
+\subsection{数据异常与仿真误差分析}
+在提取的原始数据中发现，某些数据点存在微小的波动（例如三角形密度分布中 \(R=1.70\) 处的 \(Z\) 坐标有 \(0.01\) 和 \(0.00\) 的交替；椭圆形温度分布在 \(R=1.44\) 处有多个完全相同的重复值）。
+\begin{itemize}
+    \item \textbf{原因分析：}这属于虚拟仿真软件在网格插值与数据导出时的精度现象。由于中平面截取时坐标取整，导致同一个 \(R\) 值附近出现微小 \(Z\) 偏移的数据点。这并不影响宏观物理趋势，但在使用代码（如 Python/Pandas）进行一维折线图绘制时，需要\textbf{先按 \(R\) 坐标排序并去重（或平滑处理）}，才能得到平滑的剖面曲线。
+\end{itemize}
+
+\subsection{结论}
+仿真结果与理论预期高度吻合。托卡马克极向场线圈的配置直接决定了等离子体的位形。通过调整极向场电流，改变磁面形状（圆形 \(\rightarrow\) 椭圆 \(\rightarrow\) 三角形），不仅能维持等离子体芯部的极高温度和密度，还能优化磁场结构，提高粒子的约束时间。这验证了 MHD 平衡方程在磁约束核聚变装置设计中的核心指导作用。
+
+\subsection{折线图}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真7.png}
+        \caption{三角形温度曲线}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真8.png}
+        \caption{三角形密度曲线}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真9.png}
+        \caption{椭圆形温度曲线}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真10.png}
+        \caption{椭圆形密度曲线}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真11.png}
+        \caption{圆形温度曲线}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{等离子体仿真12.png}
+        \caption{圆形密度曲线}
+    \end{minipage}
+\end{figure}
+
+\section{讨论和心得}
+% 实验中的问题、改进建议、个人体会等
+\subsection{核聚变物理思考题}
+
+\begin{enumerate}
+    \item \textbf{简述核聚变反应发生以及产生能量增益的条件，并写出最易发生的核聚变反应表达式。}
+    
+    \textbf{发生条件}：核聚变需要克服原子核之间的库仑斥力，使它们足够接近以发生量子隧穿。这要求等离子体达到极高的温度（约 \(10^8\ \mathrm{K}\)，即 \(10\ \mathrm{keV}\) 量级），以保证足够多的粒子具有足够高的动能；同时需要足够的等离子体密度和足够的约束时间。
+    
+    \textbf{能量增益条件}：要实现能量增益（聚变输出能量大于加热输入能量，\(Q > 1\)），等离子体必须满足劳森判据。对于 D-T 反应，通常要求离子温度约 \(10\ \mathrm{keV}\)、密度与约束时间乘积 \(n\tau_E \gtrsim 10^{20}\ \mathrm{s/m^3}\)。若考虑聚变产生的能量用于自持加热（点火条件），则要求 \(n\tau_E \gtrsim 2\times 10^{20}\ \mathrm{s/m^3}\)。
+    
+    \textbf{最易发生的反应表达式}：氘-氚（D-T）反应，因其反应截面在较低温度下最大：
+    \[
+    {}^2\mathrm{H} + {}^3\mathrm{H} \rightarrow {}^4\mathrm{He} + \mathrm{n} + 17.6\ \mathrm{MeV}
+    \]
+
+    \item \textbf{磁约束环形装置中，如果仅有环向磁场，等离子体中不同电性的粒子将做怎样的运动？}
+    
+    如果环形装置中仅有纯环向磁场（磁力线是简单的同心圆），由于磁场不均匀（内侧强、外侧弱），带电粒子在绕磁力线回旋的同时，会发生 \(\nabla B\) 漂移和曲率漂移。正离子和负电子由于电荷符号相反，将发生方向相反的垂直漂移。这导致电荷分离，产生强烈的径向电场，进而引发 \(E\times B\) 漂移，最终使等离子体整体向外侧扩张并撞击器壁，无法实现约束。
+
+    \item \textbf{环形装置中磁流体力学平衡是指什么？在环形装置的环向截面上，磁场分布规律和等离子体压强分布规律分别是怎样的？}
+    
+    \textbf{磁流体力学平衡}：指等离子体的流体压力梯度与洛伦兹力（\(\mathbf{J}\times\mathbf{B}\)）达到力平衡，即 \(\nabla p = \mathbf{J}\times\mathbf{B}\)。这是等离子体在磁场中保持宏观稳定的基本条件。
+    
+    \textbf{磁场分布规律}：由于环向几何效应，磁场强度在环向截面上分布不均匀，内侧（大环半径较小一侧）磁场强，外侧磁场弱，近似满足 \(B \propto 1/R\)（\(R\) 为大半径）。此外，为维持平衡，通常还需要极向磁场（由等离子体电流产生），总磁场在截面上形成螺旋结构。
+    
+    \textbf{压强分布规律}：等离子体压强在磁轴中心处最高，向边缘逐渐降低，通常呈近似抛物线或钟形分布（即 \(p(r)\) 随小半径 \(r\) 增大而单调下降，在边界处趋于零）。
+
+    \item \textbf{托卡马克内等离子体中的电子与聚变产生的 alpha 粒子，其运动轨迹有何不同，原因是什么？}
+    
+    \textbf{差异}：电子质量极小，回旋半径非常小，其轨迹基本紧贴磁力线；而聚变产生的 alpha 粒子（\({}^4\mathrm{He}\) 核）质量大、能量高（\(3.5\ \mathrm{MeV}\)），回旋半径显著大于电子。因此，alpha 粒子的轨迹会明显偏离磁力线，可能形成“香蕉轨道”（被捕获）或大幅度的漂移轨道。
+    
+    \textbf{原因}：根本原因是质量差异。回旋半径 \(r_L = mv_\perp / (qB)\) 与质量 \(m\) 成正比。alpha 粒子质量约为电子的 7300 倍，且聚变产生时具有很高的初始速度，导致其回旋半径远大于电子。此外，高能 alpha 粒子的运动还会受到磁场梯度、曲率以及电场的影响，使其轨迹更加复杂。
+
+    \item \textbf{归纳“捕获粒子”和“通行粒子”的形成条件。}
+    
+    在托卡马克的螺旋磁场中，粒子运动由平行于磁力线的速度和垂直于磁力线的回旋速度决定。
+    \begin{itemize}
+        \item \textbf{通行粒子}：当粒子的平行速度 \(v_\parallel\) 足够大，使其在磁场镜反射点之前能够完整绕行环向一周时，该粒子为通行粒子。其形成条件是：粒子的速度方向与磁力线夹角较小（即 \(v_\parallel / v_\perp\) 较大），且磁镜比不足以将其反射。
+        \item \textbf{捕获粒子}：当粒子的平行速度 \(v_\parallel\) 较小，在沿磁力线向强磁场区域运动时，由于磁矩守恒（\(\mu = mv_\perp^2/2B\) 为绝热不变量），垂直速度增大、平行速度减小，最终在磁镜点被反射回来，无法完成环向绕行。这类粒子在极向截面上来回弹跳，形成“香蕉轨道”。其形成条件是：粒子的速度方向与磁力线夹角较大（即 \(v_\perp\) 占优），且其初始位置和速度满足磁镜反射条件。
+    \end{itemize}
+\end{enumerate}
+
+\end{document}

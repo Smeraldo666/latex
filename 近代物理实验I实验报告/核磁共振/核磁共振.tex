@@ -1,0 +1,188 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{核磁共振}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{刘洋/刘育}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 12月\quad 1日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+\vspace{1cm}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{核磁共振1.pdf}
+    \caption{原始数据}
+    \label{fig:标签}
+\end{figure}
+
+\section{实验分析}
+\vspace{1cm}
+% 数据分析、误差来源、结果讨论等
+\subsection{永久磁铁中心磁场 \(B_0\) 的测量及不确定度估计}
+
+根据实验数据，使用 \(\mathrm{CuSO_4}\) 水溶液样品测得质子的共振频率为 \(\nu_H = 19.62016 \ \mathrm{MHz}\)。已知 \(25^{\circ}\mathrm{C}\) 下纯水中质子的旋磁比 \(\frac{\gamma}{2\pi} = 42.576375 \ \mathrm{MHz/T}\)，由公式 (3-6) 可计算出磁场中心处的磁感应强度：
+\begin{equation}
+    B_0 = \frac{\nu_H}{\gamma/2\pi} = \frac{19.62016}{42.576375} \approx 0.46082 \ \mathrm{T}
+\end{equation}
+
+为了估计 \(B_0\) 的不确定度，我们利用共振信号在扫场波峰和波谷处的频率差来求扫场幅度 \(B'\)。测得波谷频率 \(\nu_H'' = 19.61792 \ \mathrm{MHz}\)，波峰频率 \(\nu_H' = 19.62291 \ \mathrm{MHz}\)。根据公式 (3-10)：
+\begin{equation}
+    B' = \frac{(\nu_H' - \nu_H'') / 2}{\gamma/2\pi} = \frac{(19.62291 - 19.61792) / 2}{42.576375} \approx 5.86 \times 10^{-5} \ \mathrm{T}
+\end{equation}
+
+根据讲义中的经验，取 \(B'\) 的 1/10 作为 \(B_0\) 的估计误差，即由公式 (3-11)：
+\begin{equation}
+    \Delta B_0 = \frac{B'}{10} = \frac{(\nu_H' - \nu_H'') / 20}{\gamma/2\pi} = \frac{(19.62291 - 19.61792) / 20}{42.576375} \approx 5.86 \times 10^{-6} \ \mathrm{T}
+\end{equation}
+
+考虑到 \(\Delta B_0\) 只保留一位有效数字，将其修正为 \(0.00001 \ \mathrm{T}\) 。因此，磁场中心处的测量结果可表示为：
+\begin{equation}
+    B_0 = 0.46082 \pm 0.00001 \ \mathrm{T}
+\end{equation}
+
+\subsection{氟核的 \(g_F\) 因子及核磁矩测量}
+
+将样品换为全氟三乙胺，在与质子相同的位置测得氟核的共振频率为 \(\nu_F = 18.45478 \ \mathrm{MHz}\)。已知核磁子与普朗克常数之比 \(\frac{\mu_N}{h} \approx 7.6226 \ \mathrm{MHz/T}\)。由公式 (3-7) 和 (3-8) 计算氟核的旋磁比及 \(g\) 因子：
+\begin{equation}
+    \frac{\gamma_F}{2\pi} = \frac{\nu_F}{B_0} = \frac{18.45478}{0.46082} \approx 40.0478 \ \mathrm{MHz/T}
+\end{equation}
+\begin{equation}
+    g_F = \frac{\nu_F / B_0}{\mu_N / h} = \frac{40.0478}{7.6226} \approx 5.2538
+\end{equation}
+
+该结果与氟核的标准 \(g\) 因子（约 5.2546）吻合较好。
+
+\subsection{\(g_F\) 的不确定度分析}
+
+根据公式 (3-12)，\(g\) 因子的相对不确定度由共振频率的测量误差和磁场 \(B_0\) 的不确定度共同决定：
+\begin{equation}
+    \frac{\Delta g}{g} = \sqrt{\left(\frac{\Delta \nu_F}{\nu_F}\right)^2 + \left(\frac{\Delta B_0}{B_0}\right)^2}
+\end{equation}
+
+对于氟核，其波谷频率 \(\nu_F'' = 18.45171 \ \mathrm{MHz}\)，波峰频率 \(\nu_F' = 18.46010 \ \mathrm{MHz}\)。取 \(\Delta \nu_F = \frac{\nu_F' - \nu_F''}{20}\) 作为频率估计误差：
+\begin{equation}
+    \Delta \nu_F = \frac{18.46010 - 18.45171}{20} \approx 4.195 \times 10^{-4} \ \mathrm{MHz}
+\end{equation}
+
+将其代入相对不确定度公式：
+\begin{equation}
+    \frac{\Delta \nu_F}{\nu_F} = \frac{4.195 \times 10^{-4}}{18.45478} \approx 2.27 \times 10^{-5}
+\end{equation}
+\begin{equation}
+    \frac{\Delta B_0}{B_0} = \frac{0.00001}{0.46082} \approx 2.17 \times 10^{-5}
+\end{equation}
+\begin{equation}
+    \frac{\Delta g}{g} = \sqrt{(2.27 \times 10^{-5})^2 + (2.17 \times 10^{-5})^2} \approx 3.14 \times 10^{-5}
+\end{equation}
+
+因此，氟核 \(g\) 因子的相对不确定度约为 \(0.003\%\)，说明该测量方案精度很高。最终 \(g_F\) 的测量结果可表示为：
+\begin{equation}
+    g_F = 5.2538 \pm 0.0002
+\end{equation}
+
+\subsection{结果讨论}
+
+\begin{itemize}
+    \item \textbf{共振信号的观察}：实验中观察到，纯水样品和加入顺磁离子的 \(\mathrm{CuSO_4}\) 溶液的共振信号存在明显差异。加入顺磁离子后，由于顺磁离子的未成对电子具有较大的磁矩，其与原子核的相互作用能显著缩短弛豫时间 \(T_1\) 和 \(T_2\)。这导致共振信号变宽、幅度降低，从而降低了信号的灵敏度。而 \(\mathrm{CuSO_4}\) 溶液的信号相对更容易达到稳定状态，因此本实验选用它来校准磁场。
+    \item \textbf{扫场幅度的影响}：在测量过程中，扫场幅度 \(B'\) 的调节至关重要。初始时需将 \(B'\) 调大以捕捉信号，但在找到共振后，应尽可能减小 \(B'\) 以减小 \(B_0\) 的估计误差。这正是讲义中强调“在能观察到和分辨出共振信号的前提下，力图把 \(B'\) 减小到最小程度”的原因。
+    \item \textbf{误差来源分析}：本实验的不确定度主要来源于对共振信号“均匀排列”状态的人眼判断误差，以及频率计的读数误差。此外，磁场中心位置的微小偏移、样品温度变化引起的磁场波动，以及环境杂散磁场等因素，也会对结果产生一定影响。
+\end{itemize}
+
+\section{讨论和心得}
+\vspace{1cm}
+% 实验中的问题、改进建议、个人体会等
+\subsection{思考题}
+
+\begin{enumerate}
+    \item \textbf{什么样的原子核具有核磁矩？什么样原子核能产生核磁共振？}
+
+    \textbf{具有核磁矩的原子核}：原子核由质子和中子组成，它们都具有自旋角动量。只有当原子核的总自旋角动量不为零（即自旋量子数 \(I \neq 0\)）时，原子核才具有与之相联系的核磁矩。具体来说，质子数和中子数不能同时为偶数（如 \({}^{12}\mathrm{C}\)、\({}^{16}\mathrm{O}\) 的 \(I=0\)，无核磁矩）。
+
+    \textbf{能产生核磁共振的原子核}：不仅需要具有核磁矩（\(I \neq 0\)），还需要在恒定外磁场中，其核磁矩在磁场方向上的分量（磁量子数 \(m\)）发生能级分裂，且相邻能级间的能量差 \(\Delta E\) 恰好与外加射频场的能量 \(h\nu\) 相等，从而满足共振条件 \(h\nu = \Delta E = g\mu_N B\)。本实验中的 \({}^{1}\mathrm{H}\) 和 \({}^{19}\mathrm{F}\) 自旋量子数 \(I\) 均为 \(1/2\)，都能产生核磁共振。
+
+    \item \textbf{实验中不加扫场能否观察到共振信号？为什么？}
+
+    \textbf{不能}（或者说极难直接观察到）。
+
+    \textbf{原因}：不加扫场时，外磁场 \(B\) 是一个恒定值（永久磁铁磁场）。根据共振条件 \(h\nu = \Delta E = \gamma \hbar B\)，只有射频频率恰好等于特定的共振频率 \(\nu_0\) 时才会发生共振。由于共振吸收线宽非常窄，且实验装置（永久磁铁）的磁场均匀性不可能绝对完美，如果在恒定磁场下只用单一固定频率的射频场，很难恰好覆盖到共振频率。即使覆盖了，共振信号也只表现为一个极窄的脉冲，无法在示波器上稳定显示。
+
+    加上 \(50\mathrm{Hz}\) 的扫场后，总磁场在 \(B_0 - B'\) 到 \(B_0 + B'\) 之间周期性变化，这就像用一把“梳子”周期性地扫过共振点，使得共振信号随着扫场频率周期性出现，从而在示波器上形成稳定、可见的波形。
+
+    \item \textbf{怎样利用核磁共振测量磁场强度？}
+
+    利用已知旋磁比 \(\frac{\gamma}{2\pi}\) 的原子核（如本实验中的质子 \({}^{1}\mathrm{H}\)），将其置于待测磁场 \(B_0\) 中。调节射频场的频率，观察示波器上的共振信号，当信号排列均匀（或吸收峰达到最大）时，记录此时的共振频率 \(\nu_H\)。
+
+    根据核磁共振条件 \(h\nu = \Delta E = \frac{\gamma}{2\pi} h B_0\)，可以直接求出磁场强度：
+    \begin{equation}
+        B_0 = \frac{\nu_H}{\gamma / 2\pi}
+    \end{equation}
+    代入已知的质子旋磁比 \(\frac{\gamma}{2\pi} = 42.576375 \ \mathrm{MHz/T}\)，即可算出磁感应强度 \(B_0\)。
+
+    \item \textbf{存在扫场时，如何确定共振磁场 \(B_0\) 的值？为什么 H 和 F 的共振频率必须在同一磁场下测出？}
+
+    \textbf{确定 \(B_0\) 的方法}：先调节射频频率，通过观察示波器上共振信号的排列找到信号。初始时，共振信号在示波器上的排列间隔可能不均匀。需要调节射频频率并减小扫场幅度，直到共振信号在示波器上均匀排列。此时，共振恰好发生在交变扫场过零的时刻，即外磁场恰好等于中心磁场 \(B_0\)。记录此时的频率，再用公式 \(B_0 = \frac{\nu_H}{\gamma/2\pi}\) 计算得出。
+
+    \textbf{必须在同一磁场下测出的原因}：实验目的是利用已知旋磁比的质子来标定未知磁场 \(B_0\)，然后再利用 \(B_0\) 来计算氟核的旋磁比和 \(g\) 因子（公式 \(g = \frac{\nu_F/B_0}{\mu_N/h}\)）。只有保证 H 和 F 样品处于磁铁中心同一个位置（即同一磁场 \(B_0\) 下），质子测得的 \(B_0\) 才能准确代表氟核所在位置的磁场。如果两者不在同一位置，由于磁铁磁场分布的微小不均匀性，测出的 \(B_0\) 就会有偏差，从而导致氟核 \(g\) 因子的计算结果产生较大误差。
+\end{enumerate}
+
+\end{document}
