@@ -3,5 +3,13 @@
 !*/
 
 !*.tex
+!*.bib
+
+!*.png
+!*.jpg
+!*.jpeg
+!*.eps
+
+!*.pdf
 
 !.gitignore
