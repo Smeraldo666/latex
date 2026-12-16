@@ -1,0 +1,141 @@
+\section{压强}
+
+\subsection{压强的微观表达式}
+气体对容器壁的压强由分子碰撞动量传递产生，微观表达式为：
+\[
+p = \frac{1}{3} n m \langle v^2 \rangle
+\]
+
+其中 \(n\) 是单位体积内的分子数，\(m\) 是分子质量，\(v\) 是分子速度，\(\langle v^2 \rangle\) 是分子方均速率。
+
+\subsection{理想气体定律}
+结合 \(\langle v^2 \rangle = \dfrac{3k_B T}{m}\)，上述压强表达式与理想气体方程一致：
+\[
+p = n k_B T
+\]
+
+其中 \(T\) 为温度，\(k_B\) 为玻尔兹曼常量。若总分子数为 \(N\)，体积为 \(V\)，则 \(n=N/V\)，有 \(pV=Nk_BT\)。
+
+\subsection{道尔顿分压定律}
+对于由多种互不反应气体组成的混合理想气体，总压强等于各组分分压强之和：
+\[
+p = \sum_i p_i, \quad p_i = n_i k_B T
+\]
+
+其中 \(n_i\) 为第 \(i\) 种气体的数密度。其微观基础是分子间无相互作用、各组分独立碰撞器壁。
+
+\subsection{动能密度}
+气体分子平均平动动能 \(\langle \epsilon \rangle = \frac{1}{2}m\langle v^2 \rangle\)，动能密度 \(u\)（单位体积动能）为：
+\[
+u = n\langle \epsilon \rangle = \frac{1}{2}n m \langle v^2 \rangle = \frac{3}{2}p
+\]
+
+因此 \(p=\frac{2}{3}u\)。
+
+\subsection{课后习题}
+
+\subsubsection{题目 6.2}
+计算大气压下空气的动能密度 \(u\)。
+
+\subsubsection{解}
+由动能密度与压强关系：
+\[
+u = \frac{3}{2}p
+\]
+
+标准大气压 \(p_0 \approx 1.013\times 10^5\ \mathrm{Pa}\)，代入得：
+\[
+u = \frac{3}{2}\times 1.013\times 10^5\ \mathrm{Pa}
+\approx 1.52\times 10^5\ \mathrm{J/m^3}
+\]
+
+故大气压下空气的动能密度约为 \(1.5\times 10^5\ \mathrm{J/m^3}\)。
+
+\subsubsection{题目 6.5}
+(a) 已知每秒撞击到单位表面积上，速率在 \(v\) 到 \(v+\mathrm{d}v\) 之间、与表面法线方向的角度在 \(\theta\) 与 \(\theta+\mathrm{d}\theta\) 之间的分子数为
+\[
+\frac{1}{2} v n f(v)\mathrm{d}v \sin\theta \cos\theta \mathrm{d}\theta
+\]
+
+试证明这些分子的 \(\cos\theta\) 的平均值为 \(\frac{2}{3}\)。
+
+(b) 运用上面的结果，证明对于服从麦克斯韦分布（\(f(v)\propto v^2\mathrm{e}^{-mv^2/(2k_BT)}\)）的气体，其所有分子的平均能量为 \(\frac{3}{2}k_BT\)，但撞击表面的分子的平均能量为 \(2k_BT\)。
+
+\subsubsection{解}
+(a) 以碰撞通量为权重对 \(\cos\theta\) 求平均，\(\theta\in[0,\pi/2]\)：
+\[
+\langle \cos\theta \rangle
+= \frac{\int_0^{\pi/2}\cos^2\theta\sin\theta\,\mathrm{d}\theta}
+{\int_0^{\pi/2}\sin\theta\cos\theta\,\mathrm{d}\theta}
+\]
+
+分母为 \(1/2\)，分子为 \(1/3\)，故：
+\[
+\langle \cos\theta \rangle = \frac{1/3}{1/2} = \frac{2}{3}
+\]
+
+(b) 全体分子平均能量：
+\[
+\langle \epsilon \rangle = \frac{1}{2}m\langle v^2 \rangle = \frac{3}{2}k_BT
+\]
+
+撞击表面的分子多一个速度权重 \(v\)（碰撞频率 \(\propto v\)），其平均能量为：
+\[
+\langle \epsilon \rangle_{\text{撞击}}
+= \frac{\frac{1}{2}m \int_0^\infty v^3 f(v)\mathrm{d}v}
+{\int_0^\infty v f(v)\mathrm{d}v}
+= \frac{1}{2}m\frac{\langle v^3 \rangle}{\langle v \rangle}
+\]
+
+对麦克斯韦分布，\(\langle v^3 \rangle = \dfrac{4}{\sqrt{\pi}}\left(\dfrac{2k_BT}{m}\right)^{3/2}\)，\(\langle v \rangle=\sqrt{\dfrac{8k_BT}{\pi m}}\)，代入得：
+\[
+\langle \epsilon \rangle_{\text{撞击}} = 2k_BT
+\]
+
+\subsubsection{题目 6.6}
+气体中的分子以不同的速度运动。一个特定分子有速度 \(\boldsymbol{v}\)、速率 \(v=|\boldsymbol{v}|\)，并与某一固定轴夹角为 \(\theta\)。已知速率在 \(v\) 至 \(v+\mathrm{d}v\) 之间、与固定轴夹角在 \(\theta\) 至 \(\theta+\mathrm{d}\theta\) 之间的分子数为
+\[
+\frac{1}{2} n f(v)\mathrm{d}v \sin\theta\,\mathrm{d}\theta
+\]
+
+其中 \(n\) 为单位体积分子数，\(f(v)\) 仅为 \(v\) 的函数。不假设 \(f(v)\) 为麦克斯韦分布，一般性地通过积分证明：
+(a) \(\langle u \rangle = 0\)；
+(b) \(\langle u^2 \rangle = \frac{1}{3}\langle v^2 \rangle\)；
+(c) \(\langle |u| \rangle = \frac{1}{2}\langle v \rangle\)。
+其中 \(u\) 是 \(\boldsymbol{v}\) 的任一笛卡儿分量（\(v_x, v_y\) 或 \(v_z\)）。
+
+\subsubsection{解}
+不失一般性取固定轴为 \(z\) 轴，则 \(u=v_z=v\cos\theta\)，\(\theta\in[0,\pi]\)。角度部分归一化为 \(\int_0^\pi \sin\theta\,\mathrm{d}\theta=2\)。
+
+(a)
+\[
+\langle u \rangle = \langle v\cos\theta \rangle
+= \frac{\int_0^\infty v f(v)\mathrm{d}v\int_0^\pi \cos\theta\sin\theta\,\mathrm{d}\theta}
+{\int_0^\infty f(v)\mathrm{d}v\int_0^\pi \sin\theta\,\mathrm{d}\theta}
+\]
+
+因 \(\int_0^\pi \cos\theta\sin\theta\,\mathrm{d}\theta=0\)，故 \(\langle u \rangle=0\)。
+
+(b)
+\[
+\langle u^2 \rangle = \langle v^2\cos^2\theta \rangle
+= \langle v^2 \rangle \cdot
+\frac{\int_0^\pi \cos^2\theta\sin\theta\,\mathrm{d}\theta}{\int_0^\pi \sin\theta\,\mathrm{d}\theta}
+\]
+
+角度积分为 \(2/3\) 与 \(2\)，比值为 \(1/3\)，故：
+\[
+\langle u^2 \rangle = \frac{1}{3}\langle v^2 \rangle
+\]
+
+(c)
+\[
+\langle |u| \rangle = \langle v|\cos\theta| \rangle
+= \langle v \rangle \cdot
+\frac{\int_0^\pi |\cos\theta|\sin\theta\,\mathrm{d}\theta}{\int_0^\pi \sin\theta\,\mathrm{d}\theta}
+\]
+
+由于 \(|\cos\theta|\) 对称，\(\int_0^\pi |\cos\theta|\sin\theta\,\mathrm{d}\theta = 1\)，除以 \(2\) 得 \(1/2\)，故：
+\[
+\langle |u| \rangle = \frac{1}{2}\langle v \rangle
+\]

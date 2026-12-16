@@ -1,0 +1,51 @@
+\documentclass[12pt, a4paper]{ctexart}
+
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.5}
+
+\usepackage{amsmath, amssymb, amsthm, mathrsfs}
+\numberwithin{equation}{section}
+\usepackage{siunitx}
+\usepackage{physics}
+\usepackage{bm}
+
+\usepackage{graphicx}
+\graphicspath{{image/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{subcaption}
+
+
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=blue!80!black, urlcolor=cyan]{hyperref}
+\usepackage{cleveref}
+
+\usepackage{enumitem}
+
+% 定理环境
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\renewcommand{\proofname}{\textbf{证明}}
+
+% 快捷命令
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\begin{document}
+\tableofcontents
+\newpage
+
+\include{chap1}
+\include{chap2}
+\include{chap3}
+\include{chap0}
+
+\end{document}

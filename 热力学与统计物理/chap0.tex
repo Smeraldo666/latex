@@ -1,0 +1,43 @@
+\section{常用数学公式}
+
+\subsection{斯特林公式}
+当 \(N\gg 1\) 时
+\[
+\ln N! \approx N\ln N - N
+\]
+
+\subsection{奇次方与偶次方高斯积分}
+设 \(\alpha>0\)
+
+\subsubsection*{奇次方幂}
+\[
+\int_0^\infty v^{2n+1}\mathrm{e}^{-\alpha v^2}\,\mathrm{d}v
+= \frac{n!}{2\alpha^{n+1}}
+\]
+
+\subsubsection*{偶次方幂}
+\[
+\int_0^\infty v^{2n}\mathrm{e}^{-\alpha v^2}\,\mathrm{d}v
+= \frac{(2n-1)!!}{2^{n+1}}\sqrt{\frac{\pi}{\alpha^{2n+1}}}
+\]
+
+\subsubsection*{常用特例}
+奇次方
+\[
+\int_0^\infty v\mathrm{e}^{-\alpha v^2}\,\mathrm{d}v
+= \frac{1}{2\alpha},\qquad
+\int_0^\infty v^3\mathrm{e}^{-\alpha v^2}\,\mathrm{d}v
+= \frac{1}{2\alpha^2},\qquad
+\int_0^\infty v^5\mathrm{e}^{-\alpha v^2}\,\mathrm{d}v
+= \frac{1}{\alpha^3}
+\]
+
+偶次方
+\[
+\int_0^\infty \mathrm{e}^{-\alpha v^2}\,\mathrm{d}v
+= \frac{1}{2}\sqrt{\frac{\pi}{\alpha}},\qquad
+\int_0^\infty v^2\mathrm{e}^{-\alpha v^2}\,\mathrm{d}v
+= \frac{1}{4}\sqrt{\frac{\pi}{\alpha^3}},\qquad
+\int_0^\infty v^4\mathrm{e}^{-\alpha v^2}\,\mathrm{d}v
+= \frac{3}{8}\sqrt{\frac{\pi}{\alpha^5}}
+\]

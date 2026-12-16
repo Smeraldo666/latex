@@ -1,0 +1,84 @@
+\section{麦克斯韦-玻尔兹曼分布}
+
+\subsection{速度分量的概率分布}
+在气体动理论中，原子或分子的平动是最重要的物理情形之一。给定速度分量 \(v_x\) 的概率分布由下式给出：
+\[
+g(v_x) \propto \mathrm{e}^{-m v_x^2 / (2k_B T)}
+\]
+该分布为高斯分布，对称分布于 \(v_x=0\) 附近。
+
+\subsection{分子速率的概率分布}
+对三维速度空间积分（速度空间体积元 \(\mathrm{d}^3v = 4\pi v^2 \mathrm{d}v\)），可得分子速率的概率分布：
+\[
+f(v) \propto v^2 \mathrm{e}^{-m v^2 / (2k_B T)}
+\]
+该式称为\textbf{麦克斯韦-玻尔兹曼分布}（或麦克斯韦速率分布）。其中 \(v^2\) 因子来源于三维速度空间的球壳面积，\(\mathrm{e}^{-m v^2 / (2k_B T)}\) 为玻尔兹曼因子。
+
+\subsection{重要特征平均值}
+麦克斯韦-玻尔兹曼分布下，两个核心平均值为：
+\begin{align*}
+\langle v \rangle = \sqrt{\frac{8k_B T}{\pi m}}, \quad
+\langle v^2 \rangle = \frac{3k_B T}{m}
+\end{align*}
+
+方均根速率 \(v_{\mathrm{rms}} = \sqrt{\langle v^2 \rangle} = \sqrt{\frac{3k_B T}{m}}\)。
+
+\subsection{课后习题}
+
+\subsubsection{题目5.4}
+已知给定分子（质量为 \(m\)）的速率位于 \(v\) 与 \(v+\mathrm{d}v\) 之间的概率为 \(f(v)\mathrm{d}v\)，其中
+\[
+f(v) \propto v^2 \mathrm{e}^{-m v^2 / (2k_B T)}
+\]
+
+忽略归一化常数，计算平均速率 \(\langle v \rangle\) 与速率倒数的平均 \(\langle 1/v \rangle\)，并证明：
+\[
+\langle v \rangle \langle 1/v \rangle = \frac{4}{\pi}
+\]
+
+\subsubsection{解}
+令 \(\alpha = \frac{m}{2k_B T}\)，则未归一化的分布函数可写为 \(f(v) = v^2 \mathrm{e}^{-\alpha v^2}\)。
+
+平均值定义为：
+\[
+\langle A \rangle = \frac{\int_0^\infty A(v) f(v) \mathrm{d}v}{\int_0^\infty f(v) \mathrm{d}v}
+\]
+
+由于比例常数在分子分母中相消，直接计算积分比值即可。
+\[
+I_0 = \int_0^\infty f(v) \mathrm{d}v = \int_0^\infty v^2 \mathrm{e}^{-\alpha v^2} \mathrm{d}v = \frac{\sqrt{\pi}}{4 \alpha^{3/2}}
+\]
+
+\[
+\langle v \rangle = \frac{\int_0^\infty v \cdot v^2 \mathrm{e}^{-\alpha v^2} \mathrm{d}v}{I_0}
+= \frac{\int_0^\infty v^3 \mathrm{e}^{-\alpha v^2} \mathrm{d}v}{I_0}
+\]
+
+利用积分 \(\int_0^\infty v^3 \mathrm{e}^{-\alpha v^2} \mathrm{d}v = \frac{1}{2\alpha^2}\)，得：
+\[
+\langle v \rangle = \frac{\frac{1}{2\alpha^2}}{\frac{\sqrt{\pi}}{4\alpha^{3/2}}}
+= \frac{2}{\sqrt{\pi \alpha}} = \frac{2}{\sqrt{\pi}} \sqrt{\frac{2k_B T}{m}}
+= \sqrt{\frac{8k_B T}{\pi m}}
+\]
+
+\[
+\langle 1/v \rangle = \frac{\int_0^\infty v^{-1} \cdot v^2 \mathrm{e}^{-\alpha v^2} \mathrm{d}v}{I_0}
+= \frac{\int_0^\infty v \mathrm{e}^{-\alpha v^2} \mathrm{d}v}{I_0}
+\]
+
+利用积分 \(\int_0^\infty v \mathrm{e}^{-\alpha v^2} \mathrm{d}v = \frac{1}{2\alpha}\)，得：
+\[
+\langle 1/v \rangle = \frac{\frac{1}{2\alpha}}{\frac{\sqrt{\pi}}{4\alpha^{3/2}}}
+= \frac{2 \sqrt{\alpha}}{\sqrt{\pi}}
+\]
+
+将 \(\alpha = \frac{m}{2k_B T}\) 代入，即：
+\[
+\langle 1/v \rangle = \sqrt{\frac{2m}{\pi k_B T}}
+\]
+
+\[
+\langle v \rangle \langle 1/v \rangle
+= \left(\frac{2}{\sqrt{\pi\alpha}}\right) \left(\frac{2\sqrt{\alpha}}{\sqrt{\pi}}\right)
+= \frac{4}{\pi}
+\]

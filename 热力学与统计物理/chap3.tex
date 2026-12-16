@@ -1,0 +1,112 @@
+\section{分子泄流}
+
+\subsection{分子通量}
+分子通量 \(\Phi\) 是每秒撞击单位面积上的分子数：
+\[
+\Phi = \frac{1}{4}n\langle v\rangle
+\]
+
+结合麦克斯韦分布 \(\langle v\rangle=\sqrt{\dfrac{8k_BT}{\pi m}}\)，也可写成
+\[
+\Phi = \frac{1}{4}n\sqrt{\frac{8k_BT}{\pi m}}
+= n\sqrt{\frac{k_BT}{2\pi m}}
+\]
+
+\subsection{与理想气体方程结合的另一表示式}
+利用 \(p=nk_BT\)，得到粒子通量的另一表示式：
+\[
+\Phi = \frac{p}{\sqrt{2\pi m k_BT}}
+\]
+
+\subsection{通过小孔的分子泄流}
+上述通量公式决定了通过小孔的分子泄流速率。若小孔面积为 \(A\)，则单位时间泄流分子数为
+\[
+\frac{\mathrm{d}N}{\mathrm{d}t} = -\Phi A
+\]
+
+结合理想气体方程即可导出炉内压强随时间的指数衰减规律。
+
+\subsection{课后习题}
+
+\subsubsection{题目 7.6}
+如果允许气体通过小孔流入一个真空球中，并且粒子在与球面第一次撞击的地方就会凝结，证明粒子将会形成均匀的涂层。
+
+\subsubsection{解}
+设小孔位于球面上某点，从该点看球面其余部分。由于球内为真空，粒子从单一小孔沿不同方向直线飞入球内，第一次撞击球面的位置由出射方向决定。
+
+考虑球面上任一面积为 \(\mathrm{d}S\) 的小面元，设从小孔指向该面元的立体角为 \(\mathrm{d}\Omega\)。由于泄流分子在小孔处的角分布（对法向方向）服从余弦函数，即通量正比于 \(\cos\theta\)，其中 \(\theta\) 为出射方向与小孔法线的夹角。
+
+设球半径为 \(R\)，由球面几何给出立体角
+\[
+\mathrm{d}\Omega = \frac{\mathrm{d}S \cos\theta}{r^2}
+\]
+
+其中 \(r\) 为小孔到该面元的距离。弦长 \(r\) 与 \(\cos\theta\) 满足
+\[
+r = 2R\cos\theta
+\]
+
+因此
+\[
+\frac{\cos\theta}{r^2} = \frac{\cos\theta}{4R^2\cos^2\theta}
+= \frac{1}{4R^2\cos\theta}
+\]
+
+另一方面，到达该面元的粒子通量还要乘一次入射方向与球面法线夹角的余弦（凝结面接收通量正比于法向分量），这个夹角正是 \(\theta\)，于是到达面元的粒子数正比于
+\[
+\frac{\cos\theta}{r^2}\cdot\cos\theta\cdot\mathrm{d}S
+= \cos^2\theta \cdot \frac{\mathrm{d}S}{4R^2\cos^2\theta}
+= \frac{\mathrm{d}S}{4R^2}
+\]
+
+结果与 \(\theta\) 无关，即单位面积上沉积的粒子数与面元位置无关，故涂层均匀。
+
+\subsubsection{题目 7.8}
+证明开有一面积为 \(A\) 的小孔、装有热气体（分子质量为 \(m\)、温度为 \(T\)）的炉子（体积为 \(V\)）内部的压强对时间的依赖关系由下式给出
+\[
+p(t)=p(0)\mathrm{e}^{-t/\tau}
+\]
+
+其中
+\[
+\tau = \frac{V}{A}\sqrt{\frac{2\pi m}{k_BT}}
+\]
+
+\subsubsection{解}
+设炉内数密度为 \(n(t)\)，总分子数 \(N=nV\)。小孔泄流使分子数减少，泄流速率为
+\[
+\frac{\mathrm{d}N}{\mathrm{d}t} = -A\Phi
+\]
+
+代入通量公式
+\[
+\Phi = \frac{1}{4}n\sqrt{\frac{8k_BT}{\pi m}}
+= n\sqrt{\frac{k_BT}{2\pi m}}
+\]
+
+得
+\[
+V\frac{\mathrm{d}n}{\mathrm{d}t}
+= -A n\sqrt{\frac{k_BT}{2\pi m}}
+\]
+
+即
+\[
+\frac{\mathrm{d}n}{\mathrm{d}t}
+= -\frac{n}{\tau}
+\]
+
+其中
+\[
+\tau = \frac{V}{A}\sqrt{\frac{2\pi m}{k_BT}}
+\]
+
+积分得
+\[
+n(t)=n(0)\mathrm{e}^{-t/\tau}
+\]
+
+在温度近似保持恒定的条件下，由理想气体方程 \(p=nk_BT\)，压强与数密度同比例衰减：
+\[
+p(t)=p(0)\mathrm{e}^{-t/\tau}
+\]
