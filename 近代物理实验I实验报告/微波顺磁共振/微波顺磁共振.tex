@@ -1,0 +1,170 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{float}
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{微波顺磁共振}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{郑毅}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 11月\quad 25日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{微波顺磁共振1.pdf}
+    \caption{原始数据}
+    \label{fig:标签}
+\end{figure}
+
+\section{实验分析}
+% 数据分析、误差来源、结果讨论等
+\subsection{DPPH的朗德因子 \(g\) 的计算}
+当处于恒定外磁场 \(B_0\) 中的电子自旋磁矩在微波场作用下发生共振跃迁时，满足共振条件：
+\[
+h\nu = g\mu_B B_0
+\]
+其中，普朗克常数 \(h \approx 6.626 \times 10^{-34}\ \mathrm{J\cdot s}\)，玻尔磁子 \(\mu_B \approx 9.274 \times 10^{-24}\ \mathrm{J/T}\)，微波频率 \(\nu = 9.37\ \mathrm{GHz}\)。由此可得朗德因子的计算公式：
+\[
+g = \frac{h\nu}{\mu_B B_0}
+\]
+
+将两组测量的共振中心磁场 \(B_0\) 代入计算：
+\begin{itemize}
+    \item \textbf{第一组数据}（\(B_0 = 331.1\ \mathrm{mT}\)）：
+    \[
+    g_1 = \frac{6.626 \times 10^{-34} \times 9.37 \times 10^9}{9.274 \times 10^{-24} \times 331.1 \times 10^{-3}} \approx 2.020
+    \]
+    \item \textbf{第二组数据}（\(B_0 = 334.3\ \mathrm{mT}\)）：
+    \[
+    g_2 = \frac{6.626 \times 10^{-34} \times 9.37 \times 10^9}{9.274 \times 10^{-24} \times 334.3 \times 10^{-3}} \approx 2.001
+    \]
+\end{itemize}
+两组数据的平均值为 \(g \approx 2.011\)。
+
+理论上，DPPH 作为一种稳定的有机自由基，其分子中未配对电子的轨道角动量基本猝灭，其 \(g\) 值应十分接近自由电子的 \(g\) 值（\(2.0023\)）。本实验测得的 \(g\) 因子与理论值非常接近（第一组相对误差约为 \(0.9\%\)），这一结果不仅证实了微波波段确实能有效激发电子自旋共振，也说明谐振腔的调谐与磁场测量系统（特斯拉计）具有良好的准确性。
+
+\subsection{共振线宽 \(\Delta B_0\) 的测量与讨论}
+共振线宽反映了自旋-自旋弛豫时间 \(T_2\) 的长短。在本实验中，我们采用“半高宽位置移动法”测量线宽。由于实验中记录的是示波器上吸收峰的半高宽度 \(W\) 以及峰值左右移动 \(W/2\) 时对应的磁场 \(B_{01}\) 和 \(B_{02}\)，根据实验步骤，线宽的计算式为：
+\[
+\Delta B_0 = |B_{02} - B_{01}|
+\]
+
+将数据代入：
+\begin{itemize}
+    \item \textbf{第一组数据}（\(W = 1.8\ \mathrm{V}\)）：\(\Delta B_{0,1} = |333.5 - 330.8| = 2.7\ \mathrm{mT}\)。
+    \item \textbf{第二组数据}（\(W = 2.5\ \mathrm{V}\)）：\(\Delta B_{0,2} = |335.4 - 331.7| = 3.7\ \mathrm{mT}\)。
+\end{itemize}
+
+DPPH 在室温下的典型顺磁共振线宽约为 \(1.0 \sim 1.5\ \mathrm{mT}\)。本实验测得的 \(2.7\ \mathrm{mT}\) 和 \(3.7\ \mathrm{mT}\) 均偏大，且两次测量的结果存在较大差异。产生这一误差的主要原因包括：
+\begin{enumerate}
+    \item \textbf{峰值移动法的不确定性}：实验中“调节可变永磁铁使峰值左移/右移 \(W/2\)”的操作，依赖于肉眼观察示波器上波形的移动位置。由于波形存在噪声，判断移动了“一半”存在较大主观误差。
+    \item \textbf{微波桥路平衡状态}：如果魔T的调配器（单螺调配器）未调节到最佳平衡状态，或者样品没有严格放在交变磁场最强处（谐振腔驻波场的波腹），会导致吸收峰的对称性变差，从而影响半高宽的准确读取。
+    \item \textbf{磁场不均与扫描非线性}：可调永磁铁的磁场在空间分布上可能并非完全均匀，且扫描磁场的线性度也可能存在微小偏差，这都会引入额外的线宽展宽。
+\end{enumerate}
+
+\subsection{实验结果的物理意义}
+通过对 \(g\) 因子和线宽的测量，我们不仅观察到了 DPPH 样品的电子自旋共振现象，还从微观层面验证了量子力学中“电子具有自旋角动量”这一基本结论。实验中测得的 \(g\) 因子接近 2，证明了 DPPH 中的未配对电子几乎不受轨道磁矩的影响；而测得的线宽则间接反映了自由基分子在晶格中的环境相互作用。较高的线宽值可能暗示样品中存在着轻微的浓度展宽或自旋-自旋相互作用。
+
+综上，本实验通过微波桥路和可调谐振腔，成功观测到了顺磁共振信号，并准确测定了 DPPH 的 \(g\) 因子，加深了对电子自旋共振原理及微波测量技术的理解。
+
+\section{讨论和心得}
+% 实验中的问题、改进建议、个人体会等
+\subsection{思考题}
+
+\begin{enumerate}
+    \item \textbf{电子自旋共振（ESR）与塞曼效应有什么关系？}
+    
+    \textbf{答：}电子自旋共振（ESR）是塞曼效应在微波频段的具体体现和延伸。塞曼效应是指原子在外磁场中由于磁矩与磁场的相互作用，导致原本简并的能级发生分裂的现象。对于具有未配对电子的顺磁物质，其自旋磁矩在外磁场 \(B_0\) 中会发生取向量子化，分裂为 \(m_s = \pm 1/2\) 两个能级，能级差为 \(\Delta E = g\mu_B B_0\)。当在垂直于外磁场的方向上施加频率为 \(\nu\) 的微波场，且满足 \(h\nu = \Delta E\) 时，电子会在两个塞曼子能级之间发生共振跃迁。因此，ESR 的物理基础正是塞曼效应。
+
+    \item \textbf{本实验所采用的样品是什么？}
+    
+    \textbf{答：}本实验采用的样品是DPPH（二苯基苦酸基联氨），化学式为 \((\mathrm{C_6H_5})_2\mathrm{N-NC_6H_2(NO_2)_3}\)。它是一种稳定的有机自由基，其分子结构中包含一个未配对的电子，因此具有顺磁性，是研究电子自旋共振最常用的标准样品之一。
+
+    \item \textbf{ESR的研究对象是什么？}
+    
+    \textbf{答：}ESR 的研究对象是含有未成对电子的顺磁性物质。具体包括：
+    \begin{itemize}
+        \item 具有奇数个电子的原子（如氢原子）。
+        \item 内电子壳层未被充满的过渡族或稀土族离子（如 \(\mathrm{Fe^{3+}}\)、\(\mathrm{Cu^{2+}}\)）。
+        \item 具有奇数个电子的分子（如 NO）。
+        \item 含有自由基的物质（如本实验的 DPPH）。
+        \item 固体中的杂质和缺陷（如色心）。
+    \end{itemize}
+
+    \item \textbf{电子自旋共振与核磁共振的不同点是什么？}
+    
+    \textbf{答：}两者的主要区别如下：
+    \begin{enumerate}
+        \item \textbf{共振机制不同}：ESR 是电子自旋磁矩在磁场中的能级跃迁；NMR 是原子核自旋磁矩在磁场中的能级跃迁。
+        \item \textbf{磁矩大小与频率不同}：电子的磁矩比原子核磁矩大约 3 个数量级。在相同磁场下，ESR 的共振频率在微波波段（如本实验约 \(9.37\ \mathrm{GHz}\)），而 NMR 通常在射频波段（几十到几百 \(\mathrm{MHz}\)）。
+        \item \textbf{能级分布与信号强度不同}：电子的塞曼能级间距大，上下能级粒子数差更大，因此 ESR 的信号通常比 NMR 强得多。
+        \item \textbf{研究对象不同}：ESR 只对含有未成对电子的物质敏感；NMR 对具有自旋量子数不为零的原子核敏感（如 \({}^{1}\mathrm{H}\)、\({}^{13}\mathrm{C}\) 等），适用范围更广（绝大多数有机物都含氢）。
+    \end{enumerate}
+
+    \item \textbf{样品DPPH应放在谐振腔的什么位置？为什么？}
+    
+    \textbf{答：}样品应放置在矩形谐振腔中微波磁场（交变磁场）最强处（即驻波波腹位置）。
+    
+    \textbf{原因：}顺磁共振的本质是电子自旋磁矩与微波交变磁场 \(B_1\) 发生相互作用。只有将样品置于微波磁场最强的地方，交变磁场对电子自旋的驱动力才最大，才能激发出最强的共振吸收信号。如果放在微波磁场最弱处（波节），则无法有效激发共振。
+\end{enumerate}
+
+\end{document}

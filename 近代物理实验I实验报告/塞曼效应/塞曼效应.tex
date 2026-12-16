@@ -1,0 +1,147 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{float}
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{塞曼效应}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 10月\quad 28日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{塞曼效应1.jpg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{塞曼效应2.jpg}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{塞曼效应3.jpg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{塞曼效应4.jpg}
+    \end{minipage}
+\end{figure}
+
+\section{实验分析}
+% 数据分析、误差来源、结果讨论等
+\subsection{塞曼分裂的理论分析}
+汞原子的 \(546.1\ \mathrm{nm}\) 绿光谱线是由 \(6s7s\ ^3S_1\) 跃迁至 \(6s6p\ ^3P_2\) 产生的。这两个能级的电子总自旋 \(S=1\)，属于反常塞曼效应。
+根据量子力学，上能级 \(^3S_1\) 的朗德因子 \(g_2 = 2\)，磁量子数 \(m_2\) 可取 \(1, 0, -1\)；下能级 \(^3P_2\) 的朗德因子 \(g_1 = 3/2\)，磁量子数 \(m_1\) 可取 \(2, 1, 0, -1, -2\)。
+根据选择定则（\(\Delta m = 0, \pm 1\)），两条能级之间共可发生 9 种跃迁。相邻谱线的裂距均为 \(\frac{1}{2}\) 个洛伦兹单位。由于裂距极小，实验中采用法布里-珀罗（F-P）标准具进行高分辨率干涉测量。
+
+\subsection{波长差与荷质比的计算}
+根据 F-P 标准具干涉原理，微小波长差 \(\Delta \lambda\) 与干涉圆环直径的关系为：
+\[
+\Delta \lambda = \frac{\lambda^2}{2l} \cdot \frac{d_{K1}^2 - d_{K2}^2}{d_{K-1}^2 - d_K^2}
+\]
+其中，\(l\) 为标准具空气间隔（本实验为 \(2.00\ \mathrm{mm}\)），\(d_{K}\) 和 \(d_{K-1}\) 为相邻级次同一波长的圆环直径，\(d_{K1}\) 和 \(d_{K2}\) 为同一级次下分裂谱线的圆环直径。
+通过测得直径的平方差之比，即可求出分裂谱线的波长差 \(\Delta \lambda\)。代入电子荷质比公式：
+\[
+\frac{e}{m_e} = \frac{2\pi c}{lB} \cdot \frac{d_{K1}^2 - d_{K2}^2}{d_{K-1}^2 - d_K^2} \cdot \frac{1}{m_2 g_2 - m_1 g_1}
+\]
+即可求出电子的荷质比。
+
+\subsection{实验数据异常及误差分析}
+本次实验中，软件拟合计算出的荷质比为 \(e/m \approx 8.354\ \mathrm{C/kg}\)。与公认标准值 \(1.759 \times 10^{11}\ \mathrm{C/kg}\) 相比，该结果偏差极大，表明在测量或数据处理环节存在系统性问题。分析其可能的原因如下：
+
+\begin{enumerate}
+    \item \textbf{软件单位或数量级识别错误}：这是最可能的原因。塞曼分裂引起的波长差极小（在 \(0.01\ \mathrm{nm}\) 量级），干涉圆环直径的微小读数误差在经过平方差运算后会被急剧放大。如果软件在计算圆环直径平方差时，像素坐标未正确转换为物理尺寸，或者未乘以正确的放大倍率（如 CCD 标定的比例尺），就会导致计算结果出现数量级错误。
+    \item \textbf{F-P标准具未严格平行}：F-P 标准具的平行度是实验成功的关键。如果两内表面没有严格平行，干涉圆环会变成椭圆。此时测得的“直径”不再准确，导致波长差的计算完全失真。
+    \item \textbf{磁场 \(B\) 的测量偏差}：特斯拉计（高斯计）探头在磁场中的位置可能没有准确放置在汞灯所在的位置，导致测得的磁场 \(B\) 并非光源处的实际磁场。若测得的 \(B\) 偏小，则计算出的荷质比会偏大。
+    \item \textbf{偏振片与 \(\pi/\sigma\) 分量识别错误}：在观察 9 条分裂谱线时，如果偏振片角度未严格调至垂直于磁场方向（横向观察），则无法完全分离 \(\pi\) 分量和 \(\sigma\) 分量，导致圆环重叠，影响中心亮环和分裂环的识别。
+\end{enumerate}
+
+\subsection{改进建议}
+为了获得准确的荷质比，建议在后续实验中：
+\begin{enumerate}
+    \item 检查软件参数设置，确保像素到物理尺寸的标定系数与 CCD 的放大率一致；
+    \item 在施加磁场前，用肉眼或软件反复微调 F-P 标准具的调节螺丝，确保干涉圆环是正圆且在移动眼睛时没有“冒环”或“吸环”现象；
+    \item 多次移动特斯拉计探头，测量磁铁中心区域不同位置的磁场，取平均值；
+    \item 逐一验证软件提取圆环像素坐标的逻辑，必要时可手动测量图像中圆环的像素直径进行人工复算，以排查软件算法的错误。
+\end{enumerate}
+
+\section{讨论和心得}
+% 实验中的问题、改进建议、个人体会等
+\subsection{实验结果的讨论}
+在本次塞曼效应实验中，通过法布里-珀罗（F-P）标准具观察到了汞原子 \(546.1\ \mathrm{nm}\) 谱线在磁场中的分裂现象。在未加磁场时，可以观察到清晰且细锐的同心干涉圆环；施加磁场后，原本的单环分裂为9条谱线，加入偏振片后，能够明显区分出3条 \(\pi\) 成分（线偏振）和6条 \(\sigma\) 成分（圆偏振）。这一直观的光学现象有力地验证了反常塞曼效应的理论预言，即能级在磁场中的分裂与磁量子数的选取规则。
+
+然而，利用智能分析软件处理干涉图像所得的电子荷质比为 \(e/m \approx 8.354\ \mathrm{C/kg}\)，与公认标准值 \(1.759 \times 10^{11}\ \mathrm{C/kg}\) 存在巨大差异。尽管这个数值在数量级上出现了严重错误，但通过回顾实验过程，可以发现问题主要出在图像的物理标定和数据处理环节。
+
+首先，干涉圆环直径的准确测量是计算微小波长差的关键。由于波长差极小，F-P 标准具需要极高的调节精度。如果在实验中标准具的两个内表面没有严格平行，干涉圆环会呈现为椭圆而不是正圆，或者边缘不够锐利，这将导致软件在提取像素半径时产生错误。其次，软件在将像素坐标换算为实际物理距离时，必须有严格的标定系数（如CCD的放大倍率）。如果这一系数缺失或设置错误，导致的误差会被平方运算急剧放大。最后，磁场 \(B\) 的测量精度也至关重要。如果特斯拉计探头放置的位置偏离了发光光源的位置，或者未测得磁场的最强均匀区域，都会导致公式中的分母偏大或偏小。这种系统性的偏差无法通过单纯的多测几次来消除，必须在实验装置和软件配置上寻找根源。
+
+\subsection{实验心得}
+本次塞曼效应实验反映了“高分辨率干涉测量”对实验环境及操作手法的严苛要求。与普通的几何光学实验不同，塞曼效应利用了F-P标准具的多光束干涉原理，能够分辨出仅仅相差千分之几纳米的波长差。这要求实验者在调节光路时，必须保持极高的耐心，仔细微调标准具的螺丝，直到干涉圆环完全同心且边缘细锐。
+
+\end{document}

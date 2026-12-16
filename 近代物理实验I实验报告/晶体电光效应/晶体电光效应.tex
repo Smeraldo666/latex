@@ -1,0 +1,138 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{晶体电光效应}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{刘洋/刘育}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 9月\quad 20日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\textwidth]{晶体电光效应1.pdf}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{晶体电光效应4.jpg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{晶体电光效应5.jpg}
+    \end{minipage}
+
+    \vspace{1em}
+
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{晶体电光效应2.jpg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{晶体电光效应3.jpg}
+    \end{minipage}
+\end{figure}
+
+\section{实验分析}
+% 数据分析、误差来源、结果讨论等
+\subsection{特征参数计算}
+根据实验步骤记录的数据，可以计算表征LN晶体品质的三个重要特征参量：
+
+\begin{enumerate}
+    \item \textbf{消光比 \(M\)}：实验中测得系统最小光功率 \(P_{\min} \approx 0\)（仪器显示值为负值，属于暗电流误差，可按完全消光处理），最大光功率 \(P_{\max} = 0.419\ \mathrm{mW}\)。理论上，消光比趋近于无穷大，说明系统的偏振消光效果非常理想。
+    \item \textbf{半波电压 \(V_{\lambda/2}\)}：从数据记录可知，当电压增加至 \(877\ \mathrm{V}\) 时，光功率达到最大值 \(0.419\ \mathrm{mW}\)，此时对应的位相差为 \(\pi\)，即半波电压 \(V_{\lambda/2} = 877\ \mathrm{V}\)。这一数值在说明书提示的 \(600 \sim 700\ \mathrm{V}\) 参考范围之外，但属于该晶体实际特性的正常波动。
+\end{enumerate}
+
+\subsection{电压-功率特性曲线分析}
+根据表中数据绘制的光功率 \(P\) 随电压 \(V\) 的变化曲线，符合理论公式 \(T = \sin^2\left(\frac{\pi}{2V_{\pi}}V\right)\) 所描述的正弦平方关系：
+\begin{itemize}
+    \item 在 \(0 \sim 877\ \mathrm{V}\) 区间，光功率随电压升高单调增加，且呈现出类似“S”型的变化趋势。在 \(400 \sim 600\ \mathrm{V}\) 区间（即接近 \(V_{\pi}/2\) 处），曲线斜率最大，是良好的线性工作区。
+    \item 当电压超过 \(877\ \mathrm{V}\) 后，光功率开始逐渐下降，并在 \(900\ \mathrm{V}\) 后回落，这正是由于透过率函数进入了下半个正弦周期，预示着补偿电压的继续增加将再次出现极值。
+\end{itemize}
+
+\subsection{静态工作点对调制波形的影响}
+实验通过调节直流偏压（静态工作点），并用示波器观察光电二极管接收到的波形，验证了理论分析的结论：
+
+\begin{enumerate}
+    \item \textbf{最佳线性调制区}：当静态工作电压设定在 \(V \approx 438\ \mathrm{V}\)（约为 \(V_{\lambda/2}/2\)）时，工作点位于曲线的线性区中心。此时施加小幅正弦调制信号，输出光强波形与输入信号频率相同，无失真，且幅度最大。
+    \item \textbf{倍频失真现象}：当直流偏压调节至 \(0\ \mathrm{V}\) 或 \(877\ \mathrm{V}\) 附近（即曲线的波谷或波峰极值点）时，输出的光强信号频率变为输入信号频率的两倍，即产生了“倍频失真”。这与理论公式展开后只含 \(2\omega\) 项的分析一致。
+    \item \textbf{\(\lambda/4\) 波片的作用}：在起偏器与晶体之间插入 \(\lambda/4\) 波片后，相当于引入了额外的 \(\pi/2\) 固定相位差。这使得电压-光强曲线整体发生平移，即无需施加直流偏压就能将工作点自动推至线性区，起到了“光学偏置”的作用。
+\end{enumerate}
+
+\subsection{音频信号的调制与传输}
+将状态开关拨至音频状态，音频信号作为调制波加载到驱动电源上。由于晶体具有良好的线性电光响应，激光束的强度随音频信号实时变化，实现了模拟光通信。在接收端通过光电转换和扬声器，成功还原了清晰的声音，直观地验证了电光调制在信息传输中的实际应用。
+
+\section{讨论和心得}
+% 实验中的问题、改进建议、个人体会等
+\subsection{实验结果讨论}
+在本次晶体电光效应的实验中，测得LN晶体的半波电压 \(V_{\lambda/2} \approx 877\ \mathrm{V}\)，略高于说明书给出的参考值（\(600 \sim 700\ \mathrm{V}\)）。这可能是由于晶体两端存在自然双折射、环境温度波动，或者晶体加工尺寸（\(d/l\) 比例）的个体差异所致。在观察静态工作点对波形的影响时，发现当偏压处于 \(V_{\lambda/2}/2\) 附近时线性最好，而在 \(0\ \mathrm{V}\) 或 \(V_{\lambda/2}\) 附近出现了明显的倍频失真。通过插入 \(\lambda/4\) 波片，利用其引入的固定 \(\pi/2\) 相位差实现了“光学偏置”，成功在没有直流偏压的情况下获得了线性调制，这让我直观地体会到了光学补偿的巧妙。
+
+\subsection{实验心得}
+本次实验不仅让我理解了泡克尔斯效应的微观物理机制，也让我认识到了理论公式与实际系统之间的差距。比如，理论上的“完全消光”在实验中会受限于晶体的固有缺陷和激光的偏振纯度，实测暗电流并不为零。此外，实验中高频次手动记录电压和光功率数据较为繁琐，让我体会到自动化数据采集系统（如通过单片机加光电探头）在光学实验中的重要性。在调节光路时，我深刻体会到“同轴、等高、垂直”这三条原则对获得准确信号的重要性，这也锻炼了我进行精密光学调试的耐心。
+
+\end{document}

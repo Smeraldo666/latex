@@ -1,0 +1,147 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{float} % 加在导言区
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{核磁共振成像}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 11月\quad 3日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{核磁共振成像1.jpg}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{核磁共振成像2.jpg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{核磁共振成像3.jpg}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{核磁共振成像4.jpg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{核磁共振成像5.jpg}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{核磁共振成像6.jpg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{核磁共振成像7.jpg}
+    \end{minipage}
+\end{figure}
+
+\section{实验分析}
+% 数据分析、误差来源、结果讨论等
+\subsection{核磁共振成像的宏观磁化矢量与共振条件}
+人体内含有大量的氢质子（\(^1\mathrm{H}\)），在没有外加磁场时，质子的自旋磁矩杂乱无章，宏观磁化矢量为零。当人体进入主磁场 \(B_0\) 后，质子的自旋磁矩不再随机分布，而是发生能级分裂。处于低能级的质子略多于高能级质子，从而在宏观上产生了一个与主磁场方向一致的纵向磁化矢量 \(M_z\)。
+
+同时，质子除了自旋外，还会绕主磁场方向进行进动。进动频率（即拉莫尔频率）由公式 \(\omega = \gamma B_0\) 决定。由于进动，每个质子的磁化矢量可以分解为纵向和横向分量。由于各质子横向分量的相位不同，宏观横向磁化矢量相互抵消为零。此时，接收线圈无法检测到信号。只有当施加特定频率（等于拉莫尔频率）的射频（RF）脉冲时，低能级质子吸收能量发生共振跃迁，才会使宏观磁化矢量发生偏转，从而产生可被接收线圈检测到的旋转宏观横向磁化矢量。
+
+\subsection{射频脉冲的激发效应}
+实验中的 \(90^{\circ}\) 射频脉冲是产生MR信号的关键。从宏观角度来看，\(90^{\circ}\) 脉冲的能量刚好使纵向磁化矢量 \(M_z\) 完全偏转到 X-Y 平面，产生最大的横向磁化矢量 \(M_{xy}\)。从微观角度来看，\(90^{\circ}\) 脉冲使低能级多出的那部分质子有一半跃迁到了高能级，使得上下能级质子数相等，纵向磁化矢量消失；同时，脉冲的聚相位效应使得原本相位分散的质子横向分量同步，从而形成了一个旋转的宏观横向磁化矢量。这个旋转的磁化矢量切割接收线圈，产生感应电动势，这就是我们观察到的MR信号。
+
+\subsection{梯度线圈的空间定位原理}
+MRI 能够成像而不仅仅是测得一团物质的总体信号，完全依赖于梯度线圈。主磁体提供均匀的 \(B_0\)，而梯度线圈（X、Y、Z轴）在通电后产生随空间位置线性变化的附加磁场。由于拉莫尔频率 \(\omega = \gamma B\)，梯度场的加入使得不同空间位置的质子具有不同的进动频率。例如，沿 Z 轴施加梯度场，头侧和足侧的质子进动频率将出现差异。通过分析接收线圈中信号的不同频率成分，结合梯度场强（mT/m）和切换率参数，计算机系统就可以反演出质子在三维空间中的位置分布，进而重建出图像。这也解释了为什么高梯度场强和高切换率对于实现快速、高分辨的 MRI 成像至关重要。
+
+\subsection{图像信噪比与硬件参数的关系}
+实验中观察到的图像质量（信噪比）与硬件参数密切相关。主磁体的场强 \(B_0\) 越高，参与共振的质子磁化率越大，图像信噪比越高。同时，接收线圈离检查部位越近、体积越小，接收到的有效信号越强，噪声越低。这解释了为何现代 MRI 会针对不同部位（如心脏、脊柱）使用专用的表面线圈，以及相控阵线圈技术为何能显著提升图像质量。此外，主磁场的高度均匀性是保证空间定位准确、减少磁化率伪影的前提，这也是现代磁体需要采用主动及被动匀场技术的原因。
+
+\section{讨论和心得}
+% 实验中的问题、改进建议、个人体会等
+\section{讨论和心得}
+
+\subsection{实验结果讨论与分析}
+在本次核磁共振成像（MRI）原理实验中，我们通过观察不同参数下的信号与图像，验证了 MRI 的基本物理过程。
+
+\begin{enumerate}
+    \item \textbf{主磁场强度与信噪比的关系}：实验中可以明显观察到，在主磁场 \(B_0\) 均匀的前提下，提高主磁场的场强能够显著增强宏观纵向磁化矢量，进而使得 \(90^{\circ}\) 脉冲激发后产生的横向磁化矢量变大。这直接导致接收线圈感应到的 MR 信号增强，图像的信噪比（SNR）得到提升。这与文献中所述“高场强 MRI 仪能提高质子磁化率、增加图像信噪比”的结论完全一致。
+    \item \textbf{梯度场对空间定位的作用}：在观察到不同空间位置的质子进动频率发生偏移时，验证了梯度线圈的空间编码功能。拉莫尔频率 \(\omega = \gamma B\) 表明，由于梯度线圈（如 Z 轴）产生的附加磁场呈线性变化，处于不同位置的质子具有不同的共振频率。如果没有梯度线圈引入的这种频率差异，接收线圈只能获得整体混合信号，无法进行图像重建。实验中梯度场强和切换率的设置，直接决定了空间定位的精度和扫描速度。
+    \item \textbf{射频脉冲的激发效应}：在调节射频脉冲幅度时，我们观察到信号强度随脉冲角度的变化。特别是在施加 \(90^{\circ}\) 脉冲后，宏观磁化矢量完全偏转到 X-Y 平面，此时接收线圈检测到的横向磁化矢量最大，信号最强。如果脉冲能量不足或过大（如变成 \(180^{\circ}\) 脉冲），信号则会出现明显的衰减或反相，这验证了共振跃迁的微观机制。
+\end{enumerate}
+
+\subsection{实验心得}
+本次实验让我理解了 MRI 成像中“微观共振”与“宏观信号”的转化逻辑。进入主磁场后，低能级质子略多于高能级质子所产生的微小差值，正是整个 MR 信号的物理源头。而 \(90^{\circ}\) 脉冲又将这种纵向磁化矢量转化为可被线圈检测的旋转横向磁化矢量，这种从“量子跃迁”到“宏观电流”的物理链条，展示了基础物理原理在现代医学工程中的巨大应用价值。
+
+\end{document}

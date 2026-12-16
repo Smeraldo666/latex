@@ -1,0 +1,190 @@
+\documentclass[UTF8, 12pt, a4paper]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{C:/Users/15368/Documents/latex/实验报告/images/}}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{booktabs}
+
+% ===== 封面信息 =====
+\newcommand{\schoolname}{浙江大学}
+\newcommand{\reporttype}{本科实验报告}
+\newcommand{\coverfield}[2]{\makebox[4em][s]{#1}：#2}
+
+% ===== 正文标题格式 =====
+\ctexset{
+    section = {
+        format = \Large\bfseries,
+        name = {,、},
+        number = \chinese{section},
+    },
+}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries \schoolname \par}
+    \vspace{1.5cm}
+    {\LARGE \reporttype \par}
+    \vspace{2.5cm}
+
+    {\Large
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{l}
+        \coverfield{实验标题}{\underline{\makebox[8cm]{锁相放大器}}} \\[0.2cm]
+        \coverfield{姓\quad 名}{\underline{\makebox[8cm]{王家旭}}} \\[0.2cm]
+        \coverfield{学\quad 院}{\underline{\makebox[8cm]{物理学院}}} \\[0.2cm]
+        \coverfield{专\quad 业}{\underline{\makebox[8cm]{物理学}}} \\[0.2cm]
+        \coverfield{学\quad 号}{\underline{\makebox[8cm]{3240101808}}} \\[0.2cm]
+        \coverfield{指导教师}{\underline{\makebox[8cm]{付海龙}}} \\
+    \end{tabular}
+    }
+    \vfill
+    {\large 2026年\quad 11月\quad 17日 \par}
+    \vspace*{1cm}
+\end{titlepage}
+
+% ==================== 正文 ====================
+\setcounter{page}{1}
+
+\section{实验数据记录和处理}
+% 这里插入原始数据表格或图片，例如：
+% \begin{table}[htbp]
+%     \centering
+%     \caption{原始实验数据}
+%     \begin{tabular}{ccc}
+%         \toprule
+%         物理量 & 测量值 & 不确定度 \\
+%         \midrule
+%         ... & ... & ... \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+实验原始数据以及 \(V_S\)、\(V_N\) 计算脚本见"锁相放大器.zip"压缩包
+
+\section{实验分析}
+% 数据分析、误差来源、结果讨论等
+\subsection{锁相对特定频率不同强度噪声的抑制能力}
+在本实验中，待测信号为频率 \(1\ \mathrm{kHz}\)、有效值 \(200\ \mu\mathrm{V}\) 的正弦波。向系统中加入频率为 \(700\ \mathrm{Hz}\) 的噪声信号，通过改变衰减器的设置，分别模拟了四种不同强度的噪声环境。
+
+对采集的 \(V_R\) 原始数据进行统计分析，将其均值作为锁相测得的信号有效值 \(V_S\)，数据的标准差作为残余噪声有效值 \(V_N\)。定义输入信噪比 \(\eta_0 = V_{S0}/V_{N0}\)（其中 \(V_{S0}\) 取 \(199.6\ \mu\mathrm{V}\)），输出信噪比 \(\eta_1 = V_S/V_N\)，信噪比提升倍数为 \(\alpha = \eta_1 / \eta_0\)。计算得到的数据如下表所示：
+
+\begin{table}[htbp]
+    \centering
+    \caption{不同强度噪声下的锁相测量结果}
+    \begin{tabular}{cccccc}
+        \toprule
+        \multirow{2}{*}{噪声有效值 \(V_{N0}\)} & \multirow{2}{*}{输入信噪比 \(\eta_0\)} & \multicolumn{2}{c}{锁相输出} & \multirow{2}{*}{输出信噪比 \(\eta_1\)} & \multirow{2}{*}{信噪比提升 \(\alpha\)} \\
+        \cmidrule(lr){3-4}
+        & & \(V_S\ (\mu\mathrm{V})\) & \(V_N\ (\mu\mathrm{V})\) & & \\
+        \midrule
+        \(200\ \mu\mathrm{V}\) & \(0.998\) & 199.594 & 0.445 & 448.53 & 449.4 \\
+        \(2\ \mathrm{mV}\)     & \(0.0998\) & 199.562 & 0.495 & 403.16 & 4039.7 \\
+        \(20\ \mathrm{mV}\)    & \(0.00998\) & 199.355 & 0.639 & 311.98 & 31260.5 \\
+        \(200\ \mathrm{mV}\)   & \(0.000998\) & 198.277 & 3.965 & 50.01 & 50110.2 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+从表中可以看出，无论噪声如何增加，锁相测得的信号有效值均稳定在 \(198 \sim 199.6\ \mu\mathrm{V}\) 之间，与真实值极为接近。当噪声强度增加到 \(200\ \mathrm{mV}\)（输入信噪比降至 \(0.001\) 以下）时，信噪比提升倍数 \(\alpha\) 达到了 \(5 \times 10^4\)。这充分证明了锁相放大器能够准确提取出被强噪声完全淹没的信号。残余噪声 \(V_N\) 的轻微增大，反映了落入锁相有效带宽内的残余噪声分量。
+
+\subsection{锁相的频率选择性分析}
+为了验证锁相放大器的“频率锁定”特性，保持噪声幅度为 \(200\ \mathrm{mV}\) 不变，逐步改变噪声频率（从 \(700\ \mathrm{Hz}\) 逼近至 \(950\ \mathrm{Hz}\)），观察其对 \(1\ \mathrm{kHz}\) 待测信号测量结果的影响。数据计算结果如下表所示：
+
+\begin{table}[htbp]
+    \centering
+    \caption{不同频率噪声下的锁相测量结果}
+    \begin{tabular}{ccccc}
+        \toprule
+        噪声频率 & 锁相均值 \(V_S\ (\mu\mathrm{V})\) & 残余噪声 \(V_N\ (\mu\mathrm{V})\) & 输出信噪比 \(\eta_1\) & 信噪比提升 \(\alpha\) \\
+        \midrule
+        \(700\ \mathrm{Hz}\) & 198.277 & 3.965   & 50.01 & 50110 \\
+        \(800\ \mathrm{Hz}\) & 197.792 & 9.099   & 21.74 & 21783 \\
+        \(900\ \mathrm{Hz}\) & 194.487 & 34.987  & 5.56  & 5571 \\
+        \(950\ \mathrm{Hz}\) & 244.637 & 131.400 & 1.86  & 1864 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+随着噪声频率逼近信号频率，锁相输出的标准差急剧增加，信噪比大幅下降。特别是在 \(950\ \mathrm{Hz}\) 时，产生的 \(50\ \mathrm{Hz}\) 差频分量无法被低通滤波器有效衰减，导致测得的均值甚至出现严重失真。这证明了锁相放大器虽然具有极强的频率选择性，但依然无法完全克服与信号频率极为接近的强噪声干扰。
+
+\subsection{时间常数对滤波性能的影响}
+为了进一步抑制与信号频率接近的强噪声（\(950\ \mathrm{Hz}\)，\(200\ \mathrm{mV}\)），本实验通过改变锁相放大器的时间常数（Time Constant），观察低通滤波器带宽变化对测量结果的影响。计算结果如下表所示：
+
+\begin{table}[htbp]
+    \centering
+    \caption{不同时间常数下的锁相测量结果}
+    \begin{tabular}{ccccc}
+        \toprule
+        时间常数 & 锁相均值 \(V_S\ (\mu\mathrm{V})\) & 残余噪声 \(V_N\ (\mu\mathrm{V})\) & 输出信噪比 \(\eta_1\) & 信噪比提升 \(\alpha\) \\
+        \midrule
+        \(100\ \mathrm{ms}\) & 244.637 & 131.400 & 1.86    & 1864 \\
+        \(300\ \mathrm{ms}\) & 196.789 & 15.547  & 12.66   & 12685 \\
+        \(1\ \mathrm{s}\)   & 197.945 & 1.472   & 134.47  & 134740 \\
+        \(3\ \mathrm{s}\)   & 198.212 & 0.195   & 1016.47 & 1018500 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+时间常数从 \(100\ \mathrm{ms}\) 增大到 \(3\ \mathrm{s}\)，等效噪声带宽被成比例压缩。残余噪声 \(V_N\) 从 \(131.400\ \mu\mathrm{V}\) 骤降至 \(0.195\ \mu\mathrm{V}\)，信噪比提升倍数 \(\alpha\) 提高了近三个数量级。实验中也可以明显观察到，时间常数越大，锁相读数稳定所需的时间越长，体现了“高信噪比”与“快速响应”之间的权衡。
+
+\subsection{模拟实际测量：恒流法测电阻}
+实验中利用 \(10\ \mathrm{M}\Omega\) 大电阻提供恒定的微小电流（\(I_S = 200\ \mathrm{mV} / 10\ \mathrm{M}\Omega = 20\ \mathrm{nA}\)），在强白噪声背景下测量未知电阻。通过锁相放大器读取电阻两端电压 \(V_S\)，计算得到 \(R_x = V_S / I_S\)。
+
+\begin{table}[htbp]
+    \centering
+    \caption{白噪声背景下的未知电阻测量结果}
+    \begin{tabular}{cccc}
+        \toprule
+        样品编号 & 锁相电压 \(V_S\ (\mu\mathrm{V})\) & 残余噪声 \(V_N\ (\mu\mathrm{V})\) & 计算电阻 \(R_x\) \\
+        \midrule
+        Rx1 & 0.207   & 0.003 & \(10.35\ \Omega\) \\
+        Rx2 & 2.080   & 0.005 & \(104\ \Omega\) \\
+        Rx3 & 19.975  & 0.005 & \(998.75\ \Omega\) \\
+        Rx4 & 200.816 & 0.015 & \(10.04\ \mathrm{k}\Omega\) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+在示波器上仅能看到杂乱无章的白噪声波形，待测信号被完全淹没。但锁相放大器利用其极窄的等效带宽，成功从强噪声中提取出了微弱的直流电压信号，准确测量出了从 \(10\ \Omega\) 到 \(10\ \mathrm{k}\Omega\) 的四个不同量级的电阻值。输出信噪比依然保持在几十到上万的水平，这直观地展示了锁相放大器在微弱信号检测领域的强大实用价值。
+
+\section{讨论和心得}
+% 实验中的问题、改进建议、个人体会等
+\subsection{思考题}
+
+\begin{enumerate}
+    \item \textbf{参考信号与被测信号是否一定要频率相等才能进行测量？为什么？}
+
+    \textbf{答：不需要绝对相等，但为了获得最佳的信噪比，通常要求两者频率相等。}
+
+    根据相敏检波（PSD）的原理，锁相放大器是将输入信号与参考信号相乘。如果被测信号频率 \(\omega_s\) 与参考信号频率 \(\omega_r\) 不相等，二者相乘后会产生一个频率为 \(|\omega_s - \omega_r|\) 的差频信号（以及一个和频信号）。
+    \begin{itemize}
+        \item 若两者频率差很小，差频信号是一个低频交流信号。只要低通滤波器的带宽设置得足够窄（即时间常数足够大），这个低频差频信号依然可以被滤除，此时锁相仍能测量出信号的幅值，只是输出会存在一定的波动。
+        \item 但如果两者频率相差较大，产生的差频信号频率较高，超出了低通滤波器的截止频率，该信号会被完全滤除，导致测量结果为零。
+        \item 此外，如果两者频率不等，测量结果将包含相位差 \((\omega_s - \omega_r)t\) 带来的周期性调制，导致读数不稳。因此，在实际测量中，必须使用与待测信号同频的参考信号，才能得到稳定、精确的直流输出。
+    \end{itemize}
+
+    \item \textbf{为什么信号发生器的频率逐渐接近 1KHz 时，锁相测量的信噪比逐渐变差？为什么调节时间常数或 dB 后又逐渐变好？}
+
+    \textbf{答：这涉及锁相放大器的差频效应与低通滤波器的带宽限制。}
+
+    \textbf{（1）频率接近导致信噪比变差的原因}：
+    当信号发生器输出的噪声频率（如从 \(700\ \mathrm{Hz}\) 增加到 \(950\ \mathrm{Hz}\)）逐渐逼近待测信号频率（\(1\ \mathrm{kHz}\)）时，二者在相敏检波器中相乘产生的差频信号频率越来越低（从 \(300\ \mathrm{Hz}\) 降至 \(50\ \mathrm{Hz}\)）。低通滤波器对高频信号衰减极大，但对这种低频差频信号的衰减能力有限。这就导致原本应该被滤除的噪声，有一部分以低频交流的形式“漏”到了输出端（正如你实验中 \(950\ \mathrm{Hz}\) 时残余噪声急剧增大至 \(131.4\ \mu\mathrm{V}\)），从而使得信噪比显著恶化。
+
+    \textbf{（2）调节时间常数使其变好的原因}：
+    时间常数决定了低通滤波器的截止频率（带宽）。时间常数越大，滤波器的截止频率越低，带宽越窄（例如从 \(100\ \mathrm{ms}\) 增大至 \(3\ \mathrm{s}\)，带宽急剧减小）。这使得即使是很低频率的差频信号（如 \(50\ \mathrm{Hz}\)）也能被有效衰减。因此，增大时间常数后，输出端的残余噪声大幅下降，信噪比随之提高（你实验中 \(3\ \mathrm{s}\) 时的残余噪声降至 \(0.195\ \mu\mathrm{V}\)）。当然，代价是锁相放大器的响应时间变长。
+
+    \textbf{调节陡降（dB/Slope）的作用}：
+    陡降（Slope）参数决定了低通滤波器在过渡区域的衰减斜率（例如 \(12\ \mathrm{dB/Oct}\) 或 \(24\ \mathrm{dB/Oct}\)）。增大陡降值可以使滤波器的截止带更陡峭，对刚过截止频率的差频噪声抑制能力更强。因此，适当调大 dB 值也能在不改变时间常数的情况下，进一步滤除低频噪声，改善信噪比。
+\end{enumerate}
+
+\end{document}
