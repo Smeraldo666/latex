@@ -1,0 +1,192 @@
+\section{气体的输运性质}
+
+\subsection{黏性}
+由动量通量
+\[
+\Pi_z = -\eta\frac{\partial\langle\mu_x\rangle}{\partial z}
+\]
+
+定义的黏性系数 \(\eta\)（简单动理论近似）为
+\[
+\eta = \frac{1}{3}nm\lambda\langle v\rangle
+\]
+
+\subsection{热传导}
+由热流
+\[
+J_z = -\kappa\frac{\partial T}{\partial z}
+\]
+
+定义的热导率 \(\kappa\)（简单动理论近似）为
+\[
+\kappa = \frac{1}{3}C_V\lambda\langle v\rangle
+\]
+
+其中 \(C_V\) 为单位体积热容。
+
+\subsection{扩散}
+由粒子通量
+\[
+\Phi_z = -D\frac{\partial n^*}{\partial z}
+\]
+
+定义的扩散系数 \(D\)（简单动理论近似）为
+\[
+D = \frac{1}{3}\lambda\langle v\rangle
+\]
+
+\subsection{成立条件与更细致的理论}
+上述简单动理论关系假设
+\[
+L \gg \lambda \gg d
+\]
+
+其中 \(L\) 为宏观尺度，\(\lambda\) 为平均自由程，\(d\) 为分子直径。更细致的输运理论（如 Chapman-Enskog 展开）会修正各方程开头的数值因子，但不改变量纲结构。
+
+各输运系数对压强、温度、分子质量和分子直径的依赖关系如下表：
+
+\begin{center}
+\begin{tabular}{ccc}
+\hline
+\(\eta\) & \(\kappa\) & \(D\) \\
+\hline
+\(\propto p^0\) & \(\propto p^0\) & \(\propto p^{-1}\) \\
+\(\propto T^{1/2}\) & \(\propto T^{1/2}\) & \(\propto T^{3/2}\) \\
+\(\propto m^{1/2}d^{-2}\) & \(\propto m^{-1/2}d^{-2}\) & \(\propto m^{-1/2}d^{-2}\) \\
+\hline
+\end{tabular}
+\end{center}
+
+其中 \(\propto p^0\) 表示与压强无关。
+
+\subsection{课后习题}
+
+\subsubsection{题目 9.4}
+有两个半径均为 \(5\,\mathrm{cm}\) 的平面圆盘，同轴安装，相邻的表面相距 \(1\,\mathrm{mm}\)。它们放置于一个包含处于 STP 的氩气（黏性系数为 \(2.1\times10^{-5}\,\mathrm{N\cdot s\cdot m^{-2}}\)）的容器中，并且可绕它们的共同轴自由转动。圆盘之一以角速度 \(10\,\mathrm{rad\cdot s^{-1}}\) 转动。求保持另一个圆盘静止所必须施加的力矩。
+
+\subsubsection{解}
+两圆盘间氩气形成库埃特流，速度梯度近似为
+\[
+\frac{\mathrm{d}u}{\mathrm{d}z} = \frac{\omega r}{h}
+\]
+
+其中 \(r\) 为半径，\(h=1\,\mathrm{mm}\) 为圆盘间距。切应力为
+\[
+\tau(r) = \eta\frac{\omega r}{h}
+\]
+
+在半径 \(r\) 到 \(r+\mathrm{d}r\) 的圆环上，切向力为
+\[
+\mathrm{d}F = \tau(r)\cdot 2\pi r\,\mathrm{d}r
+= \eta\frac{\omega}{h}2\pi r^2\,\mathrm{d}r
+\]
+
+该力对轴的力矩为
+\[
+\mathrm{d}M = r\,\mathrm{d}F
+= \eta\frac{\omega}{h}2\pi r^3\,\mathrm{d}r
+\]
+
+对圆盘面积分：
+\[
+M = \int_0^R \eta\frac{\omega}{h}2\pi r^3\,\mathrm{d}r
+= \frac{\pi\eta\omega R^4}{2h}
+\]
+
+代入数据：\(R=0.05\,\mathrm{m}\)，\(h=1\times10^{-3}\,\mathrm{m}\)，\(\omega=10\,\mathrm{rad/s}\)，\(\eta=2.1\times10^{-5}\,\mathrm{N\cdot s/m^2}\)，得
+\[
+M = \frac{\pi\times2.1\times10^{-5}\times10\times(0.05)^4}
+{2\times10^{-3}}
+\approx 2.06\times10^{-7}\,\mathrm{N\cdot m}
+\]
+
+故所必须施加的力矩约为 \(2.1\times10^{-7}\,\mathrm{N\cdot m}\)。
+
+\subsubsection{题目 9.5}
+在一定压强范围下测量氩气（\({}^{40}\mathrm{Ar}\)）的黏性系数 \(\eta\)，得到两个温度下的下列结果：
+\[
+500\,\mathrm{K}\ \text{时，}\ \eta\approx 3.5\times10^{-5}\,\mathrm{kg\cdot m^{-1}\cdot s^{-1}}
+\]
+\[
+2000\,\mathrm{K}\ \text{时，}\ \eta\approx 8.0\times10^{-5}\,\mathrm{kg\cdot m^{-1}\cdot s^{-1}}
+\]
+
+发现黏性系数近似地与压强无关。试讨论这些数据与下列两种情况的符合程度：(i) 简单的动理学理论；(ii) 在低温下，从固态氩的密度导出的氩原子的直径（\(0.34\,\mathrm{nm}\)）。
+
+\subsubsection{解}
+(i) 与简单动理学理论的符合程度
+
+简单动理论给出
+\[
+\eta = \frac{1}{3}nm\lambda\langle v\rangle
+\]
+
+而
+\[
+\lambda = \frac{1}{\sqrt{2}\,n\sigma},\qquad
+\langle v\rangle = \sqrt{\frac{8k_BT}{\pi m}}
+\]
+
+故
+\[
+\eta \propto m^{1/2}d^{-2}T^{1/2}\propto T^{1/2}
+\]
+
+且与压强 \(p\) 无关，这与实验观察一致。
+
+检验温度指数：由两温度数据
+\[
+\frac{\eta(2000)}{\eta(500)}
+= \frac{8.0\times10^{-5}}{3.5\times10^{-5}}
+\approx 2.29
+\]
+
+若 \(\eta\propto T^{1/2}\)，则理论比值为
+\[
+\left(\frac{2000}{500}\right)^{1/2}=2
+\]
+
+实验值 \(2.29\) 与理论 \(2\) 有一定偏差，说明简单动理论在定量上只给出粗略近似，但温度升高 \(\eta\) 增大的定性趋势及压强无关性符合。
+
+(ii) 与低温固态氩密度导出直径的比较
+
+取 \(m = 40\,\mathrm{u} = 40\times1.66\times10^{-27}\,\mathrm{kg}
+\approx 6.64\times10^{-26}\,\mathrm{kg}\)，\(d=0.34\,\mathrm{nm}=3.4\times10^{-10}\,\mathrm{m}\)。
+
+在 \(T=500\,\mathrm{K}\)：
+\[
+\langle v\rangle = \sqrt{\frac{8k_BT}{\pi m}}
+= \sqrt{\frac{8\times1.38\times10^{-23}\times500}
+{\pi\times6.64\times10^{-26}}}
+\approx 514\,\mathrm{m/s}
+\]
+
+由简单公式反推
+\[
+\eta_{\text{理论}}
+= \frac{1}{3}nm\lambda\langle v\rangle
+= \frac{1}{3}\frac{m\langle v\rangle}{\sqrt{2}\sigma}
+= \frac{m\langle v\rangle}{3\sqrt{2}\pi d^2}
+\]
+
+代入：
+\[
+\eta_{\text{理论}}
+= \frac{6.64\times10^{-26}\times514}
+{3\sqrt{2}\pi(3.4\times10^{-10})^2}
+\approx 2.2\times10^{-5}\,\mathrm{kg/(m\cdot s)}
+\]
+
+与实验值 \(3.5\times10^{-5}\) 同数量级，但理论偏低约 \(40\%\)。
+
+在 \(T=2000\,\mathrm{K}\)：
+\[
+\langle v\rangle \approx 1028\,\mathrm{m/s}
+\]
+
+同样算得
+\[
+\eta_{\text{理论}}\approx 4.5\times10^{-5}\,\mathrm{kg/(m\cdot s)}
+\]
+
+实验值 \(8.0\times10^{-5}\) 约为理论值的 \(1.8\) 倍。

@@ -1,0 +1,123 @@
+\section{平均自由程与碰撞}
+
+\subsection{平均散射时间}
+平均散射时间（平均碰撞间隔时间）由下式给出：
+\[
+\tau = \frac{1}{n\sigma\langle v_r\rangle}
+\]
+
+其中 \(n\) 为单位体积分子数，\(\langle v_r\rangle\) 为分子间的平均相对速率，满足近似关系
+\[
+\langle v_r\rangle \approx \sqrt{2}\,\langle v\rangle
+\]
+
+\subsection{碰撞截面}
+分子碰撞截面定义为
+\[
+\sigma = \pi d^2
+\]
+
+其中 \(d\) 为分子直径。结合 \(\langle v\rangle = \sqrt{8k_BT/(\pi m)}\)，平均相对速率为
+\[
+\langle v_r\rangle \approx \sqrt{2}\,\langle v\rangle = \sqrt{\frac{16k_BT}{\pi m}}
+\]
+
+于是平均散射时间也可写为
+\[
+\tau = \frac{1}{n\sigma\langle v_r\rangle}
+\approx \frac{1}{\sqrt{2}\,n\sigma\langle v\rangle}
+\]
+
+\subsection{平均自由程}
+平均自由程 \(\lambda\) 为分子在两次碰撞间平均行进的距离：
+\[
+\lambda = \langle v\rangle\tau = \frac{1}{\sqrt{2}\,n\sigma}
+\]
+
+也可以写成
+\[
+\lambda = \frac{k_BT}{\sqrt{2}\,p\sigma}
+\]
+
+这说明在给定温度与压强下，平均自由程与碰撞截面成反比。
+
+\subsection{课后习题}
+
+\subsubsection{题目 8.2}
+(a) 证明自由程的方均根由 \(\sqrt{2}\lambda\) 给出，其中 \(\lambda\) 是平均自由程。
+
+(b) 最概然的自由程长度是什么？
+
+(c) 分子行进的距离大于 (i) \(\lambda\)；(ii) \(2\lambda\)；(iii) \(5\lambda\) 的百分比各是多少？
+
+\subsubsection{解}
+(a) 设 \(P(x)\) 为分子行进距离 \(x\) 仍未发生碰撞的概率，则
+\[
+P(x+\mathrm{d}x)=P(x)\left(1-\frac{\mathrm{d}x}{\lambda}\right)
+\]
+
+两边减去 \(P(x)\) 并除以 \(\mathrm{d}x\)，取极限得微分方程
+\[
+\frac{\mathrm{d}P}{\mathrm{d}x}=-\frac{P}{\lambda}
+\]
+
+解为
+\[
+P(x)=\mathrm{e}^{-x/\lambda}
+\]
+
+自由程恰好落在 \(x\) 到 \(x+\mathrm{d}x\) 内的概率，等于行进到 \(x\) 尚未碰撞、而在 \(\mathrm{d}x\) 内发生碰撞的概率：
+\[
+f(x)\mathrm{d}x = P(x)\cdot\frac{\mathrm{d}x}{\lambda}
+= \frac{1}{\lambda}\mathrm{e}^{-x/\lambda}\mathrm{d}x
+\]
+
+因此自由程的概率密度为
+\[
+f(x)=\frac{1}{\lambda}\mathrm{e}^{-x/\lambda}
+\]
+
+平方平均自由程为
+\[
+\langle x^2\rangle=\int_0^\infty x^2 f(x)\,\mathrm{d}x
+=\int_0^\infty \frac{x^2}{\lambda}\mathrm{e}^{-x/\lambda}\,\mathrm{d}x
+=2\lambda^2
+\]
+
+因此方均根自由程为
+\[
+x_{\mathrm{rms}}=\sqrt{\langle x^2\rangle}=\sqrt{2}\,\lambda
+\]
+
+(b) 最概然自由程是使概率密度 \(f(x)\) 取极大值的 \(x\)。由于
+\[
+f(x) = \frac{1}{\lambda}\mathrm{e}^{-x/\lambda}
+\]
+
+在 \(x\ge 0\) 上单调递减，其极大值出现在 \(x=0\)。因此最概然自由程为
+\[
+x_{\mathrm{mp}} = 0
+\]
+
+(c) 分子行进距离大于 \(x\) 的概率为
+\[
+P(X>x) = \int_x^\infty \frac{1}{\lambda}\mathrm{e}^{-x'/\lambda}\mathrm{d}x'
+= \mathrm{e}^{-x/\lambda}
+\]
+
+因此：
+
+(i) 大于 \(\lambda\) 的比例：
+\[
+P(X>\lambda) = \mathrm{e}^{-1} \approx 36.8\%
+\]
+
+(ii) 大于 \(2\lambda\) 的比例：
+\[
+P(X>2\lambda) = \mathrm{e}^{-2} \approx 13.5\%
+\]
+
+(iii) 大于 \(5\lambda\) 的比例：
+\[
+P(X>5\lambda) = \mathrm{e}^{-5} \approx 0.674\%
+\]
