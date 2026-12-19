@@ -1,0 +1,381 @@
+\section{等温和绝热过程}
+
+\subsection{可逆性}
+可逆过程是系统每一步都无限接近平衡态、且可沿原路径无耗散地逆向复原的过程。无摩擦、准静态是典型可逆条件；实际过程常不可逆。
+
+\subsection{理想气体的等温过程}
+等温膨胀中
+\[
+\Delta T=0
+\]
+
+对理想气体
+\[
+pV=\text{常数}
+\]
+
+等温膨胀做功
+\[
+W=\int_{V_1}^{V_2}-p\,\mathrm{d}V
+=-nRT\ln\frac{V_2}{V_1}
+\]
+
+\subsection{理想气体的绝热过程}
+一个绝热的变化是既不透热（没有热量流动）又是可逆的变化。在理想气体的绝热膨胀中
+\[
+pV^\gamma=\text{常数}
+\]
+
+其中绝热指数
+\[
+\gamma=\frac{C_p}{C_V}
+\]
+
+等价关系还有
+\[
+TV^{\gamma-1}=\text{常数},\quad
+T^\gamma p^{1-\gamma}=\text{常数}
+\]
+
+\subsection{绝热大气}
+大气快速垂直位移近似为绝热过程，温度随高度递减：
+\[
+\frac{\mathrm{d}T}{\mathrm{d}z}=-\frac{mg}{C_p}
+\]
+
+量 \(mg/C_p\) 称为绝热温度垂直下降率。
+
+\subsection{课后习题}
+
+\subsubsection{题目 12.2}
+假设气体遵从定律 \(pV=f(T)\)，其中 \(f(T)\) 只是 \(T\) 的函数。试证明，这个定律意味着下列关系
+\[
+\left(\frac{\partial p}{\partial T}\right)_V=\frac{1}{V}\frac{\mathrm{d}f}{\mathrm{d}T}
+\]
+\[
+\left(\frac{\partial V}{\partial T}\right)_p=\frac{1}{p}\frac{\mathrm{d}f}{\mathrm{d}T}
+\]
+
+再证明
+\[
+\left(\frac{\partial Q}{\partial V}\right)_p=C_p\left(\frac{\partial T}{\partial V}\right)_p
+\]
+\[
+\left(\frac{\partial Q}{\partial p}\right)_V=C_V\left(\frac{\partial T}{\partial p}\right)_V
+\]
+
+在绝热变化中，有
+\[
+\mathrm{d}Q=\left(\frac{\partial Q}{\partial p}\right)_V\mathrm{d}p+\left(\frac{\partial Q}{\partial V}\right)_p\mathrm{d}V=0
+\]
+
+由此证明 \(pV^\gamma\) 是常数。\\
+\textbf{解}
+
+由
+\[
+pV=f(T)
+\]
+
+恒容下对 \(T\) 求导：
+\[
+V\left(\frac{\partial p}{\partial T}\right)_V=\frac{\mathrm{d}f}{\mathrm{d}T}
+\]
+
+即
+\[
+\left(\frac{\partial p}{\partial T}\right)_V=\frac{1}{V}\frac{\mathrm{d}f}{\mathrm{d}T}
+\]
+
+恒压下对 \(T\) 求导：
+\[
+p\left(\frac{\partial V}{\partial T}\right)_p=\frac{\mathrm{d}f}{\mathrm{d}T}
+\]
+
+即
+\[
+\left(\frac{\partial V}{\partial T}\right)_p=\frac{1}{p}\frac{\mathrm{d}f}{\mathrm{d}T}
+\]
+
+由定压热容定义
+\[
+C_p=\left(\frac{\partial Q}{\partial T}\right)_p
+\]
+
+恒压时
+\[
+\mathrm{d}Q=C_p\,\mathrm{d}T
+\]
+
+故
+\[
+\left(\frac{\partial Q}{\partial V}\right)_p=C_p\left(\frac{\partial T}{\partial V}\right)_p
+\]
+
+同理在恒容时
+\[
+\left(\frac{\partial Q}{\partial p}\right)_V=C_V\left(\frac{\partial T}{\partial p}\right)_V
+\]
+
+绝热时 \(\mathrm{d}Q=0\)，于是
+\[
+C_V\left(\frac{\partial T}{\partial p}\right)_V\mathrm{d}p+C_p\left(\frac{\partial T}{\partial V}\right)_p\mathrm{d}V=0
+\]
+
+由前面偏导得
+\[
+\left(\frac{\partial T}{\partial p}\right)_V=\frac{V}{\mathrm{d}f/\mathrm{d}T}
+\]
+\[
+\left(\frac{\partial T}{\partial V}\right)_p=\frac{p}{\mathrm{d}f/\mathrm{d}T}
+\]
+
+代入得
+\[
+C_V\frac{V}{\mathrm{d}f/\mathrm{d}T}\mathrm{d}p+C_p\frac{p}{\mathrm{d}f/\mathrm{d}T}\mathrm{d}V=0
+\]
+
+约去 \(\mathrm{d}f/\mathrm{d}T\)：
+\[
+C_VV\,\mathrm{d}p+C_pp\,\mathrm{d}V=0
+\]
+
+即
+\[
+\frac{\mathrm{d}p}{p}+\gamma\frac{\mathrm{d}V}{V}=0
+\]
+
+积分得
+\[
+\ln p+\gamma\ln V=\text{常数}
+\]
+
+故
+\[
+pV^\gamma=\text{常数}
+\]
+
+\subsubsection{题目 12.3}
+试解释为什么可以写出如下关系
+\[
+\mathrm{d}Q=C_p\mathrm{d}T+A\mathrm{d}p
+\]
+
+与
+\[
+\mathrm{d}Q=C_V\mathrm{d}T+B\mathrm{d}V
+\]
+
+其中，\(A\) 和 \(B\) 均是常数。将以上两个方程相减，证明
+\[
+(C_p-C_V)\mathrm{d}T=B\mathrm{d}V-A\mathrm{d}p
+\]
+
+且在温度不变时，有
+\[
+\left(\frac{\partial p}{\partial V}\right)_T=\frac{B}{A}
+\]
+
+在绝热变化中，试证明
+\[
+\mathrm{d}p=-(C_p/A)\mathrm{d}T
+\]
+\[
+\mathrm{d}V=-(C_V/B)\mathrm{d}T
+\]
+
+因此在绝热变化中，有
+\[
+\left(\frac{\partial p}{\partial V}\right)_{\text{绝热}}=\gamma\left(\frac{\partial p}{\partial V}\right)_T
+\]
+\[
+\left(\frac{\partial V}{\partial T}\right)_{\text{绝热}}=\frac{1}{1-\gamma}\left(\frac{\partial V}{\partial T}\right)_p
+\]
+\[
+\left(\frac{\partial p}{\partial T}\right)_{\text{绝热}}=\frac{\gamma}{\gamma-1}\left(\frac{\partial p}{\partial T}\right)_V
+\]
+\textbf{解}
+
+简单气体的状态由两个独立参量决定，热量微分在可逆过程中可分别以 \((T,p)\) 和 \((T,V)\) 为自变量展开：
+\[
+\mathrm{d}Q=C_p\mathrm{d}T+A\mathrm{d}p
+\]
+\[
+\mathrm{d}Q=C_V\mathrm{d}T+B\mathrm{d}V
+\]
+
+其中 \(C_p=(\partial Q/\partial T)_p\)、\(C_V=(\partial Q/\partial T)_V\)，\(A,B\) 为该题设常数系数。
+
+两式相减：
+\[
+0=(C_p-C_V)\mathrm{d}T+A\mathrm{d}p-B\mathrm{d}V
+\]
+
+即
+\[
+(C_p-C_V)\mathrm{d}T=B\mathrm{d}V-A\mathrm{d}p
+\]
+
+恒温时 \(\mathrm{d}T=0\)，得
+\[
+0=B\mathrm{d}V-A\mathrm{d}p
+\]
+
+所以
+\[
+\left(\frac{\partial p}{\partial V}\right)_T=\frac{B}{A}
+\]
+
+绝热时 \(\mathrm{d}Q=0\)，由两式分别得
+\[
+C_p\mathrm{d}T+A\mathrm{d}p=0
+\Rightarrow \mathrm{d}p=-\frac{C_p}{A}\mathrm{d}T
+\]
+\[
+C_V\mathrm{d}T+B\mathrm{d}V=0
+\Rightarrow \mathrm{d}V=-\frac{C_V}{B}\mathrm{d}T
+\]
+
+因此
+\[
+\left(\frac{\partial p}{\partial V}\right)_{\text{绝热}}
+=\frac{\mathrm{d}p}{\mathrm{d}V}
+=\frac{-C_p/A}{-C_V/B}
+=\gamma\frac{B}{A}
+=\gamma\left(\frac{\partial p}{\partial V}\right)_T
+\]
+
+其余两式由相应的偏导关系和 \(C_p/C_V=\gamma\) 同理可得。
+
+\subsubsection{题目 12.5}
+两个装备有活塞、体积相等的绝热圆柱体 \(A\) 和 \(B\) 用一个阀门相连。起初，\(A\) 的活塞完全抽出并装有温度为 \(T\) 的单原子理想气体，而 \(B\) 的活塞完全插入并且阀门关闭。计算在下列操作后气体的最终温度，每种操作以完全相同的初始安排开始，忽略圆柱体的热容。
+
+(a) 阀门完全打开，气体通过推开 \(B\) 的活塞缓慢地注入 \(B\)，\(A\) 的活塞保持静止。
+
+(b) 完全抽出 \(B\) 的活塞并稍微地打开阀门。通过以这样的速率推压原来静止的 \(A\) 的活塞使得 \(A\) 中的压强保持恒定，而气体被驱动直至它将进入 \(B\)，两个圆柱体处于热接触。\\
+\textbf{解}
+
+(a) 设每个圆柱体最大体积为 \(V_0\)。初态气体在 \(A\) 中，体积 \(V_0\)，温度 \(T\)。末态气体均匀占据 \(A\) 和 \(B\)，总体积
+\[
+V_f=2V_0
+\]
+
+单原子理想气体
+\[
+C_V=\frac32 R,\qquad C_p=\frac52 R,\qquad \gamma=\frac53
+\]
+
+过程绝热且缓慢推开活塞，视为可逆绝热膨胀。于是
+\[
+TV^{\gamma-1}=\text{常数}
+\]
+
+初末比较：
+\[
+T_f(2V_0)^{\gamma-1}=T V_0^{\gamma-1}
+\]
+
+所以
+\[
+T_f=T\left(\frac12\right)^{\gamma-1}
+=T\left(\frac12\right)^{2/3}
+=\frac{T}{2^{2/3}}
+\]
+
+(b) 设末温为 \(T_f\)，两筒同温，总体积
+\[
+V_f=V_B=V_0
+\]
+
+外界做功：
+\[
+W_{\text{外}}=p_0(V_f-V_i)=p_0V_0
+\]
+
+绝热 \(Q=0\)，由热力学第一定律：
+\[
+\Delta U=W_{\text{外}}
+\]
+
+即
+\[
+C_V(T_f-T)=p_0V_0=RT
+\]
+
+对单原子气体 \(C_V=\frac32R\)，得
+\[
+\frac32R(T_f-T)=RT
+\]
+\[
+T_f-T=\frac23T
+\]
+\[
+T_f=\frac53T
+\]
+
+\subsubsection{题目 12.6}
+在图 12.2（此处略）所示的测量 \(\gamma\) 的吕沙特方法中，质量为 \(m\) 的小球被紧密地置于连接（体积 \(V\) 的）气体容器的管内（截面积为 \(A\)）。容器内气体的压强 \(p\) 稍大于大气压强 \(p_0\)，这是因为球有向下的作用力，于是
+\[
+p=p_0+\frac{mg}{A}
+\]
+
+证明，如果使球有向下的微小位移，它将作简谐运动，其周期 \(\tau\) 由下式给出
+\[
+\tau=2\pi\sqrt{\frac{mV}{\gamma pA^2}}
+\]
+
+可以忽略摩擦力，因为振动相当快，所出现的 \(p\) 和 \(V\) 的变化可以按绝热情况下发生的变化处理。
+
+在该实验 1929 年林克尔（R. Rinkel）所作的改进中，先将球放在颈部位置，此时容器中气体的压强精确等于空气压强。然后令球下落，测量其又将开始向上运动时已下落的距离 \(L\)。证明这个距离由下式给出
+\[
+mgL=\frac{\gamma pA^2L^2}{2V}
+\]
+\textbf{解}
+
+周期公式：球向下微小位移 \(x\)，气体体积改变
+\[
+\Delta V=-Ax
+\]
+
+绝热条件
+\[
+pV^\gamma=\text{常数}
+\]
+
+微分得
+\[
+\mathrm{d}p=-\gamma\frac{p}{V}\mathrm{d}V
+=\gamma\frac{p}{V}Ax
+\]
+
+气体对球的向上附加压力
+\[
+F=-\Delta p\cdot A
+=-\gamma\frac{pA^2}{V}x
+\]
+
+方向与位移相反，等效劲度系数
+\[
+k=\frac{\gamma pA^2}{V}
+\]
+
+故简谐周期
+\[
+\tau=2\pi\sqrt{\frac{m}{k}}
+=2\pi\sqrt{\frac{mV}{\gamma pA^2}}
+\]
+
+下落距离：球从颈部（压强正好为 \(p\)）下落距离 \(L\)，气体被绝热压缩，体积变为 \(V-AL\)。球在最低点重新向上运动时速度为零，由能量守恒，重力势能减少等于压缩气体所做的功：
+\[
+mgL=\int_{V-AL}^{V}p'\mathrm{d}V'
+\]
+
+在小压缩近似下
+\[
+p'\approx p+\gamma\frac{p}{V}AL
+\]
+
+积分得
+\[
+mgL\approx \frac{\gamma pA^2L^2}{2V}
+\]
