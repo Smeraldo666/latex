@@ -1,0 +1,185 @@
+\section{热力学势}
+
+\subsection{热力学势及其微分形式}
+四个热力学势
+\[
+U,\quad H=U+pV,\quad F=U-TS,\quad G=H-TS
+\]
+
+相应的微分形式为
+\[
+\begin{aligned}
+dU &= TdS-pdV\\
+dH &= TdS+Vdp\\
+dF &= -SdT-pdV\\
+dG &= -SdT+Vdp
+\end{aligned}
+\]
+
+\subsection{资用能}
+资用能 \(A=U+p_0V-T_0S\)，对一切自发变化都有 \(dA\le 0\)。与温度 \(T_0\)、压强 \(p_0\) 的热源接触的系统将使其取极小值，即
+\begin{itemize}
+\item 当 \(S\)、\(V\) 一定时，\(U\) 取极小值；
+\item 当 \(S\)、\(p\) 一定时，\(H\) 取极小值；
+\item 当 \(T\)、\(V\) 一定时，\(F\) 取极小值；
+\item 当 \(T\)、\(p\) 一定时，\(G\) 取极小值。
+\end{itemize}
+
+\subsection{麦克斯韦关系}
+由上面四个微分式可得四个麦克斯韦关系
+\[
+\begin{aligned}
+\left(\frac{\partial T}{\partial V}\right)_S&=-\left(\frac{\partial p}{\partial S}\right)_V
+&\quad
+\left(\frac{\partial T}{\partial p}\right)_S&=\left(\frac{\partial V}{\partial S}\right)_p\\
+\left(\frac{\partial S}{\partial V}\right)_T&=\left(\frac{\partial p}{\partial T}\right)_V
+&\quad
+\left(\frac{\partial S}{\partial p}\right)_T&=-\left(\frac{\partial V}{\partial T}\right)_p
+\end{aligned}
+\]
+
+\begin{enumerate}
+\item \(p,V\) 共轭，\(T,S\) 共轭，两对互为对角。
+\item 每条关系两边分子分母分别取自两个共轭对，且各取其一。
+\item 等式一边的角标等于另一边的分母量。
+\item \(T,V\) (或\(p,S\)) 在同侧时有一个负号。
+\end{enumerate}
+
+
+\subsection{课后习题}
+\subsubsection{题目 16.2}
+(a) 导出下列一般关系
+\[
+\begin{aligned}
+\text{(i)}\;&\left(\frac{\partial T}{\partial V}\right)_U
+=-\frac{1}{C_V}\left[T\left(\frac{\partial p}{\partial T}\right)_V-p\right]\\
+\text{(ii)}\;&\left(\frac{\partial T}{\partial V}\right)_S
+=-\frac{1}{C_V}T\left(\frac{\partial p}{\partial T}\right)_V\\
+\text{(iii)}\;&\left(\frac{\partial T}{\partial p}\right)_H
+=\frac{1}{C_p}\left[T\left(\frac{\partial V}{\partial T}\right)_p-V\right]
+\end{aligned}
+\]
+
+在每种情况下等号左边的量适合于考虑一种特定类型的膨胀，指出其分别对应的是什么类型的膨胀。
+
+(b) 利用这些关系，对理想气体证明有 \((\partial T/\partial V)_U=0\) 以及 \((\partial T/\partial p)_H=0\)，并证明沿着等熵线（熵不变的曲线）\((\partial T/\partial V)_S\) 可以导致我们熟知的关系 \(pV^\gamma=\text{常数}\)。\\
+\textbf{解}
+
+(a) 由 \(dU=T\,dS-p\,dV\)，且
+\[
+dS=\frac{C_V}{T}dT+\left(\frac{\partial p}{\partial T}\right)_VdV
+\]
+
+这里用了麦克斯韦关系 \((\partial S/\partial V)_T=(\partial p/\partial T)_V\)。
+
+(i) 等 \(U\) 时 \(0=T\,dS-p\,dV\)，代入上式得
+\[
+0=C_V\,dT+\left[T\left(\frac{\partial p}{\partial T}\right)_V-p\right]dV
+\]
+
+即得
+\[
+\left(\frac{\partial T}{\partial V}\right)_U=-\frac{1}{C_V}\left[T\left(\frac{\partial p}{\partial T}\right)_V-p\right]
+\]
+
+(ii) 等 \(S\) 时 \(dS=0\)，即 \(C_V\,dT+T(\partial p/\partial T)_VdV=0\)，得
+\[
+\left(\frac{\partial T}{\partial V}\right)_S=-\frac{T}{C_V}\left(\frac{\partial p}{\partial T}\right)_V
+\]
+
+(iii) 等 \(H\) 时 \(dH=T\,dS+V\,dp=0\)，而
+\[
+dS=\frac{C_p}{T}dT-\left(\frac{\partial V}{\partial T}\right)_pdp
+\]
+
+代入得
+\[
+0=C_p\,dT-\left[T\left(\frac{\partial V}{\partial T}\right)_p-V\right]dp
+\]
+
+故
+\[
+\left(\frac{\partial T}{\partial p}\right)_H=\frac{1}{C_p}\left[T\left(\frac{\partial V}{\partial T}\right)_p-V\right]
+\]
+
+三者对应的膨胀类型：(i) 等 \(U\)（自由膨胀）；(ii) 等 \(S\)（可逆绝热膨胀）；(iii) 等 \(H\)（节流膨胀，即 Joule--Thomson 膨胀）。
+
+(b) 理想气体 \(pV=nRT\)，故 \((\partial p/\partial T)_V=nR/V=p/T\)，\((\partial V/\partial T)_p=nR/p=V/T\)，代入 (i)、(iii) 即得 \((\partial T/\partial V)_U=0\)、\((\partial T/\partial p)_H=0\)。
+
+由 (ii) 沿等熵线
+\[
+\frac{dT}{T}=-\frac{nR}{C_V}\frac{dV}{V}
+\]
+
+积分得 \(TV^{nR/C_V}=\text{常数}\)。因 \(nR=C_p-C_V\)，\(nR/C_V=\gamma-1\)，故 \(TV^{\gamma-1}=\text{常数}\)，再由 \(pV=nRT\) 得 \(pV^\gamma=\text{常数}\)。
+
+\subsubsection{题目 16.3}
+用热力学第一定律证明
+\[
+\left(\frac{\partial U}{\partial V}\right)_T=\frac{C_p-C_V}{V\beta_p}-p
+\]
+
+其中，\(\beta_p\) 为体胀系数，其余符号有它们通常的含义。\\
+\textbf{解}
+
+由 \(dU=T\,dS-p\,dV\) 及 \((\partial S/\partial V)_T=(\partial p/\partial T)_V\) 得
+\[
+\left(\frac{\partial U}{\partial V}\right)_T=T\left(\frac{\partial p}{\partial T}\right)_V-p
+\]
+
+又 \(dS=\frac{C_V}{T}dT+\left(\frac{\partial p}{\partial T}\right)_VdV\)，等压时
+\[
+C_p=T\left(\frac{\partial S}{\partial T}\right)_p
+=C_V+T\left(\frac{\partial p}{\partial T}\right)_V\left(\frac{\partial V}{\partial T}\right)_p
+\]
+
+而 \((\partial V/\partial T)_p=V\beta_p\)，故
+\[
+\left(\frac{\partial p}{\partial T}\right)_V=\frac{C_p-C_V}{TV\beta_p}
+\]
+
+代入前式即证。
+
+\subsubsection{题目 16.5}
+利用热力学观点导出下面的一般结果，即对于温度 \(T\) 的任何气体，压强由下式给出
+\[
+p=T\left(\frac{\partial p}{\partial T}\right)_V-\left(\frac{\partial U}{\partial V}\right)_T
+\]
+
+其中，\(U\) 是气体的总能量。\\
+\textbf{解}
+
+由 \(dU=T\,dS-p\,dV\)，等温下
+\[
+\left(\frac{\partial U}{\partial V}\right)_T
+=T\left(\frac{\partial S}{\partial V}\right)_T-p
+=T\left(\frac{\partial p}{\partial T}\right)_V-p
+\]
+
+移项即证，此即热力学状态方程。
+
+\subsubsection{题目 16.7}
+证明理想气体的熵可以表示为
+\[
+S=C_V\ln\left(\frac{p}{\rho^\gamma}\right)+\text{常数}
+\]
+
+其中 \(\rho\) 为气体的密度。\\
+\textbf{解}
+
+取一摩尔理想气体，\(pv=RT\)，其熵为
+\[
+s=C_V\ln T+R\ln v+\text{常数}
+\]
+
+将 \(T=pv/R\) 代入，得
+\[
+s=C_V\ln p+(C_V+R)\ln v+\text{常数}
+=C_V\ln p+C_p\ln v+\text{常数}
+\]
+
+因 \(C_p=\gamma C_V\)，且 \(v\propto1/\rho\)，即 \(\ln v=-\ln\rho+\text{常数}\)，故
+\[
+s=C_V\ln p-\gamma C_V\ln\rho+\text{常数}
+=C_V\ln\left(\frac{p}{\rho^\gamma}\right)+\text{常数}
+\]

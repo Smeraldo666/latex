@@ -1,0 +1,317 @@
+\section{熵}
+
+\subsection{熵的定义}
+熵由可逆过程中的热量与温度之比定义：
+\[
+\mathrm{d}S=\frac{\mathrm{d}Q_{\mathrm{rev}}}{T}
+\]
+
+对于可逆等温过程
+\[
+\Delta S=\frac{Q_{\mathrm{rev}}}{T}
+\]
+
+理想气体由状态 \((T_1,V_1)\) 变到 \((T_2,V_2)\) 的熵变为
+\[
+\Delta S=nC_{V,\mathrm{m}}\ln\frac{T_2}{T_1}+nR\ln\frac{V_2}{V_1}
+\]
+
+\subsection{不可逆变化}
+一个孤立系统的熵总是趋于极大值，且在平衡时取极大值：
+\[
+S_{\text{宇宙}}\ \text{只能增加}
+\]
+
+不可逆过程中，系统与环境的宇宙总熵变为正。
+
+\subsection{再论热力学第一定律}
+热力学定律可表述为：
+\[
+(1)\ U_{\text{宇宙}}=\text{常数}
+\]
+\[
+(2)\ S_{\text{宇宙}}\ \text{只能增加}
+\]
+
+结合熵定义得到基本热力学关系
+\[
+\mathrm{d}U=T\mathrm{d}S-p\mathrm{d}V
+\]
+
+该式对可逆变化成立；利用态函数性质与可逆路径计算态函数差时，也普遍适用。
+
+\subsection{焦耳膨胀}
+理想气体向真空自由膨胀（焦耳膨胀）时，\(Q=0\)、\(W=0\)，故 \(\Delta U=0\)，温度不变。熵变为
+\[
+\Delta S=nR\ln\frac{V_2}{V_1}
+\]
+
+\subsection{熵的统计基础}
+熵的统计定义为
+\[
+S=k_{\mathrm{B}}\ln\Omega
+\]
+
+其中 \(\Omega\) 为微观状态数。
+
+\subsection{混合熵}
+两种理想气体等温混合，总体积由 \(V\) 变为 \(V_1+V_2\)，混合熵为
+\[
+\Delta S=n_1R\ln\frac{V_1+V_2}{V_1}
++n_2R\ln\frac{V_1+V_2}{V_2}
+\]
+
+同种气体混合不产生混合熵。
+
+\subsection{麦克斯韦妖}
+麦克斯韦妖若通过分子尺度信息选择分子、使热量自发从低温流向高温，会减少宇宙熵；若计入妖获取和擦除信息所需付出的熵增，总熵仍不会减少。
+
+\subsection{熵和概率}
+吉布斯熵的一般定义为
+\[
+S=-k_{\mathrm{B}}\sum_i P_i\ln P_i
+\]
+
+等概率情形 \(P_i=1/\Omega\) 时退化为
+\[
+S=k_{\mathrm{B}}\ln\Omega
+\]
+
+\subsection{课后习题}
+
+\subsubsection{题目 14.6}
+计算下列过程结束后宇宙的熵变。
+
+(a) 一个电容为 \(1\,\mu\mathrm{F}\) 的电容器连接到一个电动势为 \(100\,\mathrm{V}\)、温度为 \(0^\circ\mathrm{C}\) 的电池（注意：当电容器被电池充电时，仔细思考会发生什么）。
+
+(b) 同样的电容器在充电到 \(100\,\mathrm{V}\) 后，通过 \(0^\circ\mathrm{C}\) 的电阻器放电。
+
+(c) \(1\,\mathrm{mol}\ 0^\circ\mathrm{C}\) 的气体可逆并且等温地膨胀到初始体积的两倍。
+
+(d) \(1\,\mathrm{mol}\ 0^\circ\mathrm{C}\) 的气体可逆并且绝热地膨胀到初始体积的两倍。
+
+(e) 通过打开到有相同体积的真空容器的阀门，进行与 (d) 相同的膨胀。\\
+\textbf{解}
+
+(a) 电容充电过程中，电池克服电势差做功。对于理想电容，电池提供的能量一半储存为电场能 \(\frac12 CV^2\)，另一半以热的形式耗散在导线电阻中（充电过程总是存在等效耗散）：
+\[
+Q_{\text{耗}}=\frac12 CV^2
+\]
+
+电池及导线在 \(T=273.15\,\mathrm{K}\) 下，电池热容极大、温度不变，其熵增
+\[
+\Delta S_{\text{环境}}=\frac{Q_{\text{耗}}}{T}
+=\frac{\frac12 CV^2}{T}
+\]
+
+电容自身无熵变（纯电场能），故宇宙熵变
+\[
+\Delta S_{\text{宇宙}}
+=\frac{CV^2}{2T}
+\]
+
+代入 \(C=1\times10^{-6}\,\mathrm{F}\)，\(V=100\,\mathrm{V}\)，\(T=273.15\,\mathrm{K}\)：
+\[
+\Delta S_{\text{宇宙}}
+=\frac{10^{-6}\times100^2}{2\times273.15}
+\approx1.83\times10^{-5}\,\mathrm{J/K}
+\]
+
+(b) 电容器通过电阻放电，储存的电场能 \(\frac12 CV^2\) 全部转化为电阻的热量：
+\[
+Q=\frac12 CV^2
+\]
+
+电阻在恒温 \(T\) 下散热，环境熵增
+\[
+\Delta S_{\text{宇宙}}=\frac{Q}{T}
+=\frac{CV^2}{2T}
+\approx1.83\times10^{-5}\,\mathrm{J/K}
+\]
+
+(c) 理想气体可逆等温膨胀到体积两倍，\(\Delta T=0\)。系统熵变
+\[
+\Delta S_{\text{气}}=nR\ln\frac{2V}{V}
+=nR\ln2
+\]
+
+可逆等温过程 \(\Delta U=0\)，气体吸热 \(Q=nRT\ln2\)，热源放热同量，热源熵变
+\[
+\Delta S_{\text{源}}=-\frac{Q}{T}=-nR\ln2
+\]
+
+故宇宙熵变
+\[
+\Delta S_{\text{宇宙}}=0
+\]
+
+(d) 可逆绝热膨胀，\(Q=0\)，无熵交换，且可逆，因此宇宙熵变
+\[
+\Delta S_{\text{宇宙}}=0
+\]
+
+(e) 向真空自由膨胀，不可逆绝热，初末体积分别为 \(V\) 和 \(2V\)。对理想气体 \(\Delta U=0\)，温度不变；初末态与可逆等温膨胀相同，故气体熵变
+\[
+\Delta S_{\text{气}}=nR\ln2
+\]
+
+环境无热量交换，熵变为零，于是宇宙熵变
+\[
+\Delta S_{\text{宇宙}}=nR\ln2
+\]
+
+\subsubsection{题目 14.7}
+考虑 \(n\,\mathrm{mol}\) 的气体，最初限制在体积 \(V\) 中并有恒定温度 \(T\)。通过下列过程气体膨胀到总体积 \(\alpha V\)，这里 \(\alpha\) 是一个常数，(a) 等温可逆膨胀以及 (b) 移开隔板并允许气体自由膨胀到真空中，这两种情况示于图 14.9 中。假设气体是理想的，导出每种情况下气体的熵变的表示式。\\
+
+重复情况 (a) 中的计算，假设气体满足范德瓦尔斯气体状态方程
+\[
+\left(p+\frac{n^2a}{V^2}\right)(V-nb)=nRT
+\]
+
+对情况 (b) 进一步证明范德瓦尔斯气体的温度下降量正比于 \((\alpha-1)/\alpha\)。\\
+\textbf{解}
+
+理想气体 (a)：等温可逆膨胀 \(V\to\alpha V\)：
+\[
+\Delta S=nR\ln\frac{\alpha V}{V}=nR\ln\alpha
+\]
+
+理想气体 (b)：自由膨胀到真空，末态体积 \(\alpha V\)，理想气体温度不变，熵是态函数，故
+\[
+\Delta S=nR\ln\alpha
+\]
+
+范德瓦尔斯气体 (a)：等温可逆过程：
+\[
+\mathrm{d}S=\frac{\mathrm{d}Q_{\mathrm{rev}}}{T}
+=\frac{\mathrm{d}U+p\,\mathrm{d}V}{T}
+\]
+
+对范德瓦尔斯气体
+\[
+U=nC_{V,\mathrm{m}}T-\frac{n^2a}{V}
+\]
+
+故
+\[
+\left(\frac{\partial U}{\partial V}\right)_T=\frac{n^2a}{V^2}
+\]
+
+代入得
+\[
+\mathrm{d}S
+=\frac{1}{T}\left(\frac{n^2a}{V^2}+p\right)\mathrm{d}V
+\]
+
+由状态方程
+\[
+p=\frac{nRT}{V-nb}-\frac{n^2a}{V^2}
+\]
+
+所以
+\[
+\frac{n^2a}{V^2}+p=\frac{nRT}{V-nb}
+\]
+
+于是
+\[
+\mathrm{d}S=\frac{nR}{V-nb}\,\mathrm{d}V
+\]
+
+积分：
+\[
+\Delta S=nR\ln\frac{\alpha V-nb}{V-nb}
+\]
+
+范德瓦尔斯气体 (b)：温度下降：自由膨胀绝热且不做功，内能守恒：
+\[
+U(T_{\mathrm{f}},\alpha V)=U(T,V)
+\]
+
+范德瓦尔斯气体内能
+\[
+U=nC_{V,\mathrm{m}}T-\frac{n^2a}{V}
+\]
+
+故
+\[
+nC_{V,\mathrm{m}}T_{\mathrm{f}}-\frac{n^2a}{\alpha V}
+=nC_{V,\mathrm{m}}T-\frac{n^2a}{V}
+\]
+
+移项：
+\[
+nC_{V,\mathrm{m}}(T_{\mathrm{f}}-T)
+=\frac{n^2a}{\alpha V}-\frac{n^2a}{V}
+=-\frac{n^2a}{V}\left(1-\frac1\alpha\right)
+\]
+
+即
+\[
+\Delta T=T_{\mathrm{f}}-T
+=-\frac{na}{C_{V,\mathrm{m}}V}
+\left(\frac{\alpha-1}{\alpha}\right)
+\]
+
+故温度下降量
+\[
+|\Delta T|=\frac{na}{C_{V,\mathrm{m}}V}
+\frac{\alpha-1}{\alpha}
+\propto(\alpha-1)/\alpha
+\]
+
+\subsubsection{题目 14.8}
+系统处于第 \(i\) 个微观态的概率是
+\[
+P_i=\mathrm{e}^{-\beta E_i}/Z
+\]
+
+其中，\(E_i\) 是第 \(i\) 个微观态的能量，\(\beta\) 和 \(Z\) 为常数。证明系统的熵由下式给出
+\[
+S/k_{\mathrm{B}}=\ln Z+\beta U
+\]
+
+其中，\(U=\sum_i P_iE_i\) 是内能。\\
+\textbf{解}
+
+由吉布斯熵定义
+\[
+S=-k_{\mathrm{B}}\sum_i P_i\ln P_i
+\]
+
+代入
+\[
+P_i=\frac{\mathrm{e}^{-\beta E_i}}{Z}
+\]
+
+取对数：
+\[
+\ln P_i=-\beta E_i-\ln Z
+\]
+
+于是
+\[
+S=-k_{\mathrm{B}}\sum_i P_i(-\beta E_i-\ln Z)
+=k_{\mathrm{B}}\beta\sum_i P_iE_i
++k_{\mathrm{B}}\ln Z\sum_i P_i
+\]
+
+利用归一化
+\[
+\sum_i P_i=1
+\]
+
+以及内能
+\[
+U=\sum_i P_iE_i
+\]
+
+得
+\[
+S=k_{\mathrm{B}}\beta U+k_{\mathrm{B}}\ln Z
+\]
+
+两边除以 \(k_{\mathrm{B}}\)：
+\[
+\frac{S}{k_{\mathrm{B}}}=\ln Z+\beta U
+\]

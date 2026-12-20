@@ -1,0 +1,104 @@
+\section{信息论}
+
+\subsection{信息和香农熵}
+事件概率为 \(P\) 时，信息量定义为
+\[
+Q = -\ln P
+\]
+
+香农熵为平均信息量（\(\sum_i P_i = 1\)）：
+\[
+S = \langle Q \rangle = -\sum_i P_i \log P_i
+\]
+
+对数底取 \(2\) 时单位为比特（bit），取自然对数时单位为奈特（nat）。
+
+\subsection{信息和热力学}
+兰道尔原理：温度 \(T\) 下擦除 \(1\,\text{bit}\) 信息至少耗散热量
+\[
+E_{\min} = k_{\mathrm{B}} T \ln 2
+\]
+
+热力学熵与香农熵（取自然对数）相差玻尔兹曼常数：\(S = -k_{\mathrm{B}} \sum_i P_i \ln P_i\)。
+
+\subsection{数据压缩}
+香农信源编码定理：无损压缩后每个符号所需的平均比特数下限为以 \(2\) 为底的香农熵：
+\[
+L_{\min} = -\sum_i P_i \log_2 P_i
+\]
+
+\subsection{量子信息}
+以密度矩阵 \(\boldsymbol{\rho}\) 描述量子态时，香农熵推广为冯·诺依曼熵：
+\[
+S(\boldsymbol{\rho}) = -\operatorname{Tr}(\boldsymbol{\rho} \log \boldsymbol{\rho})
+\]
+
+纯态满足 \(S(\boldsymbol{\rho}) = 0\)。
+
+\subsection{条件概率和联合概率}
+联合概率 \(P(A,B)\) 与条件概率 \(P(A\mid B)\) 满足
+\[
+P(A,B) = P(A\mid B)P(B) = P(B\mid A)P(A)
+\]
+
+\subsection{贝叶斯定理}
+联系后验概率 \(P(A\mid B)\) 与先验概率 \(P(A)\)：
+\[
+P(A\mid B) = \frac{P(B\mid A)P(A)}{P(B)}
+\]
+
+\subsection{课后习题}
+
+\subsubsection{题目 15.1}
+在一块典型的微芯片上，1 比特由使用 \(3\,\mathrm{V}\) 电压的 \(5\,\mathrm{fF}\) 电容器来储存。计算每比特以 \(\mathrm{eV}\) 为单位储存的能量，并将它与室温下消除信息的最小热量耗散即每比特 \(k_{\mathrm{B}} T \ln 2\) 相比较。\\
+\textbf{解}
+
+电容储能：
+\[
+E = \frac{1}{2}CV^2 = \frac{1}{2} \times 5 \times 10^{-15} \times 3^2\,\mathrm{J} = 2.25 \times 10^{-14}\,\mathrm{J} \approx 1.40 \times 10^{5}\,\mathrm{eV}
+\]
+
+室温（\(T = 300\,\mathrm{K}\)）下兰道尔极限：
+\[
+E_{\min} = k_{\mathrm{B}} T \ln 2 \approx 2.87 \times 10^{-21}\,\mathrm{J} \approx 0.0179\,\mathrm{eV}
+\]
+
+比值：
+\[
+\frac{E}{E_{\min}} \approx 7.8 \times 10^{6}
+\]
+
+即储能约为理论最小热量耗散的 \(7.8 \times 10^{6}\) 倍。
+
+\subsubsection{题目 15.3}
+在受到约束 \(\sum_i P_i = 1\) 以及 \(\langle f(x) \rangle = \sum_i P_i f(x_i)\) 的条件下，使香农熵 \(S = -k \sum_i P_i \log P_i\) 取极大值，证明（\(\log\) 取自然对数 \(\ln\)）
+\begin{gather*}
+P_i = \frac{1}{Z(\beta)} \mathrm{e}^{-\beta f(x_i)}, \\
+Z(\beta) = \sum_i \mathrm{e}^{-\beta f(x_i)}, \\
+\langle f(x) \rangle = -\frac{\mathrm{d}}{\mathrm{d}\beta} \ln Z(\beta)
+\end{gather*}
+
+请给出证明。\\
+\textbf{解}
+
+构造拉格朗日函数（乘子 \(\alpha,\beta\)）：
+\[
+\mathcal{L} = -k \sum_i P_i \ln P_i - k\alpha\left(\sum_i P_i - 1\right) - k\beta\left(\sum_i P_i f(x_i) - \langle f(x)\rangle\right)
+\]
+
+由 \(\dfrac{\partial \mathcal{L}}{\partial P_i} = 0\) 得
+\[
+  \ln P_i + 1 + \alpha + \beta f(x_i) = 0 \implies P_i = \mathrm{e}^{-(1+\alpha)}\mathrm{e}^{-\beta f(x_i)}
+\]
+
+代入 \(\sum_i P_i = 1\) 并定义 \(Z(\beta) = \sum_i \mathrm{e}^{-\beta f(x_i)}\)，得
+\[
+  \mathrm{e}^{-(1+\alpha)} = \frac{1}{Z(\beta)} \implies P_i = \frac{1}{Z(\beta)}\mathrm{e}^{-\beta f(x_i)}
+\]
+
+进而
+\[
+  \langle f(x)\rangle = \sum_i P_i f(x_i) = \frac{1}{Z(\beta)}\sum_i f(x_i)\mathrm{e}^{-\beta f(x_i)} = -\frac{1}{Z(\beta)}\frac{\mathrm{d}Z(\beta)}{\mathrm{d}\beta} = -\frac{\mathrm{d}}{\mathrm{d}\beta}\ln Z(\beta)
+\]
+
+又因 \(\dfrac{\partial^2 \mathcal{L}}{\partial P_i \partial P_j} = -\dfrac{k}{P_i}\delta_{ij}\) 负定，故该驻点为极大值点。
