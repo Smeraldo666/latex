@@ -1,0 +1,294 @@
+\section{配分函数}
+
+\subsection{写出配分函数}
+配分函数 \(Z = \sum_\alpha \mathrm{e}^{-\beta E_\alpha}\) 包含了确定许多热力学性质所需的信息。
+
+\subsection{得到态函数}
+只需记住内能 \(U\) 与亥姆霍兹函数 \(F\) 两个基本式：
+\[
+U = -\frac{\mathrm{d}\ln Z}{\mathrm{d}\beta} = k_{\mathrm{B}}T^2\left(\frac{\partial \ln Z}{\partial T}\right)_V,\quad F = -k_{\mathrm{B}}T\ln Z
+\]
+
+其余态函数均由热力学关系导出，并代入 \(U,F\) 化为配分函数表示：
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{}}
+\hline
+态函数 & 由 \(U,F\) 导出的关系 & 统计力学表示式 \\
+\hline
+\(U\) & 基本公式 & \(-\frac{\mathrm{d}\ln Z}{\mathrm{d}\beta} = k_{\mathrm{B}}T^2\left(\frac{\partial \ln Z}{\partial T}\right)_V\) \\
+\(F\) & 基本公式 & \(-k_{\mathrm{B}}T\ln Z\) \\
+\(S\) & \(-\left(\frac{\partial F}{\partial T}\right)_V = \frac{U-F}{T}\) & \(k_{\mathrm{B}}\ln Z + k_{\mathrm{B}}T\left(\frac{\partial \ln Z}{\partial T}\right)_V\) \\
+\(p\) & \(-\left(\frac{\partial F}{\partial V}\right)_T\) & \(k_{\mathrm{B}}T\left(\frac{\partial \ln Z}{\partial V}\right)_T\) \\
+\(H\) & \(U+pV\) & \(k_{\mathrm{B}}T\left[T\left(\frac{\partial \ln Z}{\partial T}\right)_V + V\left(\frac{\partial \ln Z}{\partial V}\right)_T\right]\) \\
+\(G\) & \(F+pV = H-TS\) & \(k_{\mathrm{B}}T\left[-\ln Z + V\left(\frac{\partial \ln Z}{\partial V}\right)_T\right]\) \\
+\(C_V\) & \(\left(\frac{\partial U}{\partial T}\right)_V\) & \(k_{\mathrm{B}}T\left[2\left(\frac{\partial \ln Z}{\partial T}\right)_V + T\left(\frac{\partial^2 \ln Z}{\partial T^2}\right)_V\right]\) \\
+\hline
+\end{tabular*}
+\end{center}
+
+广义力同理，由 \(F\) 对外参量 \(x\) 求偏导得 \(X = -\left(\frac{\partial F}{\partial x}\right)_T = k_{\mathrm{B}}T\left(\frac{\partial \ln Z}{\partial x}\right)_T\)，例如磁化强度 \(M = -\left(\frac{\partial F}{\partial B}\right)_T = k_{\mathrm{B}}T\left(\frac{\partial \ln Z}{\partial B}\right)_T\)。
+
+上述关系式将配分函数与各热力学态函数直接联系起来。
+
+\subsection{组合配分函数}
+对于若干个相互独立的子系统，复合系统的配分函数等于各子系统配分函数的乘积。
+
+\subsection{配分函数解题的一般步骤}
+\begin{enumerate}
+\item 确定能级与简并度：写出系统各微观态能量 \(E_\alpha\) 及简并度 \(g_\alpha\)，明确外场、体积等控制参量（如 \(B\)、\(V\)）。
+\item 写出配分函数 \(Z\)：离散能级用 \(Z = \sum_\alpha g_\alpha \mathrm{e}^{-\beta E_\alpha}\)；连续自由度用 \(Z = \int \mathrm{e}^{-\beta E}\frac{\mathrm{d}\Gamma}{h^{3N}N!}\)；独立子系统满足 \(Z = \prod_i Z_i\)，全同近独立粒子需视情况引入 \(1/N!\)。
+\item 化简并取对数 \(\ln Z\)：利用等比求和、积分或展开公式，将 \(Z\) 化为 \(\beta=1/(k_{\mathrm{B}}T)\) 的显函数，并分离出与温度无关的常数项（如零点能）。
+\item 利用热力学关系求态函数：
+\[
+U = -\frac{\partial \ln Z}{\partial \beta} \quad F = -k_{\mathrm{B}}T\ln Z \quad S = \frac{U-F}{T} \quad p = -\left(\frac{\partial F}{\partial V}\right)_T \quad M = -\left(\frac{\partial F}{\partial B}\right)_T
+\]
+
+再由定义求热容与其它态函数：
+\[
+C = \left(\frac{\partial U}{\partial T}\right) \quad H = U+pV \quad G = H-TS
+\]
+
+\item 极限与近似分析：针对高温、低温、弱场等条件作泰勒展开或渐近近似（如 \(\cosh x \approx 1+\frac{x^2}{2}\)、\(\sinh x \approx x\)），求得热容极限、磁化率 \(\chi = \lim_{B\to 0}\frac{\mu_0 M}{B}\) 等结果。
+\end{enumerate}
+
+\subsection{课后习题}
+
+\subsubsection{题目 20.4}
+证明简谐振子的零点能对它的熵或者热容没有贡献，但对它的内能和亥姆霍兹函数有贡献。\\
+\textbf{解}
+
+简谐振子的能级为
+\[
+E_n = \hbar\omega\left(n+\frac{1}{2}\right) \quad n=0,1,2,\cdots
+\]
+
+其配分函数为
+\[
+Z = \sum_{n=0}^\infty \mathrm{e}^{-\beta\hbar\omega(n+1/2)} = \frac{\mathrm{e}^{-\beta\hbar\omega/2}}{1-\mathrm{e}^{-\beta\hbar\omega}}
+\]
+
+取对数得
+\[
+\ln Z = -\frac{1}{2}\beta\hbar\omega - \ln\left(1-\mathrm{e}^{-\beta\hbar\omega}\right)
+\]
+
+由此可得内能与亥姆霍兹函数分别为
+\[
+U = -\frac{\partial \ln Z}{\partial \beta} = \frac{1}{2}\hbar\omega + \frac{\hbar\omega}{\mathrm{e}^{\beta\hbar\omega}-1}
+\]
+\[
+F = -k_{\mathrm{B}}T\ln Z = \frac{1}{2}\hbar\omega + k_{\mathrm{B}}T\ln\left(1-\mathrm{e}^{-\beta\hbar\omega}\right)
+\]
+
+二者均含有零点能项 \(\frac{1}{2}\hbar\omega\)，故零点能对内能和亥姆霍兹函数有贡献。进一步计算熵与热容：
+\[
+S = \frac{U-F}{T} = k_{\mathrm{B}}\left[\frac{\beta\hbar\omega}{\mathrm{e}^{\beta\hbar\omega}-1} - \ln\left(1-\mathrm{e}^{-\beta\hbar\omega}\right)\right]
+\]
+\[
+C = \frac{\partial U}{\partial T} = k_{\mathrm{B}}(\beta\hbar\omega)^2\frac{\mathrm{e}^{\beta\hbar\omega}}{(\mathrm{e}^{\beta\hbar\omega}-1)^2}
+\]
+
+零点能作为与温度无关的常数项，在 \(U-F\) 中相互抵消，且对温度求导为零，因此对熵和热容均无贡献。即证。
+
+\subsubsection{题目 20.5}
+对在磁场 \(B\) 中的 \(N\) 个无相互作用的自旋 \(\frac{1}{2}\) 粒子，证明能量 \(U\) 由下式给出：
+\[
+U = -N\mu_{\mathrm{B}}B\tanh\left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)
+\]
+
+热容为
+\[
+\frac{C}{Nk_{\mathrm{B}}} = \left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)^2 \operatorname{sech}^2\left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)
+\]
+
+以及熵为
+\[
+\frac{S}{Nk_{\mathrm{B}}} = \ln\left[2\cosh\left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)\right] - \frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\tanh\left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)
+\]\\
+\textbf{解}
+
+单个自旋 \(\frac{1}{2}\) 粒子在磁场中的两个能级为 \(\mp\mu_{\mathrm{B}}B\)，其配分函数为
+\[
+Z_1 = \mathrm{e}^{\beta\mu_{\mathrm{B}}B} + \mathrm{e}^{-\beta\mu_{\mathrm{B}}B} = 2\cosh(\beta\mu_{\mathrm{B}}B)
+\]
+
+\(N\) 个无相互作用粒子的总配分函数为
+\[
+Z = Z_1^N = \left[2\cosh(\beta\mu_{\mathrm{B}}B)\right]^N
+\]
+
+故
+\[
+\ln Z = N\ln\left[2\cosh(\beta\mu_{\mathrm{B}}B)\right]
+\]
+
+内能为
+\[
+U = -\frac{\partial \ln Z}{\partial \beta} = -N\mu_{\mathrm{B}}B\tanh(\beta\mu_{\mathrm{B}}B) = -N\mu_{\mathrm{B}}B\tanh\left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)
+\]
+
+即证能量表达式。热容为
+\[
+C = \frac{\partial U}{\partial T} = -\frac{1}{k_{\mathrm{B}}T^2}\frac{\partial U}{\partial \beta} = Nk_{\mathrm{B}}\left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)^2\operatorname{sech}^2\left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)
+\]
+
+即证热容表达式。熵为
+\[
+S = \frac{U-F}{T} = \frac{U}{T} + k_{\mathrm{B}}\ln Z
+\]
+
+代入 \(U\) 与 \(\ln Z\) 得
+\[
+\frac{S}{Nk_{\mathrm{B}}} = \ln\left[2\cosh\left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)\right] - \frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\tanh\left(\frac{\mu_{\mathrm{B}}B}{k_{\mathrm{B}}T}\right)
+\]
+
+即证。
+
+\subsubsection{题目 20.6}
+某个磁性系统单位体积内含有 \(n\) 个独立的分子，每个分子有 4 个能级，分别为 \(0\)、\(\Delta-g\mu_{\mathrm{B}}B\)、\(\Delta\)、\(\Delta+g\mu_{\mathrm{B}}B\)（\(g\) 为常数）。写出该系统的配分函数，计算亥姆霍兹函数并由此计算磁化强度 \(M\)。证明磁化率 \(\chi\) 由下式给出：
+\[
+\chi = \lim_{B\to 0}\frac{\mu_0 M}{B} = \frac{2n\mu_0 g^2\mu_{\mathrm{B}}^2}{k_{\mathrm{B}}T(3+\mathrm{e}^{\Delta/k_{\mathrm{B}}T})}
+\]\\
+\textbf{解}
+
+单个分子的配分函数为
+\[
+Z_1 = 1 + \mathrm{e}^{-\beta(\Delta-g\mu_{\mathrm{B}}B)} + \mathrm{e}^{-\beta\Delta} + \mathrm{e}^{-\beta(\Delta+g\mu_{\mathrm{B}}B)} = 1 + \mathrm{e}^{-\beta\Delta}\left[1+2\cosh(\beta g\mu_{\mathrm{B}}B)\right]
+\]
+
+单位体积内 \(n\) 个独立分子的系统配分函数为
+\[
+Z = Z_1^n = \left\{1 + \mathrm{e}^{-\beta\Delta}\left[1+2\cosh(\beta g\mu_{\mathrm{B}}B)\right]\right\}^n
+\]
+
+亥姆霍兹函数为
+\[
+F = -k_{\mathrm{B}}T\ln Z = -nk_{\mathrm{B}}T\ln\left\{1 + \mathrm{e}^{-\beta\Delta}\left[1+2\cosh(\beta g\mu_{\mathrm{B}}B)\right]\right\}
+\]
+
+磁化强度为
+\[
+M = -\frac{\partial F}{\partial B} = \frac{2ng\mu_{\mathrm{B}}\mathrm{e}^{-\beta\Delta}\sinh(\beta g\mu_{\mathrm{B}}B)}{1+\mathrm{e}^{-\beta\Delta}\left[1+2\cosh(\beta g\mu_{\mathrm{B}}B)\right]}
+\]
+
+当 \(B\to 0\) 时，利用 \(\sinh x \approx x\) 及 \(\cosh x \approx 1\)，得
+\[
+\chi = \lim_{B\to 0}\frac{\mu_0 M}{B} = \frac{2n\mu_0 g^2\mu_{\mathrm{B}}^2\beta\mathrm{e}^{-\beta\Delta}}{1+3\mathrm{e}^{-\beta\Delta}} = \frac{2n\mu_0 g^2\mu_{\mathrm{B}}^2}{k_{\mathrm{B}}T(3+\mathrm{e}^{\Delta/k_{\mathrm{B}}T})}
+\]
+
+即证。
+
+\subsubsection{题目 20.7}
+三个独立简谐振子系统的能量 \(E\) 为
+\[
+E = \left(n_x+\frac{1}{2}\right)\hbar\omega + \left(n_y+\frac{1}{2}\right)\hbar\omega + \left(n_z+\frac{1}{2}\right)\hbar\omega
+\]
+
+证明配分函数 \(Z\) 由下式给出：
+\[
+Z = Z_{\mathrm{SHO}}^3
+\]
+
+其中，\(Z_{\mathrm{SHO}}\) 是单个简谐振子的配分函数。证明亥姆霍兹函数由下式给出：
+\[
+F = \frac{3}{2}\hbar\omega + 3k_{\mathrm{B}}T\ln(1-\mathrm{e}^{-\beta\hbar\omega})
+\]
+
+并且证明在高温条件下热容趋于 \(3k_{\mathrm{B}}\)。\\
+\textbf{解}
+
+三个方向独立，配分函数可分离变量：
+\[
+Z = \sum_{n_x=0}^\infty\sum_{n_y=0}^\infty\sum_{n_z=0}^\infty \mathrm{e}^{-\beta E} = \left[\sum_{n=0}^\infty \mathrm{e}^{-\beta\hbar\omega(n+1/2)}\right]^3 = Z_{\mathrm{SHO}}^3
+\]
+
+单个简谐振子的配分函数为
+\[
+Z_{\mathrm{SHO}} = \frac{\mathrm{e}^{-\beta\hbar\omega/2}}{1-\mathrm{e}^{-\beta\hbar\omega}}
+\]
+
+即证。
+
+亥姆霍兹函数为
+\begin{align*}
+F
+&= -k_{\mathrm{B}}T\ln Z\\
+&= -3k_{\mathrm{B}}T\ln Z_{\mathrm{SHO}}\\
+&= -3k_{\mathrm{B}}T\left[-\frac{1}{2}\beta\hbar\omega - \ln(1-\mathrm{e}^{-\beta\hbar\omega})\right]\\
+&= \frac{3}{2}\hbar\omega + 3k_{\mathrm{B}}T\ln(1-\mathrm{e}^{-\beta\hbar\omega})  
+\end{align*}
+
+即证。
+
+内能为
+\[
+U = -\frac{\partial \ln Z}{\partial \beta} = \frac{3}{2}\hbar\omega + \frac{3\hbar\omega}{\mathrm{e}^{\beta\hbar\omega}-1}
+\]
+
+热容为
+\[
+C = \frac{\partial U}{\partial T} = 3k_{\mathrm{B}}(\beta\hbar\omega)^2\frac{\mathrm{e}^{\beta\hbar\omega}}{(\mathrm{e}^{\beta\hbar\omega}-1)^2} = 3k_{\mathrm{B}}\left[\frac{\beta\hbar\omega}{2\sinh(\beta\hbar\omega/2)}\right]^2
+\]
+
+高温条件下 \(T\to\infty\)，即 \(\beta\hbar\omega\to 0\)，有 \(2\sinh(\beta\hbar\omega/2)\sim \beta\hbar\omega\)，故
+\[
+\lim_{T\to\infty}C = 3k_{\mathrm{B}}
+\]
+
+即证。
+
+\subsubsection{题目 20.8}
+一个孤立的氢原子其内部能级由 \(E = -R/n^2\) 给出，其中，\(R = 13.6\,\mathrm{eV}\)。每个能级的简并度为 \(2n^2\)。
+
+(a) 画出能级示意图。
+
+(b) 证明
+\[
+Z = \sum_{n=1}^\infty 2n^2\exp\left(\frac{R}{n^2 k_{\mathrm{B}}T}\right)
+\]
+
+注意，当 \(T\neq 0\) 时，上述 \(Z\) 的表示式发散，这是因为氢原子的高激发态具有很大的简并度。如果氢原子被限制在一个有限大小的盒子中，这将截去高激发态，则 \(Z\) 将不会发散。
+
+对 \(Z\) 作如下近似
+\[
+Z \approx \sum_{n=1}^2 2n^2\exp\left(\frac{R}{n^2 k_{\mathrm{B}}T}\right)
+\]
+
+也即忽略除 \(n=1\) 和 \(n=2\) 之外的所有态，估算 300K 温度下一个氢原子的平均能量。\\
+\textbf{解}
+
+(a) 能级示意图如下（能级随 \(n\) 增大趋于电离极限 \(0\)）：
+\[
+\begin{array}{ccl}
+E_\infty & = & 0 \\
+E_3 & = & -1.51\,\mathrm{eV}\quad (g_3=18) \\
+E_2 & = & -3.40\,\mathrm{eV}\quad (g_2=8) \\
+E_1 & = & -13.6\,\mathrm{eV}\quad (g_1=2)
+\end{array}
+\]
+
+(b) 单个氢原子的配分函数为
+\[
+Z = \sum_{n=1}^\infty g_n\mathrm{e}^{-\beta E_n} = \sum_{n=1}^\infty 2n^2\exp\left(-\beta\left(-\frac{R}{n^2}\right)\right) = \sum_{n=1}^\infty 2n^2\exp\left(\frac{R}{n^2 k_{\mathrm{B}}T}\right)
+\]
+
+即证。
+
+截断至 \(n=1,2\) 时，平均能量为
+\begin{align*}
+\langle E\rangle
+&= -\frac{\partial \ln Z}{\partial \beta}\\
+&= \frac{\sum_{n=1}^2 (-R/n^2)g_n\mathrm{e}^{\beta R/n^2}}{\sum_{n=1}^2 g_n\mathrm{e}^{\beta R/n^2}}\\
+&= \frac{-2R\mathrm{e}^{\beta R} - 2R\mathrm{e}^{\beta R/4}}{2\mathrm{e}^{\beta R} + 8\mathrm{e}^{\beta R/4}}\\
+&= -R\frac{1+\mathrm{e}^{-3\beta R/4}}{1+4\mathrm{e}^{-3\beta R/4}}
+\end{align*}
+
+在 \(T=300\,\mathrm{K}\) 时，\(k_{\mathrm{B}}T \approx 0.02585\,\mathrm{eV}\)，故 \(\beta R = R/(k_{\mathrm{B}}T) \approx 526 \gg 1\)，从而 \(\mathrm{e}^{-3\beta R/4} \approx 0\)。于是
+\[
+\langle E\rangle \approx -R = -13.6\,\mathrm{eV}
+\]
+
+即 300K 下一个氢原子的平均能量约为 \(-13.6\,\mathrm{eV}\)。

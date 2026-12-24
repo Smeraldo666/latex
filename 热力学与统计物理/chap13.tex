@@ -1,0 +1,241 @@
+\section{细杆，气泡和磁体}
+
+本章把第一定律推广到各种广义功的系统：
+\begin{itemize}
+\item 气体：\(dU=TdS-pdV\)。等温膨胀使 \(S\) 增加，绝热压缩使 \(T\) 升高
+\item 弹性杆：\(dU=TdS+f\,dL\)。金属等温拉伸使 \(S\) 增加、橡胶 \(S\) 减少；金属绝热收缩使 \(T\) 升高（橡胶则 \(T\) 降低）
+\item 液面：\(dU=TdS+\gamma\,dA\)。等温拉伸使 \(S\) 增加，绝热收缩使 \(T\) 升高
+\item 磁系统：\(dU=TdS-m\,dB\)。等温磁化使 \(S\) 减少，绝热去磁使 \(T\) 降低
+\end{itemize}
+
+\subsection{弹性杆}
+长为 \(L\)、截面积为 \(A\) 的杆受张力 \(f\)，外界做功为 \(f\,dL\)，故
+\[
+dU=TdS+f\,dL
+\]
+
+等温杨氏模量与线膨胀系数
+\[
+E_T=\frac{L}{A}\left(\frac{\partial f}{\partial L}\right)_T,\quad \alpha_f=\frac{1}{L}\left(\frac{\partial L}{\partial T}\right)_f
+\]
+
+由 \(dG=-SdT-Ldf\) 的 Maxwell 关系得
+\[
+\alpha_f=\frac{1}{L}\left(\frac{\partial L}{\partial T}\right)_f=\frac{1}{L}\left(\frac{\partial S}{\partial f}\right)_T
+\]
+
+再由 \(dF=-S\,dT+f\,dL\) 的 Maxwell 关系得
+\[
+AE_T\alpha_f=\left(\frac{\partial S}{\partial L}\right)_T=-\left(\frac{\partial f}{\partial T}\right)_L
+\]
+
+金属的 \(\alpha_f>0\)，等温拉伸 \(\Delta S>0\)、吸热；橡胶的 \(\alpha_f<0\)，等温拉伸 \(\Delta S<0\)、放热。金属拉伸时微晶变形、无序度增大，橡胶拉伸时分子链伸展、排列更有序。
+
+等温下内能的变化为
+\[
+\left(\frac{\partial U}{\partial L}\right)_T=T\left(\frac{\partial S}{\partial L}\right)_T+f=TAE_T\alpha_f+f
+\]
+
+取 \(C_L=\left(\frac{\partial U}{\partial T}\right)_L=T\left(\frac{\partial S}{\partial T}\right)_L\)，由
+\[
+dS=\left(\frac{\partial S}{\partial T}\right)_LdT+\left(\frac{\partial S}{\partial L}\right)_TdL
+=\frac{C_L}{T}dT+AE_T\alpha_f\,dL=0
+\]
+
+得
+\[
+\left(\frac{\partial T}{\partial L}\right)_S=-\frac{TAE_T\alpha_f}{C_L}
+\]
+
+金属丝绝热收缩 \(T\) 升高，橡胶绝热收缩 \(T\) 降低。
+
+\subsection{表面张力}
+表面张力即恒温下增加单位面积所需做的功：
+\[
+dU=TdS+\gamma\,dA,\quad dF=-S\,dT+\gamma\,dA
+\]
+
+由此得 Maxwell 关系
+\[
+\left(\frac{\partial S}{\partial A}\right)_T=-\left(\frac{\partial\gamma}{\partial T}\right)_A
+\]
+
+液体的 \((\partial\gamma/\partial T)_A<0\)，故等温拉伸 \(\Delta S>0\)，需吸热 \(\Delta Q=T(\partial S/\partial A)_T\Delta A=-T(\partial\gamma/\partial T)_A\Delta A>0\)。
+\[
+\left(\frac{\partial U}{\partial A}\right)_T=\gamma-T\left(\frac{\partial\gamma}{\partial T}\right)_A
+\]
+
+右端两项均为正，绝热收缩 \(T\) 升高。
+
+由 \(\gamma\,dA=\Delta p\,dV\) 可得球面附加压强：小液滴（单表面）\(\Delta p=2\gamma/r\)，肥皂泡（内外两表面）\(\Delta p=4\gamma/r\)。
+
+\subsection{电偶极矩与磁偶极矩}
+以外场为独立变量时，电偶极矩 \(p\)、磁偶极矩 \(m\) 的功元为
+\[
+dU=TdS-p\,dE,\quad dU=TdS-m\,dB
+\]
+
+由 \(dF=-S\,dT-p\,dE\)（或 \(-m\,dB\)）得
+\[
+\left(\frac{\partial S}{\partial E}\right)_T=\left(\frac{\partial p}{\partial T}\right)_E,\quad \left(\frac{\partial S}{\partial B}\right)_T=\left(\frac{\partial m}{\partial T}\right)_B
+\]
+
+顺磁体的磁化率 \(\chi\) 满足居里定律 \(\chi=C/T\)。
+
+\subsection{顺磁性}
+顺磁体可看作无相互作用的磁偶极子集合。自旋 \(1/2\)、磁矩 \(\mu\) 的二能级系统有
+\[
+m=N\mu\tanh\frac{\mu B}{k_BT}
+\]
+
+弱场或高温（\(\mu B\ll k_BT\)）时
+\[
+m\simeq\frac{N\mu^2B}{k_BT}
+\]
+
+即 \(\chi\propto1/T\)。
+
+等温磁化时
+\[
+\left(\frac{\partial S}{\partial B}\right)_T=\left(\frac{\partial m}{\partial T}\right)_B<0
+\]
+
+磁矩趋于同向排列，熵减少，放出热量 \(\Delta Q=T(\partial S/\partial B)_T\Delta B<0\)。
+
+绝热去磁时，用 \(C_B=T(\partial S/\partial T)_B\)
+\[
+\left(\frac{\partial T}{\partial B}\right)_S=-\frac{T}{C_B}\left(\frac{\partial m}{\partial T}\right)_B>0
+\]
+
+故绝热去磁（\(dB<0\)）降温，可实现 mK 至 \(\mu\)K 温区的制冷。
+
+\subsection{课后习题}
+\subsubsection{题目 17.2}
+对一根弹性杆，证明
+\[
+\left(\frac{\partial T}{\partial L}\right)_S=-\frac{TAE_T\alpha_f}{C_L}
+\]
+
+对橡胶，解释为什么这个量是正的。如果取一根橡胶带，它已在张力作用下一段时间，突然释放张力到零，橡胶带似乎已冷却，试解释其原因。\\
+\textbf{解}
+
+由 \(dF=-S\,dT+f\,dL\) 得
+\[
+\left(\frac{\partial S}{\partial L}\right)_T=-\left(\frac{\partial f}{\partial T}\right)_L
+\]
+
+又由 \(dL/L=df/(AE_T)+\alpha_f\,dT\) 得 \(\left(\partial f/\partial T\right)_L=-AE_T\alpha_f\)，故
+\[
+\left(\frac{\partial S}{\partial L}\right)_T=AE_T\alpha_f
+\]
+
+把 \(dS=\frac{C_L}{T}dT+AE_T\alpha_f\,dL\) 用于 \(dS=0\) 的过程，得
+\[
+\left(\frac{\partial T}{\partial L}\right)_S=-\frac{TAE_T\alpha_f}{C_L}
+\]
+
+橡胶的 \(\alpha_f<0\)（恒张力下加热橡胶会收缩），而 \(T,A,E_T,C_L>0\)，故该量为正。
+
+橡胶带在张力下拉伸后突然释放，过程近似绝热，\(dL<0\)，由 \((\partial T/\partial L)_S>0\) 知 \(dT<0\)，温度下降，故手感发凉。拉伸时分子链取向、熵减；突然回缩时链重新卷曲，熵增而吸热，只能取自自身内能。
+
+\subsubsection{题目 17.3}
+一维橡胶分子可以模型化为一条链，它由一系列 \(N=N_++N_-\) 个链环组成，其中 \(N_+\) 个链环指向 \(+x\) 方向，而 \(N_-\) 个链环指向 \(-x\) 方向。如果链中每个链环的长度为 \(a\)，证明链的长度 \(L\) 为
+\[
+L=a(N_+-N_-)
+\]
+
+进一步证明排列链环得到长度 \(L\) 的方式数 \(\Omega(L)\) 可以写为
+\[
+\Omega(L)=\frac{N!}{N_+!N_-!}
+\]
+
+也证明当 \(L\ll Na\) 时，熵 \(S=k_B\ln\Omega(L)\) 可以近似写为
+\[
+S=Nk_B\left(\ln2-\frac{L^2}{2N^2a^2}\right)
+\]
+
+因此随着 \(L\) 的增加熵 \(S\) 减少。\\
+\textbf{解}
+
+每个指向 \(+x\) 的链环贡献 \(+a\)，指向 \(-x\) 的链环贡献 \(-a\)，故 \(L=a(N_+-N_-)\)。给定 \(L\) 时
+\[
+N_+=\frac12\left(N+\frac{L}{a}\right),\quad N_-=\frac12\left(N-\frac{L}{a}\right)
+\]
+
+从 \(N\) 个链环中选 \(N_+\) 个指向 \(+x\) 即得一种排列，方式数为
+\[
+\Omega(L)=\frac{N!}{N_+!N_-!}
+\]
+
+用 \(\ln N!\approx N\ln N-N\)，记 \(x=L/(Na)\)，则
+\[
+\ln\Omega\approx N\ln N-N_+\ln N_+-N_-\ln N_-=N\ln2-\frac{N}{2}\left[(1+x)\ln(1+x)+(1-x)\ln(1-x)\right]
+\]
+
+当 \(L\ll Na\)（即 \(x\ll1\)）时，中括号内约为 \(x^2\)，故
+\[
+\ln\Omega\approx N\ln2-\frac{Nx^2}{2}
+\]
+\[
+S=k_B\ln\Omega=Nk_B\left(\ln2-\frac{L^2}{2N^2a^2}\right)
+\]
+
+即证。由该式 \(\partial S/\partial L=-Nk_BL/(N^2a^2)<0\)，所以 \(S\) 随 \(L\) 增加而减少。
+
+\subsubsection{题目 17.4}
+表面的熵 \(S\) 可以写为它的面积 \(A\) 和温度 \(T\) 的函数。由此证明
+\[
+dU=TdS+\gamma\,dA=C_AdT+\left[\gamma-T\left(\frac{\partial\gamma}{\partial T}\right)_A\right]dA
+\]\\
+\textbf{解}
+
+由 \(C_A=T(\partial S/\partial T)_A\) 及
+\[
+dS=\left(\frac{\partial S}{\partial T}\right)_A dT+\left(\frac{\partial S}{\partial A}\right)_T dA
+\]
+
+从 \(dF=-S\,dT+\gamma\,dA\) 得 Maxwell 关系
+\[
+\left(\frac{\partial S}{\partial A}\right)_T=-\left(\frac{\partial\gamma}{\partial T}\right)_A
+\]
+
+代入得
+\[
+dU=TdS+\gamma\,dA=C_AdT+\left[\gamma-T\left(\frac{\partial\gamma}{\partial T}\right)_A\right]dA
+\]
+
+即证。
+
+\subsubsection{题目 17.7}
+半径 \(R_1\)、表面张力为 \(\gamma\) 的肥皂泡在恒定温度下通过推动活塞将体积 \(V_{\text{活塞}}\) 的空气完全压入而膨胀。证明将肥皂泡的半径增加为 \(R_2\) 所需做的功 \(\Delta W\) 为
+\[
+\Delta W=p_2V_2\ln\frac{p_2}{p_1}+8\pi\gamma(R_2^2-R_1^2)+p_0(V_2-V_1-V_{\text{活塞}})
+\]
+
+其中 \(p_1\)、\(p_2\) 分别是肥皂泡中的初始和终了压强，\(p_0\) 是大气压强，且 \(V_1=\frac43\pi R_1^3\) 以及 \(V_2=\frac43\pi R_2^3\)。\\
+\textbf{解}
+
+把泡内空气与活塞中的空气看作同一团气体，初态为 \((p_1,\,V_1+V_{\text{活塞}})\)，终态为 \((p_2,\,V_2)\)。等温过程有
+\[
+p_1(V_1+V_{\text{活塞}})=p_2V_2
+\]
+
+等温过程的自由能变化为
+\[
+\Delta F_{\text{气}}=-p_2V_2\ln\frac{V_2}{V_1+V_{\text{活塞}}}=p_2V_2\ln\frac{p_2}{p_1}
+\]
+
+肥皂泡有内外两个表面，总面积为 \(2\times4\pi R^2=8\pi R^2\)，表面自由能为
+\[
+\Delta F_{\text{表}}=8\pi\gamma(R_2^2-R_1^2)
+\]
+
+气体总体积增加 \(V_2-V_1-V_{\text{活塞}}\)，还需克服大气压做功
+\[
+p_0(V_2-V_1-V_{\text{活塞}})
+\]
+
+三项相加即得
+\[
+\Delta W=p_2V_2\ln\frac{p_2}{p_1}+8\pi\gamma(R_2^2-R_1^2)+p_0(V_2-V_1-V_{\text{活塞}})
+\]

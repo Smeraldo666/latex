@@ -1,0 +1,130 @@
+\section{能量均分}
+
+\subsection{能量均分定理}
+\begin{itemize}
+\item 能量均分定理指出，如果系统的能量是 \(n\) 个平方模之和，且系统与温度 \(T\) 的热源接触，则系统的平均能量由 \(n \times \frac{1}{2}k_{\mathrm{B}}T\) 给出。
+\item 能量均分定理是高温结果，在低温下会给出不正确的预测，此时能谱的离散性质不能忽略。
+\end{itemize}
+
+\subsection{应用}
+
+\subsubsection{单原子气体中的平动}
+单原子气体分子只有 \(3\) 个平动自由度，平均能量为 \(\frac{3}{2}k_{\mathrm{B}}T\)，摩尔定容热容 \(C_{V,\mathrm{m}}=\frac{3}{2}R\)，摩尔定压热容 \(C_{p,\mathrm{m}}=\frac{5}{2}R\)。
+
+\subsubsection{双原子气体中的转动}
+常温下双原子气体具有 \(3\) 个平动自由度和 \(2\) 个转动自由度，平均能量为 \(\frac{5}{2}k_{\mathrm{B}}T\)，摩尔定压热容 \(C_{p,\mathrm{m}}=\frac{7}{2}R\)。
+
+\subsubsection{双原子气体中的振动}
+双原子分子的振动包含动能与势能 \(2\) 个平方模；低温下因能级离散而被冻结，高温下激活后对平均能量贡献 \(k_{\mathrm{B}}T\)，对定压热容贡献 \(R\)。
+
+\subsubsection{固体热容}
+固体中每个原子在平衡位置附近作三维简谐振动，具有 \(3\) 个动能模和 \(3\) 个势能模，共 \(6\) 个平方模，由杜隆--珀蒂定律得摩尔热容 \(C_{V,\mathrm{m}}\approx 3R\)。
+
+\subsection{所作的假设}
+\begin{itemize}
+\item 系统处于热平衡且各自由度相互独立。
+\item 温度足够高，满足 \(k_{\mathrm{B}}T\) 远大于能级间距，能量可视为连续变量，从而适用经典统计。
+\end{itemize}
+
+\subsection{布朗运动}
+悬浮微粒受到周围流体分子不平衡碰撞而产生随机运动，其平均动能满足能量均分定理，体现了热涨落与耗散的平衡。
+
+\subsection{课后习题}
+
+\subsubsection{题目 19.2}
+对下列的摩尔热容值做评析，单位为 \(\mathrm{J}\cdot\mathrm{K}^{-1}\cdot\mathrm{mol}^{-1}\)，所有测量在温度为 \(298\mathrm{K}\)、压强恒定的条件下进行。
+\[
+\begin{aligned}
+\mathrm{Al}\ 24.35 &\quad \mathrm{Pb}\ 26.44\\
+\mathrm{Ar}\ 20.79 &\quad \mathrm{Ne}\ 20.79\\
+\mathrm{Au}\ 25.42 &\quad \mathrm{N}_2\ 29.13\\
+\mathrm{Cu}\ 24.44 &\quad \mathrm{O}_2\ 29.36\\
+\mathrm{He}\ 20.79 &\quad \mathrm{Ag}\ 25.53\\
+\mathrm{H}_2\ 28.82 &\quad \mathrm{Xe}\ 20.79\\
+\mathrm{Fe}\ 25.10 &\quad \mathrm{Zn}\ 25.40
+\end{aligned}
+\]
+
+(提示：用 \(R\) 表示这些数据，这些物质中哪些是固体？哪些是气体？)\\
+\textbf{解}
+
+取气体常数 \(R=8.314\ \mathrm{J}\cdot\mathrm{K}^{-1}\cdot\mathrm{mol}^{-1}\)：
+\begin{itemize}
+\item \(\mathrm{Ar}\)、\(\mathrm{Ne}\)、\(\mathrm{He}\)、\(\mathrm{Xe}\) 的数值约为 \(2.50R\approx 20.79\)，为单原子气体，常温下只有平动自由度，定压摩尔热容为 \(\frac{5}{2}R\)。
+\item \(\mathrm{N}_2\)、\(\mathrm{O}_2\)、\(\mathrm{H}_2\) 的数值约为 \(3.5R\approx 29.10\)，为双原子气体，常温下转动激活而振动冻结，定压摩尔热容为 \(\frac{7}{2}R\)。
+\item \(\mathrm{Al}\)、\(\mathrm{Pb}\)、\(\mathrm{Au}\)、\(\mathrm{Cu}\)、\(\mathrm{Ag}\)、\(\mathrm{Fe}\)、\(\mathrm{Zn}\) 均在 \(3R\approx 24.94\) 附近，为固体金属，符合杜隆--珀蒂定律；其中 \(\mathrm{Pb}\) 偏高源于低熔点及非谐效应，其余略低与低温量子修正有关。
+\end{itemize}
+
+\subsubsection{题目 19.3}
+一位置为 \(r\) 的粒子处于 \(V(r)\) 由下式给出的一个势阱中，
+\[
+V(r)=\frac{A}{r^n}-\frac{B}{r}
+\]
+
+其中，\(A\) 和 \(B\) 为正的常数且 \(n>2\)。证明势阱的底部近似为 \(r\) 的二次函数。如果假设能量均分定理在该情况下成立，求该粒子位于势阱底部之上，温度 \(T\) 时的平均热能。\\
+\textbf{解}
+
+求势阱极小值位置 \(r_0\)，令一阶导数为零：
+\[
+V'(r_0)=-\frac{nA}{r_0^{n+1}}+\frac{B}{r_0^2}=0
+\]
+
+得 \(B=\frac{nA}{r_0^{n-1}}\)。二阶导数为：
+\[
+V''(r_0)=\frac{n(n+1)A}{r_0^{n+2}}-\frac{2B}{r_0^3}=\frac{n(n-1)A}{r_0^{n+2}}>0
+\]
+
+在底部附近作泰勒展开：
+\[
+V(r)\approx V(r_0)+\frac{1}{2}V''(r_0)(r-r_0)^2
+\]
+
+可见势阱底部近似为 \(r\) 的二次函数。在势阱底部附近，系统包含 \(1\) 个势能平方模和 \(1\) 个动能平方模，共 \(2\) 个平方模。由能量均分定理，位于底部之上温度 \(T\) 时的平均热能为：
+\[
+\langle E \rangle=2\times\frac{1}{2}k_{\mathrm{B}}T=k_{\mathrm{B}}T
+\]
+
+\subsubsection{题目 19.6}
+如果一个系统的能量 \(E\) 表现为如 \(E=\alpha |x|^n\)，其中，\(n=1,2,3,\cdots\) 且 \(\alpha>0\)，试证明平均能量为 \(\langle E\rangle=\xi k_{\mathrm{B}}T\)，这里的 \(\xi\) 是一个数值常数。\\
+\textbf{解}
+
+系统与温度 \(T\) 的热源平衡时服从玻尔兹曼分布，令 \(\beta=1/(k_{\mathrm{B}}T)\)，则：
+\[
+\langle E\rangle=\frac{\int_{-\infty}^{\infty}\alpha |x|^n \mathrm{e}^{-\beta\alpha |x|^n}\mathrm{d}x}{\int_{-\infty}^{\infty}\mathrm{e}^{-\beta\alpha |x|^n}\mathrm{d}x}
+\]
+
+作变量代换 \(u=\beta\alpha |x|^n\)，则 \(|x|=(\frac{u}{\beta\alpha})^{1/n}\)，\(\mathrm{d}x=\frac{1}{n}(\beta\alpha)^{-1/n}u^{1/n-1}\mathrm{d}u\)。代入得：
+\[
+\langle E\rangle=\frac{1}{\beta}\frac{\int_0^\infty u^{1/n}\mathrm{e}^{-u}\mathrm{d}u}{\int_0^\infty u^{1/n-1}\mathrm{e}^{-u}\mathrm{d}u}=\frac{1}{\beta}\frac{\Gamma(1+1/n)}{\Gamma(1/n)}
+\]
+
+利用 \(\Gamma(1+1/n)=\frac{1}{n}\Gamma(1/n)\)，得：
+\[
+\langle E\rangle=\frac{1}{n}k_{\mathrm{B}}T
+\]
+
+故 \(\xi=1/n\)，为数值常数。即证。
+
+\subsubsection{题目 19.7}
+长度为 \(l\) 的单摆与竖直方向的夹角为 \(\theta\)，这里 \(\theta\ll 1\)。证明其振动周期由 \(2\pi\sqrt{l/g}\) 给出。现在单摆处于静止状态并允许与温度为 \(T\) 的环境达到平衡。试导出 \(\langle\theta^2\rangle\) 的表示式。\\
+\textbf{解}
+
+小角度下单摆势能为 \(V(\theta)=mgl(1-\cos\theta)\approx\frac{1}{2}mgl\theta^2\)，动能为 \(E_{\mathrm{k}}=\frac{1}{2}ml^2\dot{\theta}^2\)。由恢复力矩 \(M\approx -mgl\theta\) 得运动方程：
+\[
+ml^2\ddot{\theta}=-mgl\theta\implies \ddot{\theta}+\frac{g}{l}\theta=0
+\]
+
+角频率 \(\omega=\sqrt{g/l}\)，故振动周期为：
+\[
+T_{\mathrm{p}}=\frac{2\pi}{\omega}=2\pi\sqrt{\frac{l}{g}}
+\]
+
+单摆与环境达到热平衡时，势能项包含 \(\theta^2\) 一个平方模。由能量均分定理：
+\[
+\left\langle\frac{1}{2}mgl\theta^2\right\rangle=\frac{1}{2}k_{\mathrm{B}}T
+\]
+
+解得：
+\[
+\langle\theta^2\rangle=\frac{k_{\mathrm{B}}T}{mgl}
+\]

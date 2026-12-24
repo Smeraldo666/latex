@@ -45,6 +45,47 @@ dG &= -SdT+Vdp
 \item \(T,V\) (或\(p,S\)) 在同侧时有一个负号。
 \end{enumerate}
 
+\subsection{熵的热力学关系式}
+由热力学基本关系
+\[
+TdS=dU+pdV
+\]
+
+及 \(dU=C_V dT+\left(\dfrac{\partial U}{\partial V}\right)_T dV\)，得
+\[
+dS=\frac{1}{T}\left[C_V dT+\left(\frac{\partial U}{\partial V}\right)_T dV\right]+\frac{p}{T}dV
+=\frac{C_V}{T}dT+\frac{1}{T}\left[\left(\frac{\partial U}{\partial V}\right)_T+p\right]dV
+\]
+
+又由热力学基本关系与 Maxwell 关系 \((\partial S/\partial V)_T=(\partial p/\partial T)_V\)，有
+\[
+\left(\frac{\partial U}{\partial V}\right)_T=T\left(\frac{\partial S}{\partial V}\right)_T-p=T\left(\frac{\partial p}{\partial T}\right)_V-p
+\]
+
+代入即得
+\[
+dS=\frac{C_V}{T}dT+\left(\frac{\partial p}{\partial T}\right)_V dV
+\]
+
+同理，由
+\[
+TdS=dH-Vdp
+\]
+
+及 \(dH=C_p dT+\left(\dfrac{\partial H}{\partial p}\right)_T dp\)，得
+\[
+dS=\frac{C_p}{T}dT+\frac{1}{T}\left[\left(\frac{\partial H}{\partial p}\right)_T-V\right]dp
+\]
+
+再由 Maxwell 关系 \((\partial S/\partial p)_T=-(\partial V/\partial T)_p\)，有
+\[
+\left(\frac{\partial H}{\partial p}\right)_T=T\left(\frac{\partial S}{\partial p}\right)_T+V=-T\left(\frac{\partial V}{\partial T}\right)_p+V
+\]
+
+代入即得
+\[
+dS=\frac{C_p}{T}dT-\left(\frac{\partial V}{\partial T}\right)_p dp
+\]
 
 \subsection{课后习题}
 \subsubsection{题目 16.2}
@@ -122,23 +163,53 @@ dS=\frac{C_p}{T}dT-\left(\frac{\partial V}{\partial T}\right)_pdp
 其中，\(\beta_p\) 为体胀系数，其余符号有它们通常的含义。\\
 \textbf{解}
 
-由 \(dU=T\,dS-p\,dV\) 及 \((\partial S/\partial V)_T=(\partial p/\partial T)_V\) 得
 \[
-\left(\frac{\partial U}{\partial V}\right)_T=T\left(\frac{\partial p}{\partial T}\right)_V-p
+C_V=\left(\frac{\partial Q}{\partial T}\right)_V=\left(\frac{\partial U}{\partial T}\right)_V
 \]
 
-又 \(dS=\frac{C_V}{T}dT+\left(\frac{\partial p}{\partial T}\right)_VdV\)，等压时
+由于
 \[
-C_p=T\left(\frac{\partial S}{\partial T}\right)_p
-=C_V+T\left(\frac{\partial p}{\partial T}\right)_V\left(\frac{\partial V}{\partial T}\right)_p
+dU=dQ-pdV
 \]
 
-而 \((\partial V/\partial T)_p=V\beta_p\)，故
+定压时
 \[
-\left(\frac{\partial p}{\partial T}\right)_V=\frac{C_p-C_V}{TV\beta_p}
+\left(\frac{\partial U}{\partial T}\right)_p=
+\left(\frac{\partial Q}{\partial T}\right)_p-
+p\left(\frac{\partial V}{\partial T}\right)_p
 \]
 
-代入前式即证。
+故
+\[
+C_p=\left(\frac{\partial Q}{\partial T}\right)_p=
+\left(\frac{\partial U}{\partial T}\right)_p+p\left(\frac{\partial V}{\partial T}\right)_p
+\]
+
+由于\(U=U(T,V)\)，故
+\[
+dU=\left(\frac{\partial U}{\partial T}\right)_VdT+\left(\frac{\partial U}{\partial V}\right)_TdV
+\]
+
+在定压过程中
+\[
+\left(\frac{\partial U}{\partial T}\right)_p=
+\left(\frac{\partial U}{\partial T}\right)_V+
+\left(\frac{\partial U}{\partial V}\right)_T
+\left(\frac{\partial V}{\partial T}\right)_p
+\]
+
+即
+\[
+C_p-p\left(\frac{\partial V}{\partial T}\right)_p=
+C_V+\left(\frac{\partial U}{\partial V}\right)_T\left(\frac{\partial V}{\partial T}\right)_p
+\]
+
+移项得
+\[
+\left(\frac{\partial U}{\partial V}\right)_T=\frac{C_p-C_V}{\left(\frac{\partial V}{\partial T}\right)_p}-p
+\]
+
+其中\(V\beta_p=\left(\frac{\partial V}{\partial T}\right)_p\)，体胀系数\(\beta_p=\frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_p\)。
 
 \subsubsection{题目 16.5}
 利用热力学观点导出下面的一般结果，即对于温度 \(T\) 的任何气体，压强由下式给出
@@ -167,19 +238,46 @@ S=C_V\ln\left(\frac{p}{\rho^\gamma}\right)+\text{常数}
 其中 \(\rho\) 为气体的密度。\\
 \textbf{解}
 
-取一摩尔理想气体，\(pv=RT\)，其熵为
+对理想气体有
 \[
-s=C_V\ln T+R\ln v+\text{常数}
+dS=\frac{C_V}{T}dT+\frac{p}{T}dV
 \]
 
-将 \(T=pv/R\) 代入，得
+利用理想气体状态方程：
 \[
-s=C_V\ln p+(C_V+R)\ln v+\text{常数}
-=C_V\ln p+C_p\ln v+\text{常数}
+pV=nRT
 \]
 
-因 \(C_p=\gamma C_V\)，且 \(v\propto1/\rho\)，即 \(\ln v=-\ln\rho+\text{常数}\)，故
+得到：
 \[
-s=C_V\ln p-\gamma C_V\ln\rho+\text{常数}
-=C_V\ln\left(\frac{p}{\rho^\gamma}\right)+\text{常数}
+dS=C_V\frac{dT}{T}+nR\frac{dV}{V}
+\]
+
+两边取对数并微分：
+\[
+\frac{dp}{p}+\frac{dV}{V}=\frac{dT}{T}
+\]
+
+所以：
+\[
+\begin{aligned}
+dS
+&=C_V\left(\frac{dp}{p}+\frac{dV}{V}\right)+nR\frac{dV}{V}\\
+&=C_V\frac{dp}{p}+(C_V+nR)\frac{dV}{V}
+\end{aligned}
+\]
+
+由迈耶公式 \(C_p-C_V=nR\) 和绝热指数定义 \(\gamma=\frac{C_p}{C_V}\) 有
+\[
+dS=C_V\frac{dp}{p}+C_p\frac{dV}{V}=C_V\left[\frac{dp}{p}+\gamma\frac{dV}{V}\right]
+\]
+
+由 \(\rho=m/V\) 得 \(\frac{dV}{V}=-\frac{d\rho}{\rho}\)，故
+\[
+dS=C_V\left[\frac{dp}{p}-\gamma\frac{d\rho}{\rho}\right]
+\]
+
+积分得
+\[
+S=C_V\ln\left(\frac{p}{\rho^\gamma}\right)+\text{常数}
 \]
