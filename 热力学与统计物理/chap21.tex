@@ -1,0 +1,333 @@
+\section{实际气体}
+理想气体模型忽略分子体积和分子间相互作用。实际气体中，分子间吸引使压力降低，有限分子体积使排斥增强，因而在低温或高压下会明显偏离理想气体行为。
+
+\subsection{范德瓦尔斯气体}
+范德瓦尔斯方程用 \(b\) 修正分子的排除体积，用 \(a/V_{\mathrm m}^2\) 修正分子间吸引：
+\[
+\left(p+\frac{a}{V_{\mathrm m}^2}\right)(V_{\mathrm m}-b)=RT
+\]
+
+其中，\(V_{\mathrm m}\) 为摩尔体积。将上式写成
+\[
+p=\frac{RT}{V_{\mathrm m}-b}-\frac{a}{V_{\mathrm m}^2}
+\]
+
+临界点由等温线的拐点条件确定：
+\[
+\left(\frac{\partial p}{\partial V_{\mathrm m}}\right)_{T_c}=0
+\qquad
+\left(\frac{\partial^2p}{\partial V_{\mathrm m}^2}\right)_{T_c}=0
+\]
+
+由此得到
+\[
+V_c=3b,\qquad T_c=\frac{8a}{27Rb},\qquad p_c=\frac{a}{27b^2}
+\]
+
+临界压缩因子为
+\[
+Z_c=\frac{p_cV_c}{RT_c}=\frac38
+\]
+
+它与多数真实气体的临界压缩因子有一定差距，说明范德瓦尔斯方程仍是近似模型。
+
+\subsection{狄特里奇方程}
+狄特里奇方程在排除体积修正之外，用指数因子描述分子间吸引：
+\[
+p(V_{\mathrm m}-b)=RT\exp\left(-\frac{a}{RTV_{\mathrm m}}\right)
+\]
+
+其临界参数为
+\[
+V_c=2b,\qquad T_c=\frac{a}{4Rb},\qquad p_c=\frac{a}{4e^2b^2}
+\]
+
+相应的临界压缩因子为 \(Z_c=2/e^2\approx0.271\)，比范德瓦尔斯方程给出的结果更接近真实气体。
+
+\subsection{位力展开}
+定义压缩因子 \(Z=pV_{\mathrm m}/(RT)\)，按 \(1/V_{\mathrm m}\) 展开可得
+\[
+\frac{pV_{\mathrm m}}{RT}=1+\frac{B}{V_{\mathrm m}}+\frac{C}{V_{\mathrm m}^2}+\cdots
+\]
+
+其中，\(B\)、\(C\) 分别称为第二、第三位力系数，它们一般与温度有关。对范德瓦尔斯气体，
+\[
+\frac{pV_{\mathrm m}}{RT}
+=1+\frac{b-a/(RT)}{V_{\mathrm m}}+\frac{b^2}{V_{\mathrm m}^2}+\cdots
+\]
+
+因此
+\[
+B=b-\frac{a}{RT},\qquad C=b^2
+\]
+
+令 \(B=0\) 可得玻意耳温度 \(T_B=a/(Rb)\)，此时气体在较宽压力范围内较接近理想气体行为。
+
+\subsection{对应态定律}
+用临界参数定义对比变量
+\[
+p_r=\frac{p}{p_c},\qquad V_r=\frac{V_{\mathrm m}}{V_c},\qquad T_r=\frac{T}{T_c}
+\]
+
+代入范德瓦尔斯方程，得到
+\[
+\left(p_r+\frac{3}{V_r^2}\right)(3V_r-1)=8T_r
+\]
+
+该方程中不再出现 \(a\)、\(b\)，说明所有服从范德瓦尔斯方程的气体在相同的对比温度和对比体积下具有相同的对比压力。更一般地，若用临界值标度 \(p\)、\(V\)、\(T\)，不同气体的行为常常非常相似，这就是对应态定律。该定律对简单非极性分子近似较好，对强极性分子或高压气体偏离较大。
+
+\subsection{课后习题}
+\subsubsection{题目 26.1}
+证明范德瓦尔斯气体在 \(V=V_c\) 的等温压缩率 \(\kappa_T\) 可写为
+\[
+\kappa_T=\frac{4b}{3R}(T-T_c)^{-1}
+\]
+
+作出 \(\kappa_T\) 对温度依赖关系的示意图，解释当降低温度通过临界温度时气体的性质会发生什么变化。\\
+\textbf{解}
+
+取 1 mol 气体，以 \(V\) 表示摩尔体积，则
+\[
+p=\frac{RT}{V-b}-\frac{a}{V^2}
+\]
+
+由临界条件可得
+\[
+V_c=3b,\qquad T_c=\frac{8a}{27Rb}
+\]
+
+等温压缩率定义为
+\[
+\kappa_T=-\frac{1}{V}\left(\frac{\partial V}{\partial p}\right)_T
+=-\frac{1}{V}\left(\frac{\partial p}{\partial V}\right)_T^{-1}
+\]
+
+在恒定温度下对范德瓦尔斯方程求导：
+\[
+\left(\frac{\partial p}{\partial V}\right)_T
+=-\frac{RT}{(V-b)^2}+\frac{2a}{V^3}
+\]
+
+令 \(V=V_c=3b\)，并利用 \(a=27RbT_c/8\)，得
+\[
+\left(\frac{\partial p}{\partial V}\right)_{T,V=3b}
+=-\frac{RT}{4b^2}+\frac{2a}{27b^3}
+=-\frac{R(T-T_c)}{4b^2}
+\]
+
+于是
+\[
+\kappa_T
+=-\frac{1}{3b}\left[-\frac{R(T-T_c)}{4b^2}\right]^{-1}
+=\frac{4b}{3R(T-T_c)}
+=\frac{4b}{3R}(T-T_c)^{-1}
+\]
+
+即证。
+
+\(\kappa_T\) 对温度的依赖关系如下图所示。
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[->] (0,0) -- (8.8,0) node[right] {\(T\)};
+\draw[->] (0,-3.2) -- (0,4.2) node[above] {\(\kappa_T\)};
+\draw[dashed] (3,-3) -- (3,4);
+\node[below] at (3,0) {\(T_c\)};
+\draw[thick,domain=3.35:8.2,samples=120,smooth,variable=\x]
+plot ({\x},{1.2/(\x-3)});
+\draw[dashed,thick,domain=0.9:2.62,samples=80,smooth,variable=\x]
+plot ({\x},{1.2/(\x-3)});
+\end{tikzpicture}
+\end{center}
+
+实线对应 \(T>T_c\) 的稳定均匀相，\(\kappa_T>0\)，并在 \(T\to T_c^+\) 时发散；虚线是按同一均匀相公式外推到 \(T<T_c\) 的形式值，\(\kappa_T<0\)，表示该均匀态力学不稳定。
+
+因此，当温度从高于 \(T_c\) 降至临界点附近时，等温压缩率急剧增大，密度涨落显著增强；穿过 \(T_c\) 后，临界密度的均匀态失稳并分裂为气液两相，出现相共存。此时系统不能再由单一的均匀范德瓦尔斯态描述。
+
+\subsubsection{题目 26.4}
+证明范德瓦尔斯气体的等压膨胀率 \(\beta_p\) 由下式给出：
+\[
+\beta_p=\frac{1}{T}
+\left(
+1+\frac{b}{V-b}-\frac{2a}{pV^2+a}
+\right)^{-1}
+\]
+
+在接近于临界点时该量会发生什么变化？\\
+\textbf{解}
+
+等压膨胀率定义为
+\[
+\beta_p=\frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_p
+\]
+
+由
+\[
+p=\frac{RT}{V-b}-\frac{a}{V^2}
+\]
+
+在恒定压力下对温度求导，得
+\[
+0=\frac{R}{V-b}
++\left[-\frac{RT}{(V-b)^2}+\frac{2a}{V^3}\right]
+\left(\frac{\partial V}{\partial T}\right)_p
+\]
+
+所以
+\[
+\left(\frac{\partial V}{\partial T}\right)_p
+=\frac{R/(V-b)}
+{RT/(V-b)^2-2a/V^3}
+\]
+
+于是
+\[
+\beta_p
+=\frac{R}
+{V\left[\dfrac{RT}{V-b}-\dfrac{2a(V-b)}{V^3}\right]}
+\]
+
+利用状态方程 \(RT/(V-b)=p+a/V^2\)，可化为
+\[
+\beta_p=\frac{RV^2}{pV^3-aV+2ab}
+\]
+
+另一方面，
+\[
+1+\frac{b}{V-b}-\frac{2a}{pV^2+a}
+=\frac{V}{V-b}-\frac{2a}{pV^2+a}
+=\frac{pV^3-aV+2ab}{(V-b)(pV^2+a)}
+\]
+
+又由状态方程
+\[
+(V-b)(pV^2+a)
+=V^2\left(p+\frac{a}{V^2}\right)(V-b)
+=RTV^2
+\]
+
+因此
+\[
+\frac{1}{T}
+\left(
+1+\frac{b}{V-b}-\frac{2a}{pV^2+a}
+\right)^{-1}
+=\frac{RV^2}{pV^3-aV+2ab}
+=\beta_p
+\]
+
+即证。
+
+在临界点
+\[
+V_c=3b,\qquad p_c=\frac{a}{27b^2}
+\]
+
+此时
+\[
+1+\frac{b}{V_c-b}=\frac32,
+\qquad
+\frac{2a}{p_cV_c^2+a}=\frac32
+\]
+
+因而上式括号中的量为零，\(\beta_p\) 在临界点附近发散。从稳定侧趋近临界点时 \(\beta_p\to+\infty\)，表明临界点附近微小的温度变化即可引起很大的体积响应。
+
+\subsubsection{题目 26.5}
+对于 1 mol 气体，证明由内能的热力学关系可得
+\[
+U=\frac32RT-\frac{a}{V}
+\]
+
+其中，\(V\) 为 1 mol 气体的体积。\\
+\textbf{解}
+
+由 \(dU=T\,dS-p\,dV\) 可得
+\[
+dU=C_VdT+\left[T\left(\frac{\partial p}{\partial T}\right)_V-p\right]dV
+\]
+
+对范德瓦尔斯气体，
+\[
+\left(\frac{\partial p}{\partial T}\right)_V=\frac{R}{V-b}
+\]
+
+所以
+\[
+T\left(\frac{\partial p}{\partial T}\right)_V-p
+=\frac{RT}{V-b}
+-\left(\frac{RT}{V-b}-\frac{a}{V^2}\right)
+=\frac{a}{V^2}
+\]
+
+于是
+\[
+dU=C_VdT+\frac{a}{V^2}dV
+\]
+
+对单原子气体，\(C_V=3R/2\)，且不随温度变化，积分得
+\[
+U=\frac32RT-\frac{a}{V}+U_0
+\]
+
+取与理想气体极限一致的零点 \(U_0=0\)，即得
+\[
+U=\frac32RT-\frac{a}{V}
+\]
+
+即证。
+
+\subsubsection{题目 26.6}
+1 mol 范德瓦尔斯气体的总能量可写为
+\[
+U=\frac f2RT-\frac{a}{V}
+\]
+
+其中，\(f\) 是气体的自由度数。证明
+\[
+C_V=\frac f2R
+\]
+
+以及
+\[
+C_p-C_V\approx R+\frac{2a}{TV}
+\]
+
+其中，\(V\) 为 1 mol 气体的体积。\\
+\textbf{解}
+
+在体积不变时对 \(U\) 求导，得
+\[
+C_V=\left(\frac{\partial U}{\partial T}\right)_V=\frac f2R
+\]
+
+利用热力学关系
+\[
+C_p-C_V
+=T\left(\frac{\partial p}{\partial T}\right)_V
+\left(\frac{\partial V}{\partial T}\right)_p
+\]
+
+范德瓦尔斯气体满足
+\[
+\left(\frac{\partial p}{\partial T}\right)_V=\frac{R}{V-b}
+\]
+
+而
+\[
+\left(\frac{\partial V}{\partial T}\right)_p
+=\frac{R}{\dfrac{RT}{V-b}-\dfrac{2a(V-b)}{V^3}}
+\]
+
+故
+\[
+C_p-C_V
+=\frac{R}{1-\dfrac{2a(V-b)^2}{RTV^3}}
+\]
+
+在稀疏气体极限下 \(V\gg b\)，且 \(2a/(RTV)\ll1\)，上式近似为
+\[
+C_p-C_V
+\approx R\left[1+\frac{2a(V-b)^2}{RTV^3}\right]
+\approx R+\frac{2a}{TV}
+\]
+
+即证。

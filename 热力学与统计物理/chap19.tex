@@ -1,0 +1,371 @@
+\section{光子}
+
+\subsection{电磁辐射的经典热力学}
+平衡辐射可看作光子气体，满足
+\[
+U=u(T)V,\quad p=\frac{u(T)}{3},\quad \mu=0
+\]
+
+由热力学基本关系及积分条件得 \(u\propto T^4\)，因而
+\[
+u=\frac{4\sigma}{c}T^4,\quad
+F=-\frac{4\sigma VT^4}{3c},\quad
+S=\frac{16\sigma VT^3}{3c}
+\]
+
+黑体表面单位面积辐射功率为
+\[
+M=\sigma T^4,\quad
+\sigma=\frac{\pi^2k_{\mathrm B}^4}{60c^2\hbar^3}
+=5.67\times10^{-8}\ \mathrm{W\,m^{-2}K^{-4}}
+\]
+
+\subsection{谱能量密度}
+谱能量密度满足
+\[
+u=\int_0^\infty u_\omega d\omega=\int_0^\infty u_\nu d\nu
+\]
+
+黑体谱的 Planck 形式为
+\[
+u_\omega=\frac{\hbar}{\pi^2c^3}
+\frac{\omega^3}{\mathrm{e}^{\hbar\omega/(k_{\mathrm B}T)}-1}
+\]
+
+总能量密度为
+\[
+u=\frac{4\sigma}{c}T^4
+\]
+
+谱峰满足 Wien 位移定律
+\[
+\lambda_{\max}T\simeq2.898\times10^{-3}\ \mathrm{m\,K}
+\]
+
+\subsection{基尔霍夫定律}
+热平衡下
+\[
+\frac{\epsilon_\omega}{\alpha_\omega}=B_\omega(T)
+\]
+
+好的吸收体也是好的发射体；黑体满足 \(\alpha_\omega=1\)，其发射谱即 Planck 黑体谱。
+
+\subsection{辐射压强}
+各向同性黑体辐射的辐射压强为
+\[
+p=\frac{u}{3}
+\]
+
+平行光束正入射时，完全吸收面的辐射压强为 \(p=u\)，完全反射面为 \(p=2u\)。
+
+\subsection{光子气体的统计力学}
+光子化学势为零，态密度为
+\[
+g(\omega)d\omega=\frac{V\omega^2}{\pi^2c^3}d\omega
+\]
+
+每个模的平均光子数为
+\[
+\langle n_\omega\rangle
+=\frac{1}{\mathrm{e}^{\hbar\omega/(k_{\mathrm B}T)}-1}
+\]
+
+巨配分函数为
+\[
+\ln\Xi
+=-\frac{V}{\pi^2c^3}
+\int_0^\infty\omega^2
+\ln\left(1-\mathrm{e}^{-\beta\hbar\omega}\right)d\omega
+\]
+
+分部积分得
+\[
+\ln\Xi=\frac{\pi^2V(k_{\mathrm B}T)^3}{45\hbar^3c^3}
+\]
+
+\subsection{黑体分布}
+黑体辐射的谱能量密度 \(u_\omega\) 取 Planck 黑体分布形式。该分布与宇宙微波背景辐射的实验谱很好地吻合，也是激光理论中分析受激辐射的基础。
+
+\subsection{宇宙微波背景辐射}
+宇宙微波背景辐射的温度约为
+\[
+T=2.73\ \mathrm K
+\]
+
+其能量密度和光子数密度分别为
+\[
+u_\gamma=\frac{4\sigma}{c}T^4
+\simeq4.20\times10^{-14}\ \mathrm{J\,m^{-3}}
+\]
+\[
+n_\gamma
+=\frac{2\zeta(3)}{\pi^2}
+\left(\frac{k_{\mathrm B}T}{\hbar c}\right)^3
+\simeq4.12\times10^8\ \mathrm{m^{-3}}
+\]
+
+每个光子的平均能量为
+\[
+\frac UN=\frac{\pi^4}{30\zeta(3)}k_{\mathrm B}T
+\simeq2.701k_{\mathrm B}T
+\]
+
+\subsection{爱因斯坦系数 A 和 B}
+对二能级系统，设低能级为 1，高能级为 2，能级差为 \(\hbar\omega\)。爱因斯坦系数满足
+\[
+g_1B_{12}=g_2B_{21},\quad
+\frac{A_{21}}{B_{21}}
+=\frac{\hbar\omega^3}{\pi^2c^3}
+\]
+
+其中 \(B\) 对应谱能量密度 \(u_\omega\)。受激辐射与吸收的竞争是激光粒子数反转的基础。
+
+\subsection{课后习题}
+
+\subsubsection{题目 23.3}
+宇宙微波背景（CMB）辐射的温度是 \(2.73\ \mathrm K\)。
+
+（a）宇宙中的光子能量密度是多少？
+
+（b）估计每秒钟落到你伸开的手掌中的 CMB 辐射光子数。
+
+（c）每秒钟落到你伸开的手掌中的 CMB 辐射的平均能量是多少？
+
+（d）你感觉到的由 CMB 辐射产生的辐射压强是多少？\\
+\textbf{解}
+
+取手掌面积 \(A\simeq1.0\times10^{-2}\ \mathrm{m^2}\)。由 \(u_\gamma=4\sigma T^4/c\) 及光子数密度公式得
+\[
+u_\gamma\simeq4.20\times10^{-14}\ \mathrm{J\,m^{-3}},\quad
+n_\gamma
+=\frac{2\zeta(3)}{\pi^2}
+\left(\frac{k_{\mathrm B}T}{\hbar c}\right)^3
+\simeq4.12\times10^8\ \mathrm{m^{-3}}
+\]
+
+各向同性辐射从一侧穿过单位面积的光子数通量为 \(n_\gamma c/4\)，故
+\[
+\dot N=\frac{n_\gamma c}{4}A
+\simeq3.1\times10^{14}\ \mathrm{s^{-1}}
+\]
+
+每秒落到手掌上的辐射能为
+\[
+\dot E=\sigma T^4A
+\simeq3.15\times10^{-8}\ \mathrm W
+\]
+
+相应的单光子平均能量为
+\[
+\bar E_\gamma=\frac{\dot E}{\dot N}
+\simeq1.02\times10^{-22}\ \mathrm J
+\simeq6.36\times10^{-4}\ \mathrm{eV}
+\]
+
+辐射压强为
+\[
+p=\frac{u_\gamma}{3}
+\simeq1.40\times10^{-14}\ \mathrm{Pa}
+\]
+
+由于 CMB 各向同性，人体所受净辐射力为零，该压强极其微弱，无法被感觉到。
+
+\subsubsection{题目 23.5}
+热辐射可看作光子气体，其内能 \(U=u(T)V\)，压强 \(p=u(T)/3\)，其中 \(u(T)\) 为能量密度。试证明：
+
+（a）熵密度可表示为 \(s=4p/T\)；
+
+（b）吉布斯函数 \(G=0\)；
+
+（c）单位体积的定容热容 \(C_V=3s\)；
+
+（d）定压热容 \(C_p\) 为无限大，并说明其物理意义。\\
+\textbf{解}
+
+由
+\[
+dU=TdS-pdV
+\]
+
+及 \(U=uV\)、\(p=u/3\)，得
+\[
+dS=\frac{Vu'(T)}{T}dT+\frac{4u}{3T}dV
+\]
+
+由全微分条件
+\[
+\frac{\partial}{\partial V}
+\left(\frac{Vu'}{T}\right)
+=
+\frac{\partial}{\partial T}
+\left(\frac{4u}{3T}\right)
+\]
+
+得
+\[
+u'=\frac{4u}{T}
+\]
+
+于是
+\[
+S=\frac{4uV}{3T},\quad
+s=\frac SV=\frac{4u}{3T}=\frac{4p}{T}
+\]
+
+从而
+\[
+G=U-TS+pV
+=uV-\frac{4uV}{3}+\frac{uV}{3}
+=0
+\]
+
+单位体积的定容热容为
+\[
+C_V=\frac1V\left(\frac{\partial U}{\partial T}\right)_V
+=u'(T)=\frac{4u}{T}=3s
+\]
+
+由 \(p=u(T)/3\)，等压时 \(dT=0\)，而
+\[
+\left.dS\right|_p=\frac{4u}{3T}dV=sdV
+\]
+
+故可在 \(dT=0\) 时吸收有限热量 \(dQ=T\,dS\)，于是 \(C_p\to\infty\)。这意味着光子数不守恒，等压过程中加入的热量用于改变体积和光子数，而温度不变。即证。
+
+\subsubsection{题目 23.6}
+忽略零点能量，证明体积为 \(V\) 的光子气体的巨配分函数为
+\[
+\ln\Xi
+=-\frac{V}{\pi^2c^3}
+\int_0^\infty\omega^2
+\ln\left(1-\mathrm{e}^{-\hbar\omega\beta}\right)d\omega
+\]
+
+进而证明
+\[
+F=-\frac{4\sigma VT^4}{3c},\quad
+S=\frac{16\sigma VT^3}{3c},\quad
+U=\frac{4\sigma VT^4}{c},\quad
+p=\frac{4\sigma T^4}{3c}
+\]
+
+并由此得到 \(U=-3F\)，\(pV=U/3\)，\(S=4U/(3T)\)。\\
+\textbf{解}
+
+由 \(\mu=0\) 及
+\[
+g(\omega)d\omega=\frac{V\omega^2}{\pi^2c^3}d\omega
+\]
+
+得
+\[
+\ln\Xi
+=-\frac{V}{\pi^2c^3}
+\int_0^\infty\omega^2
+\ln\left(1-\mathrm{e}^{-\beta\hbar\omega}\right)d\omega
+\]
+
+令 \(a=\beta\hbar\)，分部积分得
+\[
+\int_0^\infty\omega^2
+\ln\left(1-\mathrm{e}^{-a\omega}\right)d\omega
+=-\frac{a}{3}
+\int_0^\infty
+\frac{\omega^3}{\mathrm{e}^{a\omega}-1}d\omega
+\]
+
+利用
+\[
+\int_0^\infty\frac{x^3}{\mathrm{e}^x-1}dx
+=\frac{\pi^4}{15}
+\]
+
+得
+\[
+\ln\Xi
+=\frac{\pi^2V(k_{\mathrm B}T)^3}{45\hbar^3c^3}
+\]
+
+于是
+\[
+F=-k_{\mathrm B}T\ln\Xi
+=-\frac{4\sigma VT^4}{3c}
+\]
+\[
+S=-\left(\frac{\partial F}{\partial T}\right)_V
+=\frac{16\sigma VT^3}{3c},\quad
+U=F+TS=\frac{4\sigma VT^4}{c}
+\]
+\[
+p=-\left(\frac{\partial F}{\partial V}\right)_T
+=\frac{4\sigma T^4}{3c}
+\]
+
+故 \(U=-3F\)，\(pV=U/3\)，\(S=4U/(3T)\)。即证。
+
+\subsubsection{题目 23.7}
+证明体积为 \(V\) 的黑体辐射的总光子数为
+\[
+N=\int_0^\infty
+\frac{g(\omega)d\omega}
+{\mathrm{e}^{\hbar\omega/(k_{\mathrm B}T)}-1}
+=\frac{2\zeta(3)}{\pi^2}
+\left(\frac{k_{\mathrm B}T}{\hbar c}\right)^3V
+\]
+
+其中 \(\zeta(3)=1.20206\)。并证明每个光子的平均能量和平均熵分别为
+\[
+\frac UN=\frac{\pi^4}{30\zeta(3)}k_{\mathrm B}T
+\simeq2.701k_{\mathrm B}T
+\]
+\[
+\frac SN=\frac{2\pi^4}{45\zeta(3)}k_{\mathrm B}
+\simeq3.602k_{\mathrm B}
+\]
+
+比较光子气体与经典理想气体的内能和熵，说明差异的物理原因。\\
+\textbf{解}
+
+由
+\[
+N=\frac{V}{\pi^2c^3}
+\int_0^\infty
+\frac{\omega^2d\omega}
+{\mathrm{e}^{\beta\hbar\omega}-1}
+\]
+
+令 \(x=\beta\hbar\omega\)，利用
+\[
+\int_0^\infty\frac{x^2dx}{\mathrm{e}^x-1}
+=2\zeta(3)
+\]
+
+得
+\[
+N=\frac{2\zeta(3)}{\pi^2}
+\left(\frac{k_{\mathrm B}T}{\hbar c}\right)^3V
+\]
+
+结合 \(U=4\sigma VT^4/c\) 及 \(S=4U/(3T)\)，得
+\[
+\frac UN=\frac{\pi^4}{30\zeta(3)}k_{\mathrm B}T
+\simeq2.701k_{\mathrm B}T
+\]
+\[
+\frac SN=\frac{2\pi^4}{45\zeta(3)}k_{\mathrm B}
+\simeq3.602k_{\mathrm B}
+\]
+
+即证。
+
+经典单原子理想气体满足
+\[
+U_{\mathrm{id}}=\frac32Nk_{\mathrm B}T,\quad
+\frac{S_{\mathrm{id}}}{Nk_{\mathrm B}}
+=\ln\left[
+\frac VN
+\left(\frac{2\pi mk_{\mathrm B}T}{h^2}\right)^{3/2}
+\right]+\frac52
+\]
+
+而光子气体服从 Bose--Einstein 统计，化学势为零，光子数不守恒，且光子无静质量并有两个偏振态；经典理想气体粒子数守恒，通常服从 Maxwell--Boltzmann 统计且为非相对论粒子。因此光子气体不能用能量均分定理和 Sackur--Tetrode 公式描述。

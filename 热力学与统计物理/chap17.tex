@@ -1,0 +1,154 @@
+\section{理想气体的统计力学}
+
+\subsection{态密度}
+相空间体积为 \(h^{3}\) 的格点，单粒子态的数目由态的计数得出，而理想气体的单粒子配分函数与其平动自由度直接对应。
+
+\subsection{量子密度}
+单粒子平动配分函数可写为
+\[
+Z_1=\frac{V}{\lambda_{\text{th}}^3}
+\]
+
+其中热波长
+\[
+\lambda_{\text{th}}=\frac{h}{\sqrt{2\pi m k_{\text{B}}T}}
+\]
+
+量子密度定义为 \(n_Q=1/\lambda_{\text{th}}^3\)。当 \(n/n_Q\ll1\)，即 \(n\lambda_{\text{th}}^3\ll1\) 时系统处于低密度（经典）区，可分辨粒子的 \(N\) 粒子配分函数为
+\[
+Z_N=\frac{(Z_1)^N}{N!}
+\]
+
+\subsection{可分辨性}
+高温低密度下粒子的德布罗意波长远小于粒子间距，粒子可按经典可分辨处理；反之须考虑全同粒子的对称性。
+
+\subsection{理想气体的态函数}
+由 \(Z\) 求 \(\ln Z\)，再由
+\[
+F=-k_{\text{B}}T\ln Z,\quad p=-\left(\frac{\partial F}{\partial V}\right)_T
+\]
+
+即得理想气体状态方程
+\[
+pV=Nk_{\text{B}}T
+\]
+
+\subsection{吉布斯佯谬}
+不加 \(1/N!\) 因子时，\(S\) 随粒子数不满足广延性；引入 \(N!\) 后
+\[
+S=Nk_{\text{B}}\left[\ln\frac{V}{N\lambda_{\text{th}}^3}+\frac{5}{2}\right]
+\]
+
+熵恢复广延性，佯谬消除。
+
+\subsection{双原子气体的热容}
+双原子分子除平动外还有转动、振动自由度，其配分函数为各自由度配分函数的乘积，热容中对应各项依次贡献。
+
+\subsection{课后习题}
+\subsubsection{题目 21.4}
+固体中的一个原子有两个能级：简并度为 \(g_1\) 的基态和简并度为 \(g_2\) 的激发态，激发态与基态能量差为 \(\Delta\)。证明配分函数 \(Z_{\text{原子}}\) 为
+\[
+Z_{\text{原子}}=g_1+g_2\mathrm{e}^{-\beta\Delta}
+\]
+
+并证明原子的热容量为
+\[
+C=\frac{g_1g_2\Delta^2\mathrm{e}^{-\beta\Delta}}{k_{\text{B}}T^2(g_1+g_2\mathrm{e}^{-\beta\Delta})^2}
+\]
+
+这样的原子构成的单原子气体，配分函数为
+\[
+Z_N=\frac{Z_1^N}{N!}
+\]
+
+其中 \(Z_1=Z_{\text{原子}}Z_{\text{平动}}\)，且 \(Z_{\text{平动}}=V/\lambda_{\text{th}}^3\) 为平动配分函数。证明这种气体热容为
+\[
+C=N\left[\frac{3}{2}k_{\text{B}}+\frac{g_1g_2\Delta^2\mathrm{e}^{-\beta\Delta}}{k_{\text{B}}T^2(g_1+g_2\mathrm{e}^{-\beta\Delta})^2}\right]
+\]\\
+\textbf{解}
+
+原子只有两个能级，按配分函数定义对态求和，得
+\[
+Z_{\text{原子}}=g_1\mathrm{e}^{0}+g_2\mathrm{e}^{-\beta\Delta}=g_1+g_2\mathrm{e}^{-\beta\Delta}
+\]
+
+平均能量由 \(\beta\) 求导
+\[
+\bar\varepsilon=-\frac{\partial\ln Z_{\text{原子}}}{\partial\beta}=\frac{g_2\Delta\mathrm{e}^{-\beta\Delta}}{g_1+g_2\mathrm{e}^{-\beta\Delta}}
+\]
+
+热容量 \(C=\dfrac{\partial\bar\varepsilon}{\partial T}=\dfrac{\partial\bar\varepsilon}{\partial\beta}\dfrac{d\beta}{dT}\)，用 \(\dfrac{d\beta}{dT}=-\dfrac{1}{k_{\text{B}}T^2}\) 得
+\[
+C=\frac{g_1g_2\Delta^2\mathrm{e}^{-\beta\Delta}}{k_{\text{B}}T^2(g_1+g_2\mathrm{e}^{-\beta\Delta})^2}
+\]
+
+即证。
+
+\subsubsection{题目 21.6}
+证明氢原子气体的单粒子配分函数 \(Z_1\) 可近似表示为
+\[
+Z_1=\frac{V\mathrm{e}^{\beta R}}{\lambda_{\text{th}}^3}
+\]
+
+其中 \(R=13.6\,\mathrm{eV}\)，并且已忽略了激发态的贡献。\\
+\textbf{解}
+
+氢原子基态能量取为 \(-R\)，忽略激发态时只有基态贡献，且基态简并度为 \(1\)，故
+\[
+Z_{\text{内}}=1\cdot\mathrm{e}^{\beta R}
+\]
+
+平动与内部自由度独立，配分函数相乘
+\[
+Z_1=Z_{\text{平动}}Z_{\text{内}}=\frac{V}{\lambda_{\text{th}}^3}\mathrm{e}^{\beta R}=\frac{V\mathrm{e}^{\beta R}}{\lambda_{\text{th}}^3}
+\]
+
+即证。
+
+\subsubsection{补充题}
+应用 \(\beta\) trick 写出：
+
+系统的能量涨落；
+
+系统的粒子数涨落；
+
+热力学极限下系统能量和粒子数的相对涨落大小。\\
+\textbf{解}
+
+思路：巨正则配分函数
+\[
+\ln\Xi=\sum_{N}\sum_{i}\mathrm{e}^{-\beta(E_i-\mu N)}
+\]
+
+对 \(\beta\) 求导即得平均能量，再求一次得能量涨落；对 \(\beta\mu\) 求导得平均粒子数与粒子数涨落。
+\[
+\bar E=-\left(\frac{\partial\ln\Xi}{\partial\beta}\right)_{\beta\mu}
+\]
+
+\[
+\overline{(\Delta E)^2}=\frac{\partial^2\ln\Xi}{\partial\beta^2}
+\]
+
+即
+\[
+\overline{(\Delta E)^2}=k_{\text{B}}T^2C_V
+\]
+
+对 \(\beta\mu\) 求导
+\[
+\bar N=\frac{1}{\beta}\left(\frac{\partial\ln\Xi}{\partial\mu}\right)_\beta=\left(\frac{\partial\ln\Xi}{\partial(\beta\mu)}\right)_\beta
+\]
+
+\[
+\overline{(\Delta N)^2}=\frac{1}{\beta^2}\frac{\partial^2\ln\Xi}{\partial\mu^2}
+\]
+
+热力学极限下 \(\bar E\propto N\)、\(\overline{(\Delta E)^2}\propto N\)，故相对涨落
+\[
+\frac{\sqrt{\overline{(\Delta E)^2}}}{\bar E}\sim\frac{1}{\sqrt N}
+\]
+
+同理 \(\bar N\propto N\)、\(\overline{(\Delta N)^2}\propto N\)，故
+\[
+\frac{\sqrt{\overline{(\Delta N)^2}}}{\bar N}\sim\frac{1}{\sqrt N}
+\]

@@ -1,0 +1,370 @@
+\section{化学势}
+对粒子数可变的系统，热力学基本方程中必须补入与粒子数变化相应的化学势项。本章在巨正则系综的框架下讨论化学势，并用它处理化学反应平衡和渗透现象。
+
+\subsection{化学势的定义}
+在可逆过程中结合热力学第一定律与第二定律，并在粒子数可变的系统中恰当地引入一个额外的项，得到
+\[
+dU=TdS-pdV+\mu dN
+\]
+
+其中，\(\mu\) 是化学势。化学势是强度量，可表示为
+\[
+\mu=\left(\frac{\partial G}{\partial N}\right)_{p,T}
+\]
+
+其中，\(G\) 为吉布斯函数。对单组分的均匀系统，\(G=N\mu\)，因此化学势也是单粒子的吉布斯函数。
+
+\subsection{化学势的内涵}
+化学势描述粒子交换的倾向。对于可与环境交换粒子的系统，化学势在粒子交换中所起的作用，与温度在热量交换中所起的作用相似：温度差驱动能量以热的形式传递，化学势差驱动粒子转移。达到平衡时，系统各部分的温度和化学势都相同。
+
+对于粒子数不守恒的系统，粒子可以自由产生或湮没，平衡时化学势为零，即 \(\mu=0\)。
+
+\subsection{巨配分函数}
+设系统处于第 \(i\) 个微观态时的能量为 \(E_i\)，粒子数为 \(N_i\)。巨配分函数为
+\[
+\mathcal Z=\sum_i e^{\beta(\mu N_i-E_i)}
+\]
+
+其中，\(\beta=1/(k_{\rm B}T)\)，\(k_{\rm B}\) 为玻尔兹曼常量。对应的巨正则分布为
+\[
+P_i=\frac{1}{\mathcal Z}e^{\beta(\mu N_i-E_i)}
+\]
+
+巨正则系综描述与热源和粒子源同时交换能量与粒子的系统。
+
+\subsection{巨势}
+由巨配分函数引入巨势
+\[
+\Phi_{\rm G}=-k_{\rm B}T\ln\mathcal Z=U-TS-\mu N=-pV
+\]
+
+其中，\(U\) 为内能，\(S\) 为熵，\(p\) 为压强，\(V\) 为体积。巨势是巨正则系综的特征函数，其自然变量为 \(T\)、\(V\) 和 \(\mu\)。
+
+\subsection{作为单粒子吉布斯函数的化学势}
+对单组分的均匀系统，吉布斯函数是广延量，而温度、压强和化学势是强度量，因此
+\[
+G(T,p,N)=N\mu(T,p)
+\]
+
+从而
+\[
+\mu=\left(\frac{\partial G}{\partial N}\right)_{p,T}=\frac{G}{N}
+\]
+
+可见，化学势就是平均每个粒子所携带的吉布斯函数。
+
+\subsection{多种类型的粒子}
+当系统含有多种粒子时，用 \(j\) 标记粒子种类，\(N_{ij}\) 表示第 \(i\) 个微观态中第 \(j\) 种粒子的数目。巨配分函数推广为
+\[
+\mathcal Z=\sum_i e^{\beta\left(\sum_j\mu_jN_{ij}-E_i\right)}
+\]
+
+相应地，巨势为
+\[
+\Phi_{\rm G}=U-TS-\sum_j\mu_jN_j=-pV
+\]
+
+每一种可与环境交换的粒子都有各自的化学势 \(\mu_j\)。
+
+\subsection{粒子数守恒定律}
+在恒温恒压下，化学反应达到平衡时系统的吉布斯函数取极小值。对任一微小反应，有
+\[
+dG=\sum_j\mu_j\,dN_j=0
+\]
+
+若把反应写成计量方程，并约定生成物的化学计量系数 \(\nu_j\) 为正、反应物为负，则由 \(dN_j=\nu_j\,d\xi\) 得化学平衡条件
+\[
+\sum_j\nu_j\mu_j=0
+\]
+
+其中，\(\xi\) 为反应进度。
+
+\subsection{化学势和化学反应}
+由化学平衡条件可得，理想气体反应的平衡常数满足
+\[
+\ln K=-\frac{\Delta_{\mathrm r}G^\circ}{RT}
+\]
+
+其中，\(\Delta_{\mathrm r}G^\circ\) 为标准反应吉布斯函数变，\(R\) 为摩尔气体常量。平衡常数对温度的依赖关系为
+\[
+\frac{\mathrm d\ln K}{\mathrm dT}=\frac{\Delta_{\mathrm r}H^\circ}{RT^2}
+\]
+
+其中，\(\Delta_{\mathrm r}H^\circ\) 为标准反应焓变。因此，吸热反应的平衡常数随温度升高而增大，放热反应则相反。
+
+\subsection{渗透}
+渗透压是熵力的一个例子。溶剂会通过半透膜从纯溶剂一侧流向溶液一侧，出现渗透流；达到平衡时两侧的压强差称为渗透压 \(\Pi\)。对稀溶液，
+\[
+\Pi V=n_{\rm B}RT
+\]
+
+其中，\(n_{\rm B}\) 为溶质的物质的量，\(n_{\rm B}/V\) 为溶质的物质的量浓度。
+
+\subsection{课后习题}
+\subsubsection{题目 22.1}
+设 \(P_i\) 是第 \(i\) 个能级被占据的概率。在约束条件
+\[
+\sum_iP_i=1,\quad \sum_iP_iE_i=U,\quad \sum_iP_iN_i=N
+\]
+
+下，熵
+\[
+S=-k_{\rm B}\sum_iP_i\ln P_i
+\]
+
+取极大值。试由此重新导出巨正则系综的分布函数。\\
+\textbf{解}
+
+引入拉格朗日乘子 \(\alpha\)、\(\beta\) 和 \(\gamma\)，令
+\[
+\mathcal L=-k_{\rm B}\sum_iP_i\ln P_i-\alpha\left(\sum_iP_i-1\right)-\beta\left(\sum_iP_iE_i-U\right)-\gamma\left(\sum_iP_iN_i-N\right)
+\]
+
+对每个概率 \(P_i\) 变分，并令偏导数为零，得
+\[
+\frac{\partial\mathcal L}{\partial P_i}=-k_{\rm B}\left(\ln P_i+1\right)-\alpha-\beta E_i-\gamma N_i=0
+\]
+
+于是
+\[
+P_i=\exp\left[-1-\frac{\alpha}{k_{\rm B}}-\frac{\beta}{k_{\rm B}}E_i-\frac{\gamma}{k_{\rm B}}N_i\right]
+\]
+
+令
+\[
+\beta=\frac{1}{k_{\rm B}T},\quad \frac{\gamma}{k_{\rm B}}=-\beta\mu,\quad 1+\frac{\alpha}{k_{\rm B}}=\ln\mathcal Z
+\]
+
+则
+\[
+P_i=\frac{1}{\mathcal Z}e^{\beta(\mu N_i-E_i)}
+\]
+
+归一化条件给出
+\[
+\mathcal Z=\sum_i e^{\beta(\mu N_i-E_i)}
+\]
+
+这正是巨正则系综的分布函数。即证。
+
+\subsubsection{题目 22.2}
+逸度 \(z\) 定义为
+\[
+z=e^{\beta\mu}
+\]
+
+利用理想气体的化学势
+\[
+\mu=k_{\rm B}T\ln(n\lambda_{\rm th}^3)
+\]
+
+对理想气体证明
+\[
+z=n\lambda_{\rm th}^3
+\]
+
+其中，\(n=N/V\) 为粒子数密度，\(\lambda_{\rm th}=h/\sqrt{2\pi mk_{\rm B}T}\) 为热德布罗意波长。再对 \(z\ll1\) 和 \(z\gg1\) 的极限情况进行评析。\\
+\textbf{解}
+
+将理想气体的化学势代入逸度的定义，得
+\[
+z=e^{\beta\mu}=e^{\ln(n\lambda_{\rm th}^3)}=n\lambda_{\rm th}^3
+\]
+
+即证。
+
+当 \(z\ll1\) 时，\(n\lambda_{\rm th}^3\ll1\)，即粒子平均间距远大于热德布罗意波长。此时粒子的波动性可以忽略，经典理想气体的麦克斯韦-玻尔兹曼统计适用；又因 \(z\ll1\)，有 \(\mu\ll-k_{\rm B}T\)，系统处于稀薄、非简并状态。
+
+当 \(z\gg1\) 时，\(n\lambda_{\rm th}^3\gg1\)，即热德布罗意波长大于粒子平均间距。此时粒子的波包相互重叠，交换效应的作用不可忽略，经典理想气体的图像失效，必须考虑量子简并。对理想玻色气体，\(z\le1\)，\(z\to1\) 时发生玻色-爱因斯坦凝聚；对理想费米气体，\(z\) 可以远大于 \(1\)，系统进入简并费米气体状态。因此，\(z\gg1\) 的极限不能由经典的玻尔兹曼理想气体描述。
+
+\subsubsection{题目 22.5}
+如果 \(N\) 个不可分辨粒子气体的配分函数 \(Z_N\) 由
+\[
+Z_N=\frac{Z_1^N}{N!}
+\]
+
+给出，其中 \(Z_1\) 是单粒子配分函数，试证明该系统的化学势为
+\[
+\mu=-k_{\rm B}T\ln\frac{Z_1}{N}
+\]
+
+\textbf{解}
+
+该系统的亥姆霍兹函数为
+\[
+F=-k_{\rm B}T\ln Z_N=-k_{\rm B}T\left(N\ln Z_1-\ln N!\right)
+\]
+
+对宏观系统使用斯特林近似
+\[
+\ln N!\simeq N\ln N-N
+\]
+
+得
+\[
+F\simeq-k_{\rm B}TN\left[\ln\left(\frac{Z_1}{N}\right)-1\right]
+\]
+
+在恒温恒容下，单粒子配分函数 \(Z_1\) 与 \(N\) 无关，故
+\[
+\mu=\left(\frac{\partial F}{\partial N}\right)_{T,V}\simeq-k_{\rm B}T\ln\frac{Z_1}{N}
+\]
+
+即证。
+
+\subsubsection{题目 22.6}
+（a）考虑由下列方程决定的氢原子的电离：
+\[
+\mathrm H\rightleftharpoons\mathrm p^++\mathrm e^-
+\]
+
+其中，\(\mathrm p^+\) 是质子，\(\mathrm e^-\) 是电子。试解释为何有
+\[
+\mu_{\rm H}=\mu_{\rm p}+\mu_{\rm e}
+\]
+
+利用氢原子的配分函数与单粒子配分函数表达式，证明
+\[
+-k_{\rm B}T\ln\frac{Z_1^{\rm p}}{N_{\rm p}}-k_{\rm B}T\ln\frac{Z_1^{\rm e}}{N_{\rm e}}=-k_{\rm B}T\ln\left(\frac{Z_1^{\rm H}}{N_{\rm H}}e^{\beta R}\right)
+\]
+
+其中，\(Z_1^x\) 和 \(N_x\) 分别是物质 \(x\) 的单粒子配分函数与粒子数，且 \(R=13.6\,\mathrm{eV}\)。据此再证明
+\[
+\frac{n_{\rm e}n_{\rm p}}{n_{\rm H}}=\frac{(2\pi m_{\rm e}k_{\rm B}T)^{3/2}}{h^3}e^{-\beta R}
+\]
+
+其中，\(n_x=N_x/V\) 是物质 \(x\) 的数密度。指出所作的任何近似。上式称为萨哈方程。
+
+（b）解释为何电中性意味着 \(n_{\rm e}=n_{\rm p}\)，而核子数守恒表示 \(n_{\rm p}+n_{\rm H}=n\)，其中 \(n\) 是中性以及电离的氢原子的总数密度。记 \(y=n_{\rm p}/n\) 为电离度，证明
+\[
+\frac{y^2}{1-y}=\frac{e^{-\beta R}}{n\lambda_{\rm th}^3}
+\]
+
+其中，\(\lambda_{\rm th}\) 为电子的热波长。求温度为 \(1000\,\mathrm K\)、数密度为 \(10^{20}\,\mathrm{m^{-3}}\) 的一团氢原子的电离度。
+
+（c）由上式说明电离度随粒子数密度 \(n\) 减小而增加的原因。\\
+\textbf{解}
+
+（a）在恒温恒压下，电离反应达到平衡时吉布斯函数取极小值。设反应进度变化 \(d\xi\)，则
+\[
+dG=\mu_{\rm H}\,dN_{\rm H}+\mu_{\rm p}\,dN_{\rm p}+\mu_{\rm e}\,dN_{\rm e}
+\]
+
+由反应 \(\mathrm H\rightleftharpoons\mathrm p^++\mathrm e^-\) 和粒子数守恒，有
+\[
+dN_{\rm p}=dN_{\rm e}=-dN_{\rm H}=d\xi
+\]
+
+故
+\[
+dG=\left(\mu_{\rm p}+\mu_{\rm e}-\mu_{\rm H}\right)d\xi=0
+\]
+
+对任意 \(d\xi\) 成立，因此
+\[
+\mu_{\rm H}=\mu_{\rm p}+\mu_{\rm e}
+\]
+
+即证。
+
+取 \(Z_1^x\) 为物质 \(x\) 的平动单粒子配分函数，即
+\[
+Z_1^{\rm p}=\frac{V}{\lambda_{\rm p}^3},\quad Z_1^{\rm e}=\frac{V}{\lambda_{\rm e}^3},\quad Z_1^{\rm H}=\frac{V}{\lambda_{\rm H}^3}
+\]
+
+其中，\(\lambda_x=h/\sqrt{2\pi m_xk_{\rm B}T}\)。氢原子基态能量为 \(-R\)，其内部束缚能对单粒子配分函数的贡献为 \(e^{\beta R}\)；因此完整的氢原子单粒子配分函数为 \(Z_1^{\rm H}e^{\beta R}\)。由理想气体化学势公式，平衡条件可写为
+\[
+-k_{\rm B}T\ln\frac{Z_1^{\rm p}}{N_{\rm p}}-k_{\rm B}T\ln\frac{Z_1^{\rm e}}{N_{\rm e}}=-k_{\rm B}T\ln\left(\frac{Z_1^{\rm H}}{N_{\rm H}}e^{\beta R}\right)
+\]
+
+即证。
+
+将上式两边乘以 \(-1/(k_{\rm B}T)\) 并取指数，得
+\[
+\frac{Z_1^{\rm p}Z_1^{\rm e}}{N_{\rm p}N_{\rm e}}=\frac{Z_1^{\rm H}}{N_{\rm H}}e^{\beta R}
+\]
+
+整理为
+\[
+\frac{N_{\rm p}N_{\rm e}}{N_{\rm H}}=\frac{Z_1^{\rm p}Z_1^{\rm e}}{Z_1^{\rm H}}e^{-\beta R}
+\]
+
+两边除以体积 \(V\)，并代入各平动配分函数，得
+\[
+\frac{n_{\rm e}n_{\rm p}}{n_{\rm H}}=\frac{\lambda_{\rm H}^3}{\lambda_{\rm p}^3\lambda_{\rm e}^3}e^{-\beta R}
+\]
+
+由热波长的定义，
+\[
+\frac{\lambda_{\rm H}^3}{\lambda_{\rm p}^3\lambda_{\rm e}^3}
+=\frac{(2\pi k_{\rm B}T)^{3/2}}{h^3}\left(\frac{m_{\rm p}m_{\rm e}}{m_{\rm H}}\right)^{3/2}
+\]
+
+取近似 \(m_{\rm H}\simeq m_{\rm p}\)，得
+\[
+\frac{\lambda_{\rm H}^3}{\lambda_{\rm p}^3\lambda_{\rm e}^3}\simeq\frac{(2\pi m_{\rm e}k_{\rm B}T)^{3/2}}{h^3}
+\]
+
+所以
+\[
+\frac{n_{\rm e}n_{\rm p}}{n_{\rm H}}=\frac{(2\pi m_{\rm e}k_{\rm B}T)^{3/2}}{h^3}e^{-\beta R}
+\]
+
+即证。
+
+推导中作了以下近似：气体为稀薄、非相对论的经典理想气体，忽略粒子间的相互作用；氢原子只保留基态，忽略激发态和连续态；质子和电子的自旋简并度不额外计入，或已吸收到所给的配分函数记号中；并取 \(m_{\rm H}\simeq m_{\rm p}\)，忽略结合能对质量的修正。
+
+（b）由于质子与电子电荷等量异号，且系统整体电中性，正、负电荷的数密度相等，即
+\[
+n_{\rm e}=n_{\rm p}
+\]
+
+每个氢原子或质子都含有一个核子，核子数守恒给出
+\[
+n_{\rm p}+n_{\rm H}=n
+\]
+
+记电离度 \(y=n_{\rm p}/n\)，则
+\[
+n_{\rm p}=n_{\rm e}=yn,\quad n_{\rm H}=(1-y)n
+\]
+
+代入萨哈方程，得
+\[
+\frac{(yn)^2}{(1-y)n}=\frac{e^{-\beta R}}{\lambda_{\rm e}^3}
+\]
+
+即
+\[
+\frac{y^2}{1-y}=\frac{e^{-\beta R}}{n\lambda_{\rm e}^3}
+\]
+
+其中，\(\lambda_{\rm e}=h/\sqrt{2\pi m_{\rm e}k_{\rm B}T}\) 是电子的热波长，记为 \(\lambda_{\rm th}\)。即证。
+
+取 \(R=13.6\,\mathrm{eV}\)，\(T=1000\,\mathrm K\)，\(n=10^{20}\,\mathrm{m^{-3}}\)，有
+\[
+\beta R=\frac{13.6\,\mathrm{eV}}{k_{\rm B}T}\simeq\frac{13.6}{8.617\times10^{-2}}\simeq157.8
+\]
+
+\[
+\lambda_{\rm th}=\frac{h}{\sqrt{2\pi m_{\rm e}k_{\rm B}T}}\simeq2.36\times10^{-9}\,\mathrm m
+\]
+
+于是
+\[
+\frac{y^2}{1-y}=\frac{e^{-157.8}}{10^{20}\times(2.36\times10^{-9})^3}\simeq2.20\times10^{-63}
+\]
+
+因 \(y\ll1\)，可作近似 \(1-y\simeq1\)，故
+\[
+y\simeq\sqrt{2.20\times10^{-63}}\simeq4.7\times10^{-32}
+\]
+
+这表明在 \(1000\,\mathrm K\) 时，热能远小于氢原子电离能，氢几乎完全保持中性。
+
+（c）由
+\[
+\frac{y^2}{1-y}=\frac{e^{-\beta R}}{n\lambda_{\rm th}^3}
+\]
+
+可知，在温度一定时，右端与数密度 \(n\) 成反比。左边的 \(y^2/(1-y)\) 是 \(y\) 的单调递增函数，因此 \(n\) 减小时 \(y\) 增大。物理上，电离使一个氢原子变成两个粒子，是一个粒子数增加的过程。降低数密度有利于增加粒子数、增大平动熵，因而平衡向电离方向移动。也可从微观过程理解：在固定电离度下，复合率正比于 \(n_{\rm e}n_{\rm p}\propto n^2\)，而电离率正比于 \(n_{\rm H}\propto n\)；密度降低时复合率下降得更快，故电离度增大。
